@@ -118,9 +118,8 @@ is one title list plus, per channel, a trust tier and the list of song indexes (
 list index + 1). Routes are ranked by presses plus a trust penalty. **Difficulty channels are not
 shipped** (the player would also have to pick a level, which makes the page tedious); they stay
 in `data/songs.json`, and `SKIP` in `build_web.py` controls it. Hearts follow cost and refund per song type (`COST`). Only the last position, hearts
-and "position wrong" flags are stored, in `localStorage`.
+and the RISE switch are stored, in `localStorage`.
 
 Open items (details in `docs/known-issues.md`):
 - Unverified on a cabinet: ORIGINAL order, the hearts-visibility details, everything about RISE.
-- Flagged positions: use the Copy button in the page, film the channel, rerun
-  `build_data.py` then `build_web.py`.
+- A wrong position: film the channel, rerun `build_data.py` then `build_web.py`.

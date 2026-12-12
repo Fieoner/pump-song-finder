@@ -3,7 +3,7 @@ const fs = require("fs"), assert = require("assert"), path = require("path");
 const web = path.join(__dirname, "..", "web");
 const html = fs.readFileSync(path.join(web, "index.html"), "utf8");
 const src = html.split("/*ROUTER*/")[1].split("/*END*/")[0];
-const R = new Function(src + ";return{route,routes,search,fold,ring,parse,SERIES,after,left,view,kinds}")();
+const R = new Function(src + ";return{route,routes,search,fold,ring,parse,SERIES,after,view,kinds}")();
 const data = JSON.parse(fs.readFileSync(path.join(web, fs.readdirSync(web).find(f => /^songs\..*\.json$/.test(f)))));
 const K = R.kinds(data);
 const base = R.view(data, false, 6, K);   // a cabinet without RISE: the verified numbers
@@ -88,10 +88,6 @@ assert.strictEqual(R.after(4, "full"), 0);
 assert.strictEqual(R.after(6, "full"), 4);
 assert.strictEqual(R.after(3, "remix"), 0);
 assert.strictEqual(R.after(5, "short"), 4);
-// 6 -> 5 -> 4 -> 3 -> 2 -> 0: five normal songs, then 0 left
-assert.strictEqual(R.left(6, "normal"), 5);
-assert.strictEqual(R.left(6, "short"), 6);
-assert.strictEqual(R.left(1, "normal"), 0);
 console.log("hearts ok");
 
 // RISE toggle: hidden = exactly the verified cabinet data, shown = the same plus appended songs

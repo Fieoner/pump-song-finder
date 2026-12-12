@@ -66,13 +66,13 @@ One inline script with two parts.
    - `view(D, rise, h, K)`: what the cabinet lists for `h` hearts and the RISE switch: filters
      rows, drops empty channels/tiles, recounts positions, builds the tile ring, per-song
      "where" lists. This is where the hearts rules live.
-   - `kinds`, `after` (hearts after a song: pay, then refund only if not at 0), `left`,
+   - `kinds`, `after` (hearts after a song: pay, then refund only if not at 0),
      `ring`, `fold`, `search`, `parse`, constants (`COST`, `TILES`, `LOCKED`, `SERIES`, `ENTRY`).
 2. **The DOM part (async IIFE).** Loads data (the fetch is started by a tiny script in `<head>`),
    `sync()` = `build()` (recompute view) + `place()` (put the cursor back on the same song id,
    or start over if it is no longer listed). Call `sync()` whenever hearts or the RISE switch
    change. `commit()` handles "Picked it". Results list shows unaffordable songs greyed and
-   disabled with the reason. Wrong-position flags are stored locally and can be copied.
+   disabled with the reason.
 
 Route model (see `docs/controls.md` for sources): back from songs (1 press, 2 when the channel
 has sub-zones) -> walk the tile ring (locked tile = 2 presses, wraps, shortest way) -> open (1)
@@ -85,7 +85,6 @@ Same channel = only the song ring. Same tile, other sub-zone = back (1), walk, o
 |---|---|
 | `psf` | `{c: channel, p: position, s: song id, h: hearts, t: ms timestamp}`. `s` is what survives changes of what is listed; `p` is recomputed from it. A saved state older than 30 minutes (`IDLE`) is treated as a new credit on load. |
 | `psf-rise` | boolean, the "I have RISE Vol.1" checkbox (account setting, per browser) |
-| `psf-flags` | list of `{song, channel, position, of, date}` the player flagged as wrong |
 
 ### Service worker (`web/sw.js`)
 

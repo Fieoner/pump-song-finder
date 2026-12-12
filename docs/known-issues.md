@@ -61,7 +61,6 @@ off by default. Everything about RISE placement is an estimate:
 - No way to set the current position other than searching and tapping "Picked it", or the
   "next search" shortcut: a route not confirmed is treated as played when you search again.
   There is no "I am actually at X" correction other than searching that song and tapping Picked it.
-- The wrong-position flags are only stored in the browser and copied by hand. Nothing is sent anywhere.
 - Hearts can be wrong if the player forgets a pick; there are − / + buttons to correct them.
 - Search is ASCII only (Korean titles and non-Latin characters are dropped, titles with only such
   characters cannot be found). No fuzzy matching: a typo finds nothing.
