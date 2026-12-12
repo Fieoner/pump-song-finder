@@ -398,6 +398,11 @@ function view(data, riseOn, hearts, types) {
     renderResults();
     renderRoute();
     renderStatus();
+    // counting the previous song as played can leave too few hearts for this one
+    if (!playable(song)) {
+      routePanel.innerHTML = `<h2>${songName(song)}</h2><div class="warning">Needs ${COST[types[song]].cost} hearts, you have ${cursor.hearts}. Start a new credit.</div>`;
+      routePanel.hidden = false;
+    }
     routePanel.scrollIntoView({ block: "nearest" });
     if (byKeyboard && shown) $("picked").focus();
   }
