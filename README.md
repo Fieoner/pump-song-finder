@@ -10,7 +10,7 @@ Where is each song on a Pump It Up Phoenix 2 cabinet?
 `computed, may be off by 1`.
 
 `data/rise.json`: the 29 RISE Vol.1 songs and the channels they are appended to (see
-Known gaps). Kept apart from `songs.json`, which describes a cabinet without RISE.
+Known gaps). Kept apart from `songs.json`, which describes an account without RISE.
 
 Rebuild with `python3 build_data.py` (needs the database, see below).
 
@@ -52,8 +52,9 @@ So the Series Zones are enough to compute those channels.
   WORLD MUSIC 133, XROSS 45, NEW TUNES 38. That confirms membership, not order.
 - Our cabinet is Phoenix 2 v1.03.0, same as the database.
 - 29 songs the database lists for Phoenix 2 are RISE Vol.1 exclusives (category RISE).
-  Our cabinet doesn't have RISE, so none of the following has been seen. The page has a
-  "My cabinet has RISE Vol.1" switch, off by default. When on, the songs appear at the end of
+  RISE depends on the player's account, not the cabinet. The account we filmed with has no RISE, so
+  none of the following has been seen. The page has an
+  "I have RISE Vol.1" switch, off by default. When on, the songs appear at the end of
   the RISE VOL.1 tile, NEW TUNES, SERIES ZONE > PHOENIX 2 and every difficulty channel they
   have charts in, in song-id order. This follows the sort rule (category RISE sorts after
   XROSS) but the order and which channels they join are an estimate, and they are shown as

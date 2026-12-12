@@ -80,8 +80,9 @@ All "Assumed" items above were confirmed by the owner on 2026-12-12.
 
 ## RISE Vol.1
 
-Not on our cabinet, so these are assumptions:
-- With RISE installed the RISE VOL.1 tile is unlocked (no extra press) and opens straight to
-  a song list. Without it the tile is locked and costs the extra press.
+RISE Vol.1 is tied to the player's account, not the cabinet: the same cabinet shows it to an
+account that has it. We have not seen it, so these are assumptions:
+- On an account with RISE the RISE VOL.1 tile is unlocked (no extra press) and opens straight to
+  a song list. On an account without it the tile is locked and costs the extra press.
 - The RISE songs sit after all other songs in NEW TUNES, SERIES ZONE > PHOENIX 2 and each
   difficulty channel, so no other song's position changes. Order among them: song id.

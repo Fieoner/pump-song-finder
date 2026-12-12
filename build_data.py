@@ -261,8 +261,8 @@ json.dump(songs, open("data/songs.json", "w", encoding="utf-8"), ensure_ascii=Fa
 print(f"{len(songs)} songs written, {len(unmatched)} without English title: {unmatched}")
 
 # ---- RISE Vol.1 overlay (data/rise.json) ----
-# Our cabinet has no RISE, so none of this has been seen. The 29 RISE songs are kept out of
-# songs.json (which describes a cabinet without RISE) and written as songs to *append* to
+# RISE Vol.1 belongs to the player's account, and the account we filmed with has none, so none of this has been seen. The 29 RISE songs are kept out of
+# songs.json (which describes an account without RISE) and written as songs to *append* to
 # channels: sorted by song id (an assumption), after every other song. The sort rule puts the
 # RISE category after XROSS, so the end is where they land in difficulty channels; NEW TUNES
 # and the PHOENIX 2 zone get them after the 38 filmed songs. Their database category is RISE,
