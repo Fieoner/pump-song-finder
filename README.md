@@ -1,3 +1,6 @@
+This is AI slop. I just hate the pump it up UI.
+
+
 # Pump Song Finder
 
 Where is each song on a Pump It Up Phoenix 2 cabinet?
