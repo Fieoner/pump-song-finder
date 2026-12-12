@@ -3,6 +3,7 @@
 
 Output: web/songs.<hash>.json
   {"t": [title, ...],                       one entry per song, index = song id
+   "a": [artist, ...], "b": [bpm, ...],     same index as "t"; "" if unknown
    "r": first RISE song id,                 ids >= r are RISE Vol.1 songs (data/rise.json),
                                             appended after the others in each channel
    "c": [[channel, trust, [id, ...]], ...]} list index + 1 = position on the cabinet;
@@ -58,6 +59,7 @@ def main():
     titles = [s["title"] for s in songs]
     first_rise = len(titles)
     titles += rise["songs"]
+    info = songs + rise["info"]
     chans = {}
     for i, s in enumerate(songs):
         for w in s["where"]:
@@ -83,7 +85,7 @@ def main():
         row += [first_rise + k for k in rise["append"].get(name, [])]
         out.append([name, trust_of(name, c["src"]), row])
 
-    blob = json.dumps({"t": titles, "r": first_rise, "c": out}, ensure_ascii=False, separators=(",", ":")).encode()
+    blob = json.dumps({"t": titles, "a": [s["artist"] for s in info], "b": [s["bpm"] for s in info], "r": first_rise, "c": out}, ensure_ascii=False, separators=(",", ":")).encode()
     h = hashlib.sha256(blob).hexdigest()[:8]
     fname = f"songs.{h}.json"
     os.makedirs(WEB, exist_ok=True)

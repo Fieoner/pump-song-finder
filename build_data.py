@@ -68,6 +68,21 @@ english = dict(c.execute("select songId, internalTitle from song"))
 english.update(c.execute("select songId, title from songTitle where languageId=22"))
 live = {s for s, op in song_op.items() if op != 2}
 
+# artist and BPM, shown under the title on the page. Either may be "" (not in the database).
+artist = {}
+for song_id, prefix, name in c.execute("select songId, prefix, internalTitle from songArtist "
+                                       "join artist using(artistId) order by songId, sortOrder, artistId"):
+    joiner = f" {prefix.strip()} " if prefix.strip() else ", "
+    artist[song_id] = artist[song_id] + joiner + name.strip() if song_id in artist else name.strip()
+bpm_range = latest("select v.songId, v.versionId, b.songBpmId from songBpmVersion v join songBpm b using(songBpmId)")
+bpm_values = {i: (lo, hi) for i, lo, hi in c.execute("select songBpmId, bpmMin, bpmMax from songBpm")}
+
+
+def info(i):
+    lo, hi = bpm_values.get(bpm_range.get(i), (None, None))
+    bpm = "" if not lo or not hi else f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}"
+    return {"artist": artist.get(i, ""), "bpm": bpm}
+
 
 def norm(s):
     return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", s).lower())
@@ -254,6 +269,7 @@ for name, members in channels.items():
         song["where"].append({"channel": name, "position": pos, "of": len(out) + 1,
                               "source": "upstream order, shifted for new songs" if song["_id"] not in zone else "computed"})
 for song in songs:
+    song.update(info(song["_id"]))
     del song["_id"], song["_cut"]
 songs = [s for s in songs if s["where"]]
 songs.sort(key=lambda x: x["title"].lower())
@@ -276,6 +292,6 @@ for k, i in enumerate(rise):
     for lv in sorted({fold(x) for x in charts[i]}, key=lambda x: (x[0], int(x[1:]))):
         side = "SINGLE" if lv[0] == "S" else "DOUBLE"
         append.setdefault(f"DIFFICULTY {side} > {lv}", []).append(k)
-json.dump({"songs": [english[i].strip() for i in rise], "append": append},
+json.dump({"songs": [english[i].strip() for i in rise], "info": [info(i) for i in rise], "append": append},
           open("data/rise.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(rise)} RISE songs written to data/rise.json")

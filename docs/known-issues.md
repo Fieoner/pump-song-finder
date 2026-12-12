@@ -57,7 +57,7 @@ off by default. Everything about RISE placement is an estimate:
 - **Cache on GitHub Pages is a fixed 10 minutes**, and the service worker shows the cached version
   first, so a new deploy reaches a phone on the visit after next. `Cache-Control` headers cannot be set there.
 - Service worker does not work over plain http on a LAN IP (only https/localhost), so offline mode
-  cannot be tested that way. Old versioned data files accumulate in the cache (about 14 KB each).
+  cannot be tested that way. Old versioned data files accumulate in the cache (about 30 KB each).
 - No way to set the current position other than searching and tapping "Picked it", or the
   "next search" shortcut: a route not confirmed is treated as played when you search again.
   There is no "I am actually at X" correction other than searching that song and tapping Picked it.

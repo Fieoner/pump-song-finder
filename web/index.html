@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Pump Song Finder</title>
-<script>const DATA="songs.e61ebba4.json",P=fetch(DATA).then(r=>r.json())</script>
+<script>const DATA="songs.fd74113b.json",P=fetch(DATA).then(r=>r.json())</script>
 <style>
-:root{--bg:#fff;--fg:#111;--mut:#555;--bd:#767676;--ac:#0000ee;--bad:#a30000}
-@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#b0b0b0;--bd:#8a8a8a;--ac:#8ab4ff;--bad:#ff9a9a}}
+:root{--bg:#fff;--fg:#111;--mut:#555;--bd:#767676;--ac:#0000ee;--bad:#a30000;--used:#c4c4c4}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#b0b0b0;--bd:#8a8a8a;--ac:#8ab4ff;--bad:#ff9a9a;--used:#555}}
 *{box-sizing:border-box}
 body{margin:0 auto;padding:12px;max-width:34rem;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
 h1{font-size:1.1rem;margin:0 0 8px}
@@ -30,6 +30,7 @@ input{width:100%;min-height:48px;padding:6px;border:1px solid var(--bd);border-r
 #rt .b button{flex:1 1 9rem}
 .k{width:1.6em;height:1.6em;vertical-align:middle;stroke:var(--fg);stroke-width:1.2;stroke-linejoin:round}
 .k.bl{fill:#2a6df4}.k.rd{fill:#e0202a}.k.yl{fill:#ffd400}
+.h{width:1.4em;height:1.4em;vertical-align:middle;fill:#e0202a}.h.u{fill:var(--used)}
 #res button:disabled{color:var(--mut);cursor:default}
 #res .n{display:block;font-size:.85rem}
 .p{font-weight:700;border-width:2px}
@@ -52,7 +53,6 @@ h1{grid-column:1/3}
 <body>
 <h1>Pump Song Finder · Phoenix 2 v1.03.0</h1>
 <div id="st" aria-live="polite"></div>
-<label id="rl"><input type="checkbox" id="rise"> I have RISE Vol.1</label>
 <div id="l">
 <label for="q" class="m">Song title</label>
 <input id="q" type="search" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" disabled placeholder="Loading…">
@@ -65,6 +65,7 @@ h1{grid-column:1/3}
 <textarea id="fx" readonly aria-label="Flagged positions"></textarea>
 <div><button id="cp" type="button">Copy</button> <button id="cl" type="button">Clear</button></div>
 </details>
+<label id="rl"><input type="checkbox" id="rise"> I have RISE Vol.1</label>
 <script>
 /*ROUTER*/
 // Hearts per song type: c = cost, r = refund after the song (only if hearts are not 0 by then).
@@ -86,6 +87,7 @@ function left(h,k){let n=0;while(h>=COST[k].c){h=after(h,k);n++}return n}
 const AR='<polygon points="2,2 16,2 11,7 22,18 18,22 7,11 2,16"/>';
 const key=(c,r,n)=>`<svg class="k ${c}" viewBox="0 0 24 24" role="img" aria-label="${n}"${r?` style="transform:rotate(${r}deg)"`:""}>${c==="yl"?'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.5"/>':AR}</svg>`;
 const BTN={l:key("bl",270,"bottom-left"),r:key("bl",180,"bottom-right"),back:key("rd",0,"top-left or top-right, back"),ok:key("yl",0,"centre")};
+const HEART='<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
 function parse(ch){const a=ch.split(" > ");return{tile:a[0],opt:a[1]||null}}
 // shortest way round a ring of n from a to b (0-based); w(i) = presses to land on i
 function ring(a,b,n,w){const d=(b-a+n)%n;if(!d)return{n:0,dir:"r",skip:0};
@@ -154,9 +156,10 @@ const save=()=>{cur.t=Date.now();cur.s=(V.rows[cur.c]||[])[cur.p-1];put("psf",cu
 const lab=(c,p)=>sz[c]?`${c} ${p}/${sz[c]}`:c;
 const kl={normal:"",short:" (short cut)",remix:" (remix)",full:" (full song)"};
 const name=i=>T[i]+kl[K[i]];
+const info=i=>[D.a[i],D.b[i]&&D.b[i]+" BPM"].filter(Boolean).join(" · ").replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function status(){const n=left(cur.h,"normal");
  $("st").innerHTML=`<div><b>Now: ${lab(cur.c,cur.p)}</b></div>
-<div><span>Hearts left: <b>${cur.h}</b> of ${HEARTS}</span><span><button id="hm" aria-label="One heart less">−</button> <button id="hp" aria-label="One heart more">+</button></span></div>
+<div><span role="img" aria-label="${cur.h} of ${HEARTS} hearts left">${Array.from({length:HEARTS},(_,i)=>`<svg class="h${i<cur.h?"":" u"}" viewBox="0 0 24 24">${HEART}</svg>`).join("")}</span><span><button id="hm" aria-label="One heart less">−</button> <button id="hp" aria-label="One heart more">+</button></span></div>
 ${cur.h?"":'<div class="w">No hearts left. Press New credit.</div>'}
 <div class="m">Songs left: ${n} normal</div>`;
  $("hm").onclick=()=>hearts(-1);
@@ -179,7 +182,7 @@ function choose(i,kb){commit();id=i;rs=routes(cur,W[i],S);ri=0;q.value="";result
 function show(){const el=$("rt");if(!rs.length){el.hidden=true;return}
  const r=rs[ri],i=id,k=COST[K[i]].c,t=r.t,tr=r.tr;
  pend={id:i,r};
- let h=`<h2>${name(i)}</h2><div class="t">${TN[tr]}${lab(t.c,t.p)}</div>`;
+ let h=`<h2>${name(i)}</h2><div class="m">${info(i)}</div><div class="t">${TN[tr]}${lab(t.c,t.p)}</div>`;
  if(k>cur.h)h+=`<div class="w">Needs ${k} hearts, you have ${cur.h}. Start a new credit.</div>`;
  h+=r.steps.length?`<ol>${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div><b>${r.cost} presses</b></div>`:`<p><b>You are already on this song.</b></p>`;
  h+='<div class="b"><button id="pk" class="p" type="button">Picked it</button>';

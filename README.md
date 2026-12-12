@@ -10,7 +10,8 @@ For contributors and new sessions: `CLAUDE.md`, `docs/controls.md` (how the game
 
 ## Data
 
-`data/songs.json`: each song with its English and Korean title and every
+`data/songs.json`: each song with its English and Korean title, artist, BPM (`""` if the database
+has none) and every
 `channel` / `position` / `of` where it appears. `source` says how sure we are: `observed on our cabinet`, `observed` (upstream data),
 `upstream order, shifted for new songs`, `computed` (sort rule below) or
 `computed, may be off by 1`.
@@ -25,7 +26,7 @@ Rebuild with `python3 build_data.py` (needs the database, see below).
 | Input | From |
 |---|---|
 | `sources/nav_index.json` (positions, synced 2026-12-08) | [khal1234/pump-zone-order](https://github.com/khal1234/pump-zone-order), read from stream VODs and arcade checks. MIT licence, copy in `sources/pump-zone-order.LICENSE`. |
-| `sources/pumpout-phoenix-2-1.03.db` (English titles, RISE songs) | [aaaaaa2493/pumpout-db-updates](https://github.com/aaaaaa2493/pumpout-db-updates), release [Phoenix-2-1.03](https://github.com/aaaaaa2493/pumpout-db-updates/releases/download/Phoenix-2-1.03/pumpout-phoenix-2-1.03.db). That repository has no licence, so the file is **not** in this repository: download it into `sources/` before running `build_data.py`. |
+| `sources/pumpout-phoenix-2-1.03.db` (English titles, artists, BPM, RISE songs) | [aaaaaa2493/pumpout-db-updates](https://github.com/aaaaaa2493/pumpout-db-updates), release [Phoenix-2-1.03](https://github.com/aaaaaa2493/pumpout-db-updates/releases/download/Phoenix-2-1.03/pumpout-phoenix-2-1.03.db). That repository has no licence, so the file is **not** in this repository: download it into `sources/` before running `build_data.py`. |
 
 `curl -L -o sources/pumpout-phoenix-2-1.03.db https://github.com/aaaaaa2493/pumpout-db-updates/releases/download/Phoenix-2-1.03/pumpout-phoenix-2-1.03.db`
 
@@ -100,14 +101,14 @@ Serve `web/` from any static host. Cache `songs.*.json` as immutable for a year.
 `index.html` and `sw.js` with revalidation (a normal default is fine). The page and the data file
 are cached by the service worker after the first visit, so it works offline.
 
-Sizes (measured with `gzip -9`, 2026-12-12, including the RISE songs):
+Sizes (measured with `gzip -9`, 2026-12-13, including the RISE songs):
 
 | File | Raw | Gzipped |
 |---|---|---|
-| index.html | 15.4 KB | 6.9 KB |
-| songs.<hash>.json | 17.2 KB | 7.3 KB |
+| index.html | 15.9 KB | 7.1 KB |
+| songs.<hash>.json | 29.8 KB | 11.1 KB |
 | sw.js | 0.6 KB | 0.4 KB |
-| HTML + data | | 14.2 KB (budget 25 KB) |
+| HTML + data | | 18.2 KB (budget 25 KB) |
 
 The page needs two sequential requests (HTML, then the data file, started from the first
 script in `<head>`).

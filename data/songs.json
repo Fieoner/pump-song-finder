@@ -63,7 +63,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Pory",
+  "bpm": "150"
  },
  {
   "title": "* this game does not exist *",
@@ -135,7 +137,9 @@
     "of": 31,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "litmus* x Ester",
+  "bpm": "40-240"
  },
  {
   "title": "1948",
@@ -195,7 +199,9 @@
     "of": 2,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SLAM",
+  "bpm": "240"
  },
  {
   "title": "1949",
@@ -255,7 +261,9 @@
     "of": 4,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SLAM",
+  "bpm": "220"
  },
  {
   "title": "1950",
@@ -315,7 +323,9 @@
     "of": 60,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SLAM",
+  "bpm": "200"
  },
  {
   "title": "2006. LOVE SONG",
@@ -363,7 +373,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "96"
  },
  {
   "title": "404 (New Era)",
@@ -441,7 +453,9 @@
     "of": 20,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "KiiiKiii",
+  "bpm": "127"
  },
  {
   "title": "4NT",
@@ -507,7 +521,9 @@
     "of": 138,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "PODA",
+  "bpm": "180"
  },
  {
   "title": "86",
@@ -555,7 +571,9 @@
     "of": 113,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dasu",
+  "bpm": "167"
  },
  {
   "title": "86",
@@ -573,7 +591,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Dasu",
+  "bpm": "167"
  },
  {
   "title": "::POINT_NEMO::",
@@ -639,7 +659,9 @@
     "of": 182,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "xi",
+  "bpm": "100-440"
  },
  {
   "title": "A Site De La Rue",
@@ -699,7 +721,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "STREME REVERIE",
+  "bpm": "186"
  },
  {
   "title": "About The Universe",
@@ -765,7 +789,9 @@
     "of": 150,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SOTUI & MIssionary",
+  "bpm": "180"
  },
  {
   "title": "Accident",
@@ -819,7 +845,9 @@
     "of": 85,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "183"
  },
  {
   "title": "Achluoias",
@@ -891,7 +919,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "D_AAN",
+  "bpm": "200"
  },
  {
   "title": "Acquire",
@@ -963,7 +993,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ryhki",
+  "bpm": "155"
  },
  {
   "title": "Adrenaline Blaster",
@@ -1035,7 +1067,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "QWertism, Quree & WyvernP",
+  "bpm": "150"
  },
  {
   "title": "After a thousand years",
@@ -1101,7 +1135,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Toto",
+  "bpm": "180"
  },
  {
   "title": "Airplane",
@@ -1173,7 +1209,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "TYPHOON",
+  "bpm": "120"
  },
  {
   "title": "Alice in Misanthrope",
@@ -1245,7 +1283,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "LeaF",
+  "bpm": "154-174"
  },
  {
   "title": "ALiVE",
@@ -1317,7 +1357,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "REDALiCE",
+  "bpm": "170"
  },
  {
   "title": "All I Want For X-mas",
@@ -1383,7 +1425,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "130"
  },
  {
   "title": "Allegro Con Fuoco",
@@ -1449,7 +1493,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "156"
  },
  {
   "title": "Allegro Con Fuoco",
@@ -1467,7 +1513,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "156"
  },
  {
   "title": "Allegro Furioso",
@@ -1527,7 +1575,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "176"
  },
  {
   "title": "Allegro Piu Mosso",
@@ -1587,7 +1637,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "160"
  },
  {
   "title": "Altale",
@@ -1671,7 +1723,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sakuzyo",
+  "bpm": "90"
  },
  {
   "title": "Amai Yuuwaku Dangerous",
@@ -1737,7 +1791,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Bakusute Sotokanda Icchome",
+  "bpm": "125"
  },
  {
   "title": "Amphitryon",
@@ -1791,7 +1847,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Gentle Stick",
+  "bpm": "155"
  },
  {
   "title": "An Interesting View",
@@ -1821,7 +1879,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "160"
  },
  {
   "title": "Anguished Unmaking",
@@ -1887,7 +1947,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "void",
+  "bpm": "170"
  },
  {
   "title": "Annihilator Method",
@@ -1953,7 +2015,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "192"
  },
  {
   "title": "Appassionata",
@@ -2019,7 +2083,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew x D_AAN x Jehezukiel",
+  "bpm": "160-210"
  },
  {
   "title": "Aragami",
@@ -2091,7 +2157,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "xi",
+  "bpm": "48-196"
  },
  {
   "title": "Arcana Force",
@@ -2151,7 +2219,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "mzet:-P",
+  "bpm": "175"
  },
  {
   "title": "Arch of Darkness",
@@ -2199,7 +2269,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "135.9"
  },
  {
   "title": "Arirang",
@@ -2247,7 +2319,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "160"
  },
  {
   "title": "ASDF",
@@ -2289,7 +2363,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "170"
  },
  {
   "title": "Assault TAXI",
@@ -2355,7 +2431,9 @@
     "of": 130,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "ASA",
+  "bpm": "154"
  },
  {
   "title": "Asterios -ReEntry-",
@@ -2427,7 +2505,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ATAS",
+  "bpm": "148"
  },
  {
   "title": "Athena's Shield",
@@ -2499,7 +2579,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Jehezukiel",
+  "bpm": "176"
  },
  {
   "title": "Avalanche",
@@ -2577,7 +2659,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "175"
  },
  {
   "title": "Avalanquiem",
@@ -2595,7 +2679,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX, Memme",
+  "bpm": "175"
  },
  {
   "title": "Awakening",
@@ -2679,7 +2765,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "typeMARS",
+  "bpm": "150"
  },
  {
   "title": "B.P Classic Remix",
@@ -2697,7 +2785,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "164"
  },
  {
   "title": "B.P Classic Remix 2",
@@ -2715,7 +2805,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "180"
  },
  {
   "title": "B2",
@@ -2775,7 +2867,9 @@
     "of": 124,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "158"
  },
  {
   "title": "B3",
@@ -2847,7 +2941,9 @@
     "of": 61,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "160"
  },
  {
   "title": "Bad Apple!! feat. Nomico",
@@ -2931,7 +3027,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Masayoshi Minoshima feat. Nomico",
+  "bpm": "136"
  },
  {
   "title": "Bad Apple!! feat. Nomico",
@@ -2949,7 +3047,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Masayoshi Minoshima feat. Nomico",
+  "bpm": "136"
  },
  {
   "title": "Bamboo",
@@ -3015,7 +3115,9 @@
     "of": 182,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "RISH feat. Choko",
+  "bpm": "5-315"
  },
  {
   "title": "BANG BANG",
@@ -3105,7 +3207,9 @@
     "of": 61,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "IVE",
+  "bpm": "152"
  },
  {
   "title": "Banya Classic Remix",
@@ -3123,7 +3227,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "162-170"
  },
  {
   "title": "Banya-P Classic Remix",
@@ -3141,7 +3247,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "92-180"
  },
  {
   "title": "Banya-P Guitar  Remix",
@@ -3159,7 +3267,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "120"
  },
  {
   "title": "Barber's Madness",
@@ -3219,7 +3329,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Klass E",
+  "bpm": "195"
  },
  {
   "title": "Baroque Virus",
@@ -3273,7 +3385,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Zircon",
+  "bpm": "135"
  },
  {
   "title": "Baroque Virus",
@@ -3291,7 +3405,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Zircon",
+  "bpm": "135"
  },
  {
   "title": "BATTLE NO.1",
@@ -3357,7 +3473,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "TANO*C Sound Team",
+  "bpm": "200"
  },
  {
   "title": "Beat of The War",
@@ -3423,7 +3541,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140-202"
  },
  {
   "title": "Beat of The War 2",
@@ -3489,7 +3609,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "120-190"
  },
  {
   "title": "Beat of the War 2",
@@ -3507,7 +3629,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "120-190"
  },
  {
   "title": "Beat The Ghost",
@@ -3555,7 +3679,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "124"
  },
  {
   "title": "Becouse of You",
@@ -3627,7 +3753,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Srav3R & USAO",
+  "bpm": "175"
  },
  {
   "title": "BEDLAM",
@@ -3687,7 +3815,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SANY-ON",
+  "bpm": "183"
  },
  {
   "title": "Bee",
@@ -3759,7 +3889,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "160"
  },
  {
   "title": "Beethoven Influenza",
@@ -3777,7 +3909,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa, Warak",
+  "bpm": "170"
  },
  {
   "title": "Beethoven Virus",
@@ -3861,7 +3995,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "162"
  },
  {
   "title": "BEMERA",
@@ -3879,7 +4015,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "210"
  },
  {
   "title": "Bemera",
@@ -3897,7 +4035,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "210"
  },
  {
   "title": "Betrayer",
@@ -3957,7 +4097,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "92"
  },
  {
   "title": "Betrayer -act.2-",
@@ -3999,7 +4141,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "msgoon",
+  "bpm": "92"
  },
  {
   "title": "Big Daddy",
@@ -4065,7 +4209,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "USAO",
+  "bpm": "190"
  },
  {
   "title": "Binary star",
@@ -4125,7 +4271,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "170"
  },
  {
   "title": "Black Dragon",
@@ -4197,7 +4345,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "162"
  },
  {
   "title": "Black Swan",
@@ -4251,7 +4401,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "zeron",
+  "bpm": "175"
  },
  {
   "title": "Blaze Emotion",
@@ -4329,7 +4481,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "170"
  },
  {
   "title": "Blaze emotion (Band version)",
@@ -4377,7 +4531,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "170"
  },
  {
   "title": "Blazing",
@@ -4431,7 +4587,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "158"
  },
  {
   "title": "BLAZOR",
@@ -4509,7 +4667,9 @@
     "of": 110,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "WONDERTRAVELER Project",
+  "bpm": "161"
  },
  {
   "title": "Bluish Rose",
@@ -4587,7 +4747,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "WyvernP",
+  "bpm": "130"
  },
  {
   "title": "BOOOM!!",
@@ -4659,7 +4821,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "RiraN",
+  "bpm": "160"
  },
  {
   "title": "BRAIN POWER",
@@ -4743,7 +4907,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "NOMA",
+  "bpm": "170-173"
  },
  {
   "title": "Break it Down",
@@ -4803,7 +4969,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAZO",
+  "bpm": "176"
  },
  {
   "title": "Break Out",
@@ -4869,7 +5037,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Lunatic Sounds",
+  "bpm": "175"
  },
  {
   "title": "Break Through Myself feat. Risa Yuzuki",
@@ -4941,7 +5111,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DJ Myosuke & Laur feat. Risa Yuzuki",
+  "bpm": "200"
  },
  {
   "title": "Bring Back The Beat",
@@ -4995,7 +5167,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Lunatic Sounds",
+  "bpm": "160"
  },
  {
   "title": "Broken Karma (PIU Edit)",
@@ -5055,7 +5229,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Quree",
+  "bpm": "180"
  },
  {
   "title": "Brown Sky",
@@ -5073,7 +5249,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "BSPower Explosion",
@@ -5139,7 +5317,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "180"
  },
  {
   "title": "Bullfighter's Song",
@@ -5205,7 +5385,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "168"
  },
  {
   "title": "Burn Out",
@@ -5265,7 +5447,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "WyvernP",
+  "bpm": "190"
  },
  {
   "title": "Butterfly",
@@ -5325,7 +5509,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX, Rorychesell (SID-SOUND)",
+  "bpm": "128"
  },
  {
   "title": "CALL ME BACK",
@@ -5415,7 +5601,9 @@
     "of": 20,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "TNX",
+  "bpm": "128"
  },
  {
   "title": "Campanella",
@@ -5469,7 +5657,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew",
+  "bpm": "140"
  },
  {
   "title": "Can I friend you on Bassbook? lol",
@@ -5547,7 +5737,9 @@
     "of": 110,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Camellia & Nanahira",
+  "bpm": "128"
  },
  {
   "title": "Can-can ~Orpheus in The Party Mix~",
@@ -5619,7 +5811,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sr. Lan Belmont",
+  "bpm": "195"
  },
  {
   "title": "Can-can ~Orpheus in The Party Mix~",
@@ -5637,7 +5831,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Sr. Lan Belmont",
+  "bpm": "195"
  },
  {
   "title": "Cannon X.1",
@@ -5697,7 +5893,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "185"
  },
  {
   "title": "Canon D",
@@ -5769,7 +5967,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "160"
  },
  {
   "title": "Canon D FULL Song MIX",
@@ -5787,7 +5987,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "160"
  },
  {
   "title": "Caprice of DJ Otada",
@@ -5805,7 +6007,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "180"
  },
  {
   "title": "Caprice of Otada",
@@ -5871,7 +6075,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "160"
  },
  {
   "title": "CARMEN BUS",
@@ -5931,7 +6137,9 @@
     "of": 85,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "StaticSphere & FUGU SUISAN",
+  "bpm": "170"
  },
  {
   "title": "Catastrophe",
@@ -5997,7 +6205,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "rareguy & MonstDeath",
+  "bpm": "202"
  },
  {
   "title": "CHAOS AGAIN",
@@ -6075,7 +6285,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "NAOKI underground Ω",
+  "bpm": "150-260"
  },
  {
   "title": "Chase Me",
@@ -6147,7 +6359,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "200"
  },
  {
   "title": "Chase Me",
@@ -6165,7 +6379,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "200"
  },
  {
   "title": "Chicken Wing",
@@ -6237,7 +6453,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "200"
  },
  {
   "title": "CHICKEN WING",
@@ -6255,7 +6473,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "200"
  },
  {
   "title": "Chimera",
@@ -6327,7 +6547,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "210"
  },
  {
   "title": "Chinese restaurant",
@@ -6387,7 +6609,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "175"
  },
  {
   "title": "Chobit Flavor",
@@ -6447,7 +6671,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "aran & t+pazolite",
+  "bpm": "180"
  },
  {
   "title": "Chopsticks Challenge",
@@ -6489,7 +6715,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "128"
  },
  {
   "title": "Chopsticks Challenge",
@@ -6507,7 +6735,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "128"
  },
  {
   "title": "Christmas Memories",
@@ -6561,7 +6791,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Warak",
+  "bpm": "170"
  },
  {
   "title": "Cleaner",
@@ -6633,7 +6865,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "203"
  },
  {
   "title": "Cleaner",
@@ -6651,7 +6885,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "203"
  },
  {
   "title": "Clematis Rapsodia",
@@ -6717,7 +6953,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Jehezukiel",
+  "bpm": "260"
  },
  {
   "title": "Close Your Eye",
@@ -6741,7 +6979,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "105"
  },
  {
   "title": "Club Night",
@@ -6807,7 +7047,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Matduke",
+  "bpm": "170"
  },
  {
   "title": "Clue",
@@ -6879,7 +7121,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Transin",
+  "bpm": "140"
  },
  {
   "title": "CO5M1C R4ILR0AD",
@@ -6939,7 +7183,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "kanone",
+  "bpm": "155"
  },
  {
   "title": "Come to Me",
@@ -6999,7 +7245,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "100-107"
  },
  {
   "title": "Conflict",
@@ -7083,7 +7331,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Siromaru + Cranky",
+  "bpm": "160"
  },
  {
   "title": "Cordiality",
@@ -7149,7 +7399,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Novasonic",
+  "bpm": "136"
  },
  {
   "title": "Cosmical Rhythm",
@@ -7215,7 +7467,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "128"
  },
  {
   "title": "Crash-Landing Rendezvous",
@@ -7281,7 +7535,9 @@
     "of": 104,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Xyris",
+  "bpm": "128-190"
  },
  {
   "title": "Crimson hood",
@@ -7359,7 +7615,9 @@
     "of": 113,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Springhead",
+  "bpm": "190"
  },
  {
   "title": "CROSS OVER feat. LyuU",
@@ -7425,7 +7683,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN feat. LyuU",
+  "bpm": "200"
  },
  {
   "title": "CROSS RAY (feat. 月下Lia)",
@@ -7497,7 +7757,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN",
+  "bpm": "176"
  },
  {
   "title": "CROSS SOUL",
@@ -7563,7 +7825,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN feat. Syepias",
+  "bpm": "200"
  },
  {
   "title": "Cross Time",
@@ -7635,7 +7899,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Brandy",
+  "bpm": "160"
  },
  {
   "title": "Crossing Delta",
@@ -7701,7 +7967,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "t+pazolite + Ginkiha + Hommarju",
+  "bpm": "180"
  },
  {
   "title": "Csikos Post",
@@ -7767,7 +8035,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "180"
  },
  {
   "title": "Curiosity Overdrive",
@@ -7833,7 +8103,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "t+pazolite",
+  "bpm": "192"
  },
  {
   "title": "Cutie Song",
@@ -7899,7 +8171,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "174"
  },
  {
   "title": "Cycling!",
@@ -7965,7 +8239,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yamajet feat. あまね (COOL&CREATE)",
+  "bpm": "220"
  },
  {
   "title": "Cygnus",
@@ -8043,7 +8319,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "188"
  },
  {
   "title": "D",
@@ -8103,7 +8381,9 @@
     "of": 124,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "180"
  },
  {
   "title": "D Gang",
@@ -8169,7 +8449,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "150"
  },
  {
   "title": "Dance with me",
@@ -8223,7 +8505,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "122"
  },
  {
   "title": "Dancing",
@@ -8289,7 +8573,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Said",
+  "bpm": "151"
  },
  {
   "title": "Danger & Danger",
@@ -8367,7 +8653,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cranky",
+  "bpm": "155"
  },
  {
   "title": "Darkside Of The Mind",
@@ -8427,7 +8715,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DJ Myosuke",
+  "bpm": "220"
  },
  {
   "title": "Dead End",
@@ -8493,7 +8783,9 @@
     "of": 4,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cosmograph",
+  "bpm": "212"
  },
  {
   "title": "Death Moon",
@@ -8565,7 +8857,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "160"
  },
  {
   "title": "Death Moon",
@@ -8583,7 +8877,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "160"
  },
  {
   "title": "Deca Dance",
@@ -8649,7 +8945,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yooh",
+  "bpm": "160"
  },
  {
   "title": "Dement ~After Legend~",
@@ -8709,7 +9007,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Lunatic Sounds",
+  "bpm": "210"
  },
  {
   "title": "Demon of Laplace",
@@ -8769,7 +9069,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Quree",
+  "bpm": "144"
  },
  {
   "title": "Desaparecer",
@@ -8787,7 +9089,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Applesoda vs MAX",
+  "bpm": "174"
  },
  {
   "title": "Destination",
@@ -8853,7 +9157,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "150"
  },
  {
   "title": "Destination",
@@ -8871,7 +9177,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "150"
  },
  {
   "title": "Destr0yer",
@@ -8931,7 +9239,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sakuzyo",
+  "bpm": "90"
  },
  {
   "title": "DESTRUCIMATE",
@@ -8997,7 +9307,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "KURORAK",
+  "bpm": "193"
  },
  {
   "title": "DIE ANOTHER DAY",
@@ -9081,7 +9393,9 @@
     "of": 93,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "TNX",
+  "bpm": "98"
  },
  {
   "title": "Digitalis",
@@ -9147,7 +9461,9 @@
     "of": 110,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "NeLiME",
+  "bpm": "160"
  },
  {
   "title": "Dignity",
@@ -9225,7 +9541,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Crash",
+  "bpm": "195"
  },
  {
   "title": "DIGNITY FULL SONG MIX",
@@ -9243,7 +9561,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Crash",
+  "bpm": "195"
  },
  {
   "title": "District 1",
@@ -9303,7 +9623,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "158"
  },
  {
   "title": "DISTRICT V",
@@ -9321,7 +9643,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Zekk vs MAX",
+  "bpm": "178"
  },
  {
   "title": "DJ Otada",
@@ -9387,7 +9711,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "180"
  },
  {
   "title": "Do It Reggae Style",
@@ -9417,7 +9743,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "96"
  },
  {
   "title": "Do the Dance",
@@ -9507,7 +9835,9 @@
     "of": 20,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "ILLIT",
+  "bpm": "130"
  },
  {
   "title": "Do U Know That-Old School",
@@ -9549,7 +9879,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "120"
  },
  {
   "title": "Dolly Kiss",
@@ -9603,7 +9935,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "149"
  },
  {
   "title": "Donatello",
@@ -9651,7 +9985,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Triplestar",
+  "bpm": "175"
  },
  {
   "title": "Doppelganger",
@@ -9729,7 +10065,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MonstDeath",
+  "bpm": "210"
  },
  {
   "title": "Dr. KOA",
@@ -9747,7 +10085,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "156"
  },
  {
   "title": "Dr. M",
@@ -9819,7 +10159,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "145"
  },
  {
   "title": "Dream To Nightmare",
@@ -9861,7 +10203,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nightmare",
+  "bpm": "178"
  },
  {
   "title": "Dreamchasers",
@@ -9927,7 +10271,9 @@
     "of": 104,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "s-don",
+  "bpm": "155"
  },
  {
   "title": "Dual Racing <RED vs BLUE>",
@@ -9993,7 +10339,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato & r300k",
+  "bpm": "165"
  },
  {
   "title": "DUEL",
@@ -10071,7 +10419,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew & D_AAN",
+  "bpm": "155"
  },
  {
   "title": "DUEL",
@@ -10089,7 +10439,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Cashew & D_AAN",
+  "bpm": "155"
  },
  {
   "title": "E.O.N",
@@ -10167,7 +10519,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HiTECH NINJA",
+  "bpm": "165"
  },
  {
   "title": "Earendel",
@@ -10239,7 +10593,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Palami feat. neur6sia",
+  "bpm": "180"
  },
  {
   "title": "ELEVATE",
@@ -10323,7 +10679,9 @@
     "of": 110,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Jorts",
+  "bpm": "174"
  },
  {
   "title": "Elise",
@@ -10395,7 +10753,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "162"
  },
  {
   "title": "Elysium",
@@ -10443,7 +10803,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Warak",
+  "bpm": "128"
  },
  {
   "title": "EMOMOMO",
@@ -10515,7 +10877,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Ras",
+  "bpm": "145"
  },
  {
   "title": "Emperor",
@@ -10563,7 +10927,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "150"
  },
  {
   "title": "Energy Synergy Matrix",
@@ -10629,7 +10995,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Tanchiky",
+  "bpm": "160"
  },
  {
   "title": "Enjoy The Show",
@@ -10695,7 +11063,9 @@
     "of": 114,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "RiraN ft. Negoto Bunnyla",
+  "bpm": "160"
  },
  {
   "title": "ERRORCODE: 0",
@@ -10713,7 +11083,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin remixed by SUNNY",
+  "bpm": "200.1"
  },
  {
   "title": "Escape",
@@ -10773,7 +11145,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "D_AAN",
+  "bpm": "220"
  },
  {
   "title": "ESP",
@@ -10845,7 +11219,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "175"
  },
  {
   "title": "Eternal Universe",
@@ -10917,7 +11293,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Quree",
+  "bpm": "200"
  },
  {
   "title": "Etude Op 10-4",
@@ -10983,7 +11361,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "176"
  },
  {
   "title": "Euphorianic",
@@ -11061,7 +11441,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "140"
  },
  {
   "title": "Euphorianic",
@@ -11079,7 +11461,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "140"
  },
  {
   "title": "Everybody Got 2 Know",
@@ -11097,7 +11481,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "128"
  },
  {
   "title": "Extravaganza",
@@ -11169,7 +11555,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "195"
  },
  {
   "title": "Extravaganza",
@@ -11187,7 +11575,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "195"
  },
  {
   "title": "Extreme Music School 1st period feat. Nanahira",
@@ -11247,7 +11637,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Massive New Krew & RoughSketch feat. Nanahira",
+  "bpm": "210"
  },
  {
   "title": "Extreme Music School 2nd period feat. Nanahira",
@@ -11307,7 +11699,9 @@
     "of": 124,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Massive New Krew & RoughSketch feat. Nanahira",
+  "bpm": "210"
  },
  {
   "title": "F(R)IEND",
@@ -11379,7 +11773,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "D_AAN",
+  "bpm": "200"
  },
  {
   "title": "Fallen Angel",
@@ -11439,7 +11835,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura ft. Ariel",
+  "bpm": "157"
  },
  {
   "title": "Falling Stars",
@@ -11511,7 +11909,9 @@
     "of": 86,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "WyvernP",
+  "bpm": "200"
  },
  {
   "title": "Faster Z",
@@ -11589,7 +11989,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "162"
  },
  {
   "title": "Feel My Happiness",
@@ -11643,7 +12045,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "3R2",
+  "bpm": "175"
  },
  {
   "title": "Festival of Death Moon",
@@ -11721,7 +12125,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "204"
  },
  {
   "title": "FFF",
@@ -11775,7 +12181,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "FFF",
@@ -11793,7 +12201,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "Final Audition",
@@ -11853,7 +12263,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "130.5"
  },
  {
   "title": "Final Audition 2",
@@ -11919,7 +12331,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "130"
  },
  {
   "title": "Final Audition 2",
@@ -11937,7 +12351,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "130"
  },
  {
   "title": "Final Audition 3",
@@ -12003,7 +12419,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "130.5"
  },
  {
   "title": "Final Audition 3",
@@ -12021,7 +12439,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "130.5"
  },
  {
   "title": "Final Audition Ep. 1",
@@ -12093,7 +12513,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "189"
  },
  {
   "title": "Final Audition Ep. 2-1",
@@ -12165,7 +12587,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "170"
  },
  {
   "title": "Final Audition Ep. 2-2",
@@ -12231,7 +12655,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "200"
  },
  {
   "title": "Final Audition Ep. 2-X",
@@ -12291,7 +12717,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "170"
  },
  {
   "title": "Final Audition EP. 2-X",
@@ -12309,7 +12737,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "170"
  },
  {
   "title": "Fire Noodle Challenge",
@@ -12327,7 +12757,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "185"
  },
  {
   "title": "Fires of Destiny",
@@ -12393,7 +12825,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Jehezukiel",
+  "bpm": "155"
  },
  {
   "title": "First Love",
@@ -12435,7 +12869,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "104"
  },
  {
   "title": "Flavor Step!",
@@ -12495,7 +12931,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "EmoCosine",
+  "bpm": "150"
  },
  {
   "title": "FLVSH OUT",
@@ -12567,7 +13005,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Getty",
+  "bpm": "160"
  },
  {
   "title": "Fly high",
@@ -12651,7 +13091,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "154"
  },
  {
   "title": "Follow Me",
@@ -12711,7 +13153,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "155"
  },
  {
   "title": "Force of Ra",
@@ -12765,7 +13209,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "180"
  },
  {
   "title": "Forgotten Vampire",
@@ -12849,7 +13295,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "WyvernP",
+  "bpm": "137"
  },
  {
   "title": "Fracture Temporelle",
@@ -12921,7 +13369,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Kurokotei",
+  "bpm": "232"
  },
  {
   "title": "Free Style",
@@ -12963,7 +13413,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "99"
  },
  {
   "title": "FREEDOM DiVE",
@@ -13029,7 +13481,9 @@
     "of": 182,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "xi",
+  "bpm": "222.22"
  },
  {
   "title": "Full Moon",
@@ -13101,7 +13555,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "190"
  },
  {
   "title": "Full Moon",
@@ -13119,7 +13575,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "190"
  },
  {
   "title": "Further",
@@ -13191,7 +13649,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "194"
  },
  {
   "title": "Galaxy Collapse",
@@ -13269,7 +13729,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Kurokotei",
+  "bpm": "150-320"
  },
  {
   "title": "Gargoyle",
@@ -13335,7 +13797,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sanxion7",
+  "bpm": "150"
  },
  {
   "title": "Gargoyle",
@@ -13353,7 +13817,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Sanxion7",
+  "bpm": ""
  },
  {
   "title": "Get Up (and go)",
@@ -13407,7 +13873,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "164"
  },
  {
   "title": "Get Up!",
@@ -13467,7 +13935,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "180"
  },
  {
   "title": "Get Your Groove On",
@@ -13515,7 +13985,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "96"
  },
  {
   "title": "Ghost Bloody Train",
@@ -13593,7 +14065,9 @@
     "of": 110,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Fiverwater",
+  "bpm": "192"
  },
  {
   "title": "Ghroth",
@@ -13665,7 +14139,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "212"
  },
  {
   "title": "Ghroth",
@@ -13683,7 +14159,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "212"
  },
  {
   "title": "Giselle",
@@ -13755,7 +14233,9 @@
     "of": 138,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sobrem a.k.a. Widowmaker",
+  "bpm": "128-152"
  },
  {
   "title": "Glimmer Gleam",
@@ -13815,7 +14295,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "85"
  },
  {
   "title": "GLORIA",
@@ -13887,7 +14369,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Croire",
+  "bpm": "245"
  },
  {
   "title": "God Mode 2.0 feat. Skizzo",
@@ -13953,7 +14437,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato feat. Skizzo",
+  "bpm": "155"
  },
  {
   "title": "God Mode feat. skizzo",
@@ -14019,7 +14505,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato, Skizzo",
+  "bpm": "152"
  },
  {
   "title": "Good Night",
@@ -14097,7 +14585,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "196"
  },
  {
   "title": "GOOD NIGHT",
@@ -14115,7 +14605,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "196"
  },
  {
   "title": "GOODBOUNCE",
@@ -14181,7 +14673,9 @@
     "of": 85,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "EBIMAYO",
+  "bpm": "180"
  },
  {
   "title": "GOODTEK",
@@ -14253,7 +14747,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "EBIMAYO",
+  "bpm": "190"
  },
  {
   "title": "Gothique Resonance",
@@ -14307,7 +14803,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "P4Koo",
+  "bpm": "174"
  },
  {
   "title": "Guitar Man",
@@ -14355,7 +14853,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "120"
  },
  {
   "title": "Gun Rock",
@@ -14415,7 +14915,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "104"
  },
  {
   "title": "Halcyon",
@@ -14475,7 +14977,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "xi",
+  "bpm": "40-191"
  },
  {
   "title": "Halloween Party ~Multiverse~",
@@ -14547,7 +15051,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "160"
  },
  {
   "title": "Halloween Party ~Multiverse~",
@@ -14565,7 +15071,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "160"
  },
  {
   "title": "Hardkore of the North",
@@ -14625,7 +15133,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Diclonius Kid",
+  "bpm": "190"
  },
  {
   "title": "Harmagedon",
@@ -14697,7 +15207,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN vs lixound",
+  "bpm": "194"
  },
  {
   "title": "Headless Chicken",
@@ -14763,7 +15275,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "r300k",
+  "bpm": "90.5"
  },
  {
   "title": "Heart Attack",
@@ -14823,7 +15337,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DJ Counterforce",
+  "bpm": "148"
  },
  {
   "title": "HEART RABBIT COASTER",
@@ -14895,7 +15411,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "200"
  },
  {
   "title": "Heliosphere",
@@ -14955,7 +15473,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BlackY",
+  "bpm": "182"
  },
  {
   "title": "HELIX",
@@ -15033,7 +15553,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ESTi",
+  "bpm": "175"
  },
  {
   "title": "Hellfire",
@@ -15099,7 +15621,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "170"
  },
  {
   "title": "Hello",
@@ -15135,7 +15659,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140"
  },
  {
   "title": "Hello William",
@@ -15195,7 +15721,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "170"
  },
  {
   "title": "Hercules",
@@ -15261,7 +15789,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Abel",
+  "bpm": "195"
  },
  {
   "title": "Hestia",
@@ -15315,7 +15845,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Gentle Stick",
+  "bpm": "150"
  },
  {
   "title": "Hey U",
@@ -15369,7 +15901,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAZO",
+  "bpm": "162"
  },
  {
   "title": "Hi Bi",
@@ -15429,7 +15963,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "145"
  },
  {
   "title": "Higgledy Piggledy",
@@ -15501,7 +16037,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "150"
  },
  {
   "title": "Highway Chaser",
@@ -15567,7 +16105,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cosmograph",
+  "bpm": "155"
  },
  {
   "title": "Horang Pungryuga",
@@ -15645,7 +16185,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sangnoksu feat. HANANA",
+  "bpm": "160"
  },
  {
   "title": "Houseplan",
@@ -15711,7 +16253,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Houseplan",
+  "bpm": "128"
  },
  {
   "title": "HTTP",
@@ -15789,7 +16333,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Quree",
+  "bpm": "147"
  },
  {
   "title": "Human Extinction (PIU Edit.)",
@@ -15855,7 +16401,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MonstDeath",
+  "bpm": "199"
  },
  {
   "title": "Hungarian Dance V",
@@ -15921,7 +16469,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "145"
  },
  {
   "title": "HUSH",
@@ -15975,7 +16525,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yassi Pressman, Nadine Lustre",
+  "bpm": "82"
  },
  {
   "title": "HUSH",
@@ -15993,7 +16545,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yassi Pressman, Nadine Lustre",
+  "bpm": "82"
  },
  {
   "title": "Hyacinth",
@@ -16059,7 +16613,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "192"
  },
  {
   "title": "Hymn of Golden Glory",
@@ -16119,7 +16675,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Essbee",
+  "bpm": "244"
  },
  {
   "title": "Hymn of Golden Glory",
@@ -16137,7 +16695,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Essbee",
+  "bpm": "244"
  },
  {
   "title": "Hypercube",
@@ -16197,7 +16757,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "145"
  },
  {
   "title": "Hyperion",
@@ -16257,7 +16819,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "M2U",
+  "bpm": "145"
  },
  {
   "title": "Hyperion",
@@ -16275,7 +16839,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "M2U",
+  "bpm": "145"
  },
  {
   "title": "Hypnosis(SynthWulf Mix)",
@@ -16341,7 +16907,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa, SynthWulf",
+  "bpm": "175"
  },
  {
   "title": "I DONT CARE",
@@ -16431,7 +16999,9 @@
     "of": 17,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Baby DONT Cry",
+  "bpm": "165"
  },
  {
   "title": "I Want U",
@@ -16503,7 +17073,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "156"
  },
  {
   "title": "I Want U",
@@ -16521,7 +17093,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "156"
  },
  {
   "title": "Ice of Death",
@@ -16587,7 +17161,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Fiverwater",
+  "bpm": "172"
  },
  {
   "title": "Idealized Romance",
@@ -16653,7 +17229,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "void",
+  "bpm": "140"
  },
  {
   "title": "Ignis Fatuus(DM Ashura Mix)",
@@ -16719,7 +17297,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa, DM Ashura",
+  "bpm": "220"
  },
  {
   "title": "Ignis Fatuus(DM Ashura Mix)",
@@ -16737,7 +17317,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "220"
  },
  {
   "title": "Imaginarized City",
@@ -16809,7 +17391,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Reku Mochizuki",
+  "bpm": "156"
  },
  {
   "title": "Imagination",
@@ -16863,7 +17447,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "180"
  },
  {
   "title": "Imperium",
@@ -16929,7 +17515,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sakuzyo",
+  "bpm": "174"
  },
  {
   "title": "Imprinting",
@@ -17001,7 +17589,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sakuzyo",
+  "bpm": "175"
  },
  {
   "title": "Indestructible",
@@ -17073,7 +17663,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Matduke",
+  "bpm": "174"
  },
  {
   "title": "INFiNiTE ENERZY -Overdoze-",
@@ -17145,7 +17737,9 @@
     "of": 124,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Reku Mochizuki",
+  "bpm": "180"
  },
  {
   "title": "INFINITY",
@@ -17205,7 +17799,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Lunatic Sounds",
+  "bpm": "175"
  },
  {
   "title": "Infinity RMX",
@@ -17223,7 +17819,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SynthWulf, MAX",
+  "bpm": "175"
  },
  {
   "title": "Interference",
@@ -17271,7 +17869,9 @@
     "of": 124,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "180.4"
  },
  {
   "title": "Interference",
@@ -17289,7 +17889,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "180.4"
  },
  {
   "title": "INVASION",
@@ -17355,7 +17957,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "D_AAN",
+  "bpm": "220"
  },
  {
   "title": "Iolite Sky",
@@ -17433,7 +18037,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "90"
  },
  {
   "title": "iRELLiA",
@@ -17505,7 +18111,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN",
+  "bpm": "204"
  },
  {
   "title": "J Bong",
@@ -17559,7 +18167,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140"
  },
  {
   "title": "Jam O Beat",
@@ -17595,7 +18205,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "120"
  },
  {
   "title": "JANUS",
@@ -17655,7 +18267,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "174"
  },
  {
   "title": "Jogging",
@@ -17727,7 +18341,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "LUCY",
+  "bpm": "138"
  },
  {
   "title": "Jonathan's Dream",
@@ -17793,7 +18409,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX, Seorryang (SID-SOUND)",
+  "bpm": "140"
  },
  {
   "title": "Jump",
@@ -17841,7 +18459,9 @@
     "of": 150,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "96"
  },
  {
   "title": "Jupin",
@@ -17913,7 +18533,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sobrem",
+  "bpm": "173"
  },
  {
   "title": "Jupin",
@@ -17931,7 +18553,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Sobrem",
+  "bpm": "173"
  },
  {
   "title": "Just Hold On (To All Fighters)",
@@ -18003,7 +18627,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "void",
+  "bpm": "170"
  },
  {
   "title": "K.O.A : Alice In Wonderworld",
@@ -18063,7 +18689,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "156"
  },
  {
   "title": "K.O.A : Alice in Wonderworld",
@@ -18081,7 +18709,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "156"
  },
  {
   "title": "Karyawisata",
@@ -18153,7 +18783,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Vesuvia x REDSHiFT",
+  "bpm": "173"
  },
  {
   "title": "Kasou Shinja",
@@ -18225,7 +18857,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "170"
  },
  {
   "title": "Kasou Shinja",
@@ -18243,7 +18877,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "170"
  },
  {
   "title": "Katkoi",
@@ -18315,7 +18951,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "M2U",
+  "bpm": "180"
  },
  {
   "title": "Keep On!",
@@ -18387,7 +19025,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "AmamoriP",
+  "bpm": "185"
  },
  {
   "title": "Kill Them!",
@@ -18441,7 +19081,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Archefluxx",
+  "bpm": "170"
  },
  {
   "title": "Kimchi Fingers",
@@ -18489,7 +19131,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Garlic Squad",
+  "bpm": "190"
  },
  {
   "title": "Kitty Cat",
@@ -18543,7 +19187,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Coconut",
+  "bpm": "128"
  },
  {
   "title": "Kokugen Kairou Labyrinth",
@@ -18615,7 +19261,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "A:llhα, ANE, 2riA",
+  "bpm": "215"
  },
  {
   "title": "KUGUTSU",
@@ -18681,7 +19329,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "onoken",
+  "bpm": "220"
  },
  {
   "title": "L (PIU Edit)",
@@ -18747,7 +19397,9 @@
     "of": 124,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Ice",
+  "bpm": "155"
  },
  {
   "title": "La Cinquantaine",
@@ -18819,7 +19471,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Pory",
+  "bpm": "164"
  },
  {
   "title": "Lacrimosa",
@@ -18903,7 +19557,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Fiverwater",
+  "bpm": "210"
  },
  {
   "title": "Ladybug",
@@ -18951,7 +19607,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Coconut",
+  "bpm": "133"
  },
  {
   "title": "Lala",
@@ -19011,7 +19669,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yassi Pressman",
+  "bpm": "126"
  },
  {
   "title": "Last Rebirth",
@@ -19083,7 +19743,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "120"
  },
  {
   "title": "Latino Virus",
@@ -19137,7 +19799,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Warak",
+  "bpm": "170"
  },
  {
   "title": "Le Grand Bleu",
@@ -19203,7 +19867,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "KIEN",
+  "bpm": "165"
  },
  {
   "title": "Le Grand Rouge",
@@ -19257,7 +19923,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "KIEN",
+  "bpm": "166"
  },
  {
   "title": "Le Nozze di Figaro ~Celebrazione Remix~",
@@ -19317,7 +19985,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sr. Lan Belmont",
+  "bpm": "172"
  },
  {
   "title": "Leakage Voltage",
@@ -19377,7 +20047,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "180"
  },
  {
   "title": "Leather",
@@ -19395,7 +20067,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "Legendary Dominion",
@@ -19461,7 +20135,9 @@
     "of": 113,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Laur",
+  "bpm": "210"
  },
  {
   "title": "Lepton Strike",
@@ -19527,7 +20203,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "183"
  },
  {
   "title": "Life is PIANO",
@@ -19599,7 +20277,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Junk",
+  "bpm": "133"
  },
  {
   "title": "Like Me",
@@ -19653,7 +20333,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "155"
  },
  {
   "title": "Little Munchkin",
@@ -19731,7 +20413,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Castellia",
+  "bpm": "180"
  },
  {
   "title": "Log In",
@@ -19791,7 +20475,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "140"
  },
  {
   "title": "Lohxia",
@@ -19851,7 +20537,9 @@
     "of": 124,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "The Musical Ghost",
+  "bpm": "155"
  },
  {
   "title": "Loki",
@@ -19905,7 +20593,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Lotze",
+  "bpm": "140"
  },
  {
   "title": "Love is a Danger Zone",
@@ -19971,7 +20661,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140"
  },
  {
   "title": "Love is a Danger Zone",
@@ -19989,7 +20681,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140"
  },
  {
   "title": "Love Is A Danger Zone (Cranky Mix)",
@@ -20061,7 +20755,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa, Cranky",
+  "bpm": "155"
  },
  {
   "title": "Love is a danger zone (try to B.P.M.)",
@@ -20073,7 +20769,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140-169"
  },
  {
   "title": "Love is a Danger Zone 2 Full Song",
@@ -20091,7 +20789,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "100-162"
  },
  {
   "title": "Love is a Danger Zone pt. 2",
@@ -20151,7 +20851,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "162"
  },
  {
   "title": "Love is a Danger Zone pt. 2",
@@ -20169,7 +20871,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "162"
  },
  {
   "title": "Love is a Danger Zone pt.2 another",
@@ -20199,7 +20903,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "162"
  },
  {
   "title": "Lucid Dream",
@@ -20259,7 +20965,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cosmograph",
+  "bpm": "173"
  },
  {
   "title": "Lucid(PIU Edit)",
@@ -20325,7 +21033,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yak Won",
+  "bpm": "40-190"
  },
  {
   "title": "Macaron Day",
@@ -20379,7 +21089,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN",
+  "bpm": "173"
  },
  {
   "title": "Mad5cience",
@@ -20427,7 +21139,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Paul Bazooka",
+  "bpm": "130"
  },
  {
   "title": "Magical Vacation",
@@ -20493,7 +21207,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "154"
  },
  {
   "title": "Mahika",
@@ -20559,7 +21275,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "The Musical Ghost",
+  "bpm": "188"
  },
  {
   "title": "Maria",
@@ -20613,7 +21331,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "136"
  },
  {
   "title": "MATADOR",
@@ -20685,7 +21405,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cranky",
+  "bpm": "168"
  },
  {
   "title": "MEGAHEARTZ",
@@ -20751,7 +21473,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DJ Noriken",
+  "bpm": "200"
  },
  {
   "title": "Mental Rider",
@@ -20811,7 +21535,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SQUAR",
+  "bpm": "120-140"
  },
  {
   "title": "Mephitz",
@@ -20889,7 +21615,9 @@
     "of": 82,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "litmus* as Ester",
+  "bpm": "195"
  },
  {
   "title": "Meteo5cience (GADGET mix)",
@@ -20907,7 +21635,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Paul Bazooka remixed by MAX",
+  "bpm": "140"
  },
  {
   "title": "Meteorize",
@@ -20973,7 +21703,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Paul Bazooka",
+  "bpm": "136"
  },
  {
   "title": "Midnight Blue",
@@ -21003,7 +21735,9 @@
     "of": 85,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "80"
  },
  {
   "title": "MilK",
@@ -21075,7 +21809,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Morimori Atsushi",
+  "bpm": "150"
  },
  {
   "title": "Milky Way Galaxy",
@@ -21123,7 +21859,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "3R2",
+  "bpm": "175"
  },
  {
   "title": "Miss S' story",
@@ -21159,7 +21897,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "111"
  },
  {
   "title": "Mission Possible",
@@ -21201,7 +21941,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "124"
  },
  {
   "title": "Mission Possible -Blow Back-",
@@ -21237,7 +21979,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "128"
  },
  {
   "title": "Mitotsudaira",
@@ -21303,7 +22047,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ETIA.",
+  "bpm": "136"
  },
  {
   "title": "Moment Day",
@@ -21381,7 +22127,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "158"
  },
  {
   "title": "Money",
@@ -21417,7 +22165,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "130"
  },
  {
   "title": "Money Fingers",
@@ -21435,7 +22185,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "170"
  },
  {
   "title": "Monkey Fingers",
@@ -21483,7 +22235,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "186"
  },
  {
   "title": "Monkey Fingers 2",
@@ -21531,7 +22285,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "180"
  },
  {
   "title": "Monolith",
@@ -21597,7 +22353,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Affinity",
+  "bpm": "196"
  },
  {
   "title": "Moonlight",
@@ -21669,7 +22427,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "180"
  },
  {
   "title": "Moonlight",
@@ -21687,7 +22447,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "180"
  },
  {
   "title": "Mopemope",
@@ -21759,7 +22521,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "LeaF",
+  "bpm": "100"
  },
  {
   "title": "Move That Body!",
@@ -21825,7 +22589,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura feat. Skizzo, Hanna Stockzell",
+  "bpm": "145"
  },
  {
   "title": "Move That Body!",
@@ -21843,7 +22609,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "DM Ashura feat. Skizzo, Hanna Stockzell",
+  "bpm": "145"
  },
  {
   "title": "Move That Body!",
@@ -21861,7 +22629,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "145"
  },
  {
   "title": "Mr. Larpus",
@@ -21939,7 +22709,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "190"
  },
  {
   "title": "msgoon RMX pt.6",
@@ -21957,7 +22729,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "msgoon",
+  "bpm": "150"
  },
  {
   "title": "MURDOCH",
@@ -22023,7 +22797,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "WONDERTRAVELER Project",
+  "bpm": "179"
  },
  {
   "title": "Murdoch vs Otada",
@@ -22095,7 +22871,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ESPITZ vs WONDERTRAVELER Project",
+  "bpm": "180"
  },
  {
   "title": "Murdoch vs Otada",
@@ -22113,7 +22891,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "ESPITZ vs WONDERTRAVELER Project",
+  "bpm": "180"
  },
  {
   "title": "My Dreams",
@@ -22167,7 +22947,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "136"
  },
  {
   "title": "My Way",
@@ -22221,7 +23003,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "118"
  },
  {
   "title": "N",
@@ -22257,7 +23041,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "106"
  },
  {
   "title": "Nade Nade",
@@ -22311,7 +23097,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "100"
  },
  {
   "title": "Naissance",
@@ -22365,7 +23153,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "136"
  },
  {
   "title": "Naissance 2",
@@ -22407,7 +23197,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "129"
  },
  {
   "title": "Nakakapagpabagabag",
@@ -22455,7 +23247,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dasu feat. Kagamine Len",
+  "bpm": "145"
  },
  {
   "title": "Napalm",
@@ -22503,7 +23297,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "185"
  },
  {
   "title": "Native",
@@ -22563,7 +23359,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "135"
  },
  {
   "title": "Necromancy",
@@ -22629,7 +23427,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Zircon",
+  "bpm": "173"
  },
  {
   "title": "Nemesis",
@@ -22689,7 +23489,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "M2U",
+  "bpm": "160"
  },
  {
   "title": "NEMONEMO",
@@ -22779,7 +23581,9 @@
     "of": 100,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "YENA",
+  "bpm": "138"
  },
  {
   "title": "Neo Catharsis",
@@ -22851,7 +23655,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "TAG underground overlay",
+  "bpm": "120-300"
  },
  {
   "title": "Neo Catharsis",
@@ -22869,7 +23675,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "TAG underground overlay",
+  "bpm": "120-300"
  },
  {
   "title": "New Rose",
@@ -22929,7 +23737,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Hommarju",
+  "bpm": "190"
  },
  {
   "title": "Night Duty",
@@ -23001,7 +23811,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "A.V.",
+  "bpm": "140"
  },
  {
   "title": "Nightmare",
@@ -23037,7 +23849,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "120"
  },
  {
   "title": "NightTheater",
@@ -23103,7 +23917,9 @@
     "of": 86,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "*wakadori",
+  "bpm": "151"
  },
  {
   "title": "Nihilism - Another Ver.-",
@@ -23163,7 +23979,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "190"
  },
  {
   "title": "NON STOP REMIX: Mix 3-3",
@@ -23181,7 +23999,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "99"
  },
  {
   "title": "NON STOP REMIX: Mix 9-5",
@@ -23199,7 +24019,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "200"
  },
  {
   "title": "Nostalgia",
@@ -23277,7 +24099,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Woody",
+  "bpm": "100"
  },
  {
   "title": "NX Opening",
@@ -23295,7 +24119,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "133"
  },
  {
   "title": "Nyan-turne (feat. KuTiNA)",
@@ -23361,7 +24187,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew & Castellia feat. KuTiNA",
+  "bpm": "202.1"
  },
  {
   "title": "Nyarlathotep",
@@ -23433,7 +24261,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "200"
  },
  {
   "title": "Nyarlathotep",
@@ -23451,7 +24281,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "200"
  },
  {
   "title": "Obelisque",
@@ -23523,7 +24355,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ESTi x M2U",
+  "bpm": "130"
  },
  {
   "title": "Obliteration",
@@ -23583,7 +24417,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ATAS",
+  "bpm": "150"
  },
  {
   "title": "Odin",
@@ -23655,7 +24491,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Gram",
+  "bpm": "200"
  },
  {
   "title": "Oh! Rosa!",
@@ -23691,7 +24529,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "148"
  },
  {
   "title": "Orbit Stabilizer",
@@ -23757,7 +24597,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "155"
  },
  {
   "title": "Over the Horizon",
@@ -23817,7 +24659,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yamajet",
+  "bpm": "190"
  },
  {
   "title": "Overblow",
@@ -23889,7 +24733,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "155"
  },
  {
   "title": "Overblow",
@@ -23907,7 +24753,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "155"
  },
  {
   "title": "Overblow2",
@@ -23967,7 +24815,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "155"
  },
  {
   "title": "OVERNIGHT FLOWER",
@@ -24045,7 +24895,9 @@
     "of": 154,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "P*Light",
+  "bpm": "210"
  },
  {
   "title": "Oy Oy Oy",
@@ -24093,7 +24945,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "148"
  },
  {
   "title": "Papa Gonzales",
@@ -24153,7 +25007,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "145"
  },
  {
   "title": "PaPa helloizing",
@@ -24171,7 +25027,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "145-158"
  },
  {
   "title": "Papasito (feat. KuTiNA)",
@@ -24189,7 +25047,9 @@
     "of": 17,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yakikaze & Cashew feat. KuTiNA",
+  "bpm": "128"
  },
  {
   "title": "Papasito feat. KuTiNA",
@@ -24273,7 +25133,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yakikaze & Cashew feat. KuTiNA",
+  "bpm": "128"
  },
  {
   "title": "PARADOXX",
@@ -24291,7 +25153,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SLAM, Nato",
+  "bpm": "220"
  },
  {
   "title": "Paradoxx",
@@ -24309,7 +25173,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SLAM & Nato",
+  "bpm": "220"
  },
  {
   "title": "Passacaglia",
@@ -24387,7 +25253,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "175"
  },
  {
   "title": "Passacaglia",
@@ -24405,7 +25273,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "175"
  },
  {
   "title": "Passacaglia II",
@@ -24471,7 +25341,9 @@
     "of": 86,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "170-400"
  },
  {
   "title": "Passing Rider",
@@ -24525,7 +25397,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "mzet:-P",
+  "bpm": "175"
  },
  {
   "title": "Pavane",
@@ -24579,7 +25453,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin, V.A.",
+  "bpm": "160"
  },
  {
   "title": "Paved Garden",
@@ -24651,7 +25527,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Ginkiha",
+  "bpm": "187"
  },
  {
   "title": "Perpetual",
@@ -24729,7 +25607,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Qu-ail",
+  "bpm": "180"
  },
  {
   "title": "Phalanx \"RS2018 edit\"",
@@ -24801,7 +25681,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cranky vs kors k",
+  "bpm": "145"
  },
  {
   "title": "Phantom",
@@ -24867,7 +25749,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "136"
  },
  {
   "title": "Phantom -Intermezzo-",
@@ -24939,7 +25823,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "140"
  },
  {
   "title": "Phoenix Opening",
@@ -24957,7 +25843,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "174"
  },
  {
   "title": "PHYSALIS",
@@ -25029,7 +25917,9 @@
     "of": 104,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "TAG",
+  "bpm": "200"
  },
  {
   "title": "Pine Nut",
@@ -25071,7 +25961,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "Pneumonoultramicroscopicsilicovolcanoconiosis ft. Kagamine Len/GUMI",
@@ -25113,7 +26005,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dasu ft. Kagamine Len / GUMI",
+  "bpm": "156"
  },
  {
   "title": "Point Break",
@@ -25173,7 +26067,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "92"
  },
  {
   "title": "POINT ZERO 2",
@@ -25233,7 +26129,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "170"
  },
  {
   "title": "Point Zero One",
@@ -25287,7 +26185,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "170"
  },
  {
   "title": "Pop Sequence",
@@ -25353,7 +26253,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Hommarju",
+  "bpm": "110"
  },
  {
   "title": "Pop The Track",
@@ -25425,7 +26327,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "J-Mi, Midi-D Ft. Hanna Stockzell",
+  "bpm": "160"
  },
  {
   "title": "Pop The Track",
@@ -25443,7 +26347,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "J-Mi, Midi-D Ft. Hanna Stockzell",
+  "bpm": "160"
  },
  {
   "title": "Poppin' Shower",
@@ -25503,7 +26409,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "P*Light",
+  "bpm": "175"
  },
  {
   "title": "Poseidon",
@@ -25569,7 +26477,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Quree",
+  "bpm": "160"
  },
  {
   "title": "Poseidon",
@@ -25587,7 +26497,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Quree",
+  "bpm": "160"
  },
  {
   "title": "PRiMA MATERiA",
@@ -25647,7 +26559,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "xi",
+  "bpm": "187"
  },
  {
   "title": "PRiMA MATERiA",
@@ -25665,7 +26579,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "xi",
+  "bpm": "187"
  },
  {
   "title": "PRIME",
@@ -25743,7 +26659,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "TatshMusicCircle",
+  "bpm": "165"
  },
  {
   "title": "PRIME Opening",
@@ -25761,7 +26679,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "128"
  },
  {
   "title": "Prime Time",
@@ -25779,7 +26699,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Cashew",
+  "bpm": "190"
  },
  {
   "title": "PRIME2 Opening",
@@ -25797,7 +26719,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "145"
  },
  {
   "title": "Pump Jump",
@@ -25833,7 +26757,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "106"
  },
  {
   "title": "Pump me Amadeus",
@@ -25905,7 +26831,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "170"
  },
  {
   "title": "Pumping Jumping",
@@ -25977,7 +26905,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "116"
  },
  {
   "title": "Pumping Up",
@@ -26019,7 +26949,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "135"
  },
  {
   "title": "Pumptris 8Bit ver.",
@@ -26067,7 +26999,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "162"
  },
  {
   "title": "Pumptris 8Bit ver.",
@@ -26085,7 +27019,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "162"
  },
  {
   "title": "Pumptris Quattro",
@@ -26151,7 +27087,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "153"
  },
  {
   "title": "Punishment Restaurant",
@@ -26223,7 +27161,9 @@
     "of": 110,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "175"
  },
  {
   "title": "PUPA",
@@ -26307,7 +27247,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Morimori Atsushi",
+  "bpm": "50-202"
  },
  {
   "title": "QUATTUORUX",
@@ -26379,7 +27321,9 @@
     "of": 104,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "D-D-Dice Vs. Tanchiky Vs. Karameru",
+  "bpm": "220"
  },
  {
   "title": "Queen of the Red",
@@ -26445,7 +27389,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ETIA.",
+  "bpm": "188"
  },
  {
   "title": "R.I.P.",
@@ -26505,7 +27451,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "eicateve",
+  "bpm": "192"
  },
  {
   "title": "Radetzky Can Can",
@@ -26559,7 +27507,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "197"
  },
  {
   "title": "Rage of Fire",
@@ -26631,7 +27581,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "155"
  },
  {
   "title": "Ragnarok",
@@ -26697,7 +27649,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SynthWulf",
+  "bpm": "170"
  },
  {
   "title": "Rave 'til the Earth's End",
@@ -26763,7 +27717,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "5argon",
+  "bpm": "160"
  },
  {
   "title": "Raw",
@@ -26781,7 +27737,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "178"
  },
  {
   "title": "Re: End of a Dream",
@@ -26847,7 +27805,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "uma vs. Morimori Atsushi",
+  "bpm": "212"
  },
  {
   "title": "Reality",
@@ -26907,7 +27867,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "135"
  },
  {
   "title": "Red Snow",
@@ -26973,7 +27935,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew",
+  "bpm": "170"
  },
  {
   "title": "Red Swan",
@@ -27033,7 +27997,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "172"
  },
  {
   "title": "Redline",
@@ -27099,7 +28065,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Archefluxx",
+  "bpm": "170"
  },
  {
   "title": "Reminiscence",
@@ -27165,7 +28133,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "155"
  },
  {
   "title": "Removable Disk0",
@@ -27219,7 +28189,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "130"
  },
  {
   "title": "Repeatorment Remix",
@@ -27237,7 +28209,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "150"
  },
  {
   "title": "Repentance",
@@ -27315,7 +28289,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Abel",
+  "bpm": "240"
  },
  {
   "title": "Requiem",
@@ -27381,7 +28357,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "160"
  },
  {
   "title": "Rising Star",
@@ -27441,7 +28419,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "M2U",
+  "bpm": "140"
  },
  {
   "title": "Robot battle",
@@ -27501,7 +28481,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "CYO Style",
+  "bpm": "198"
  },
  {
   "title": "Rock the house",
@@ -27561,7 +28543,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Matduke",
+  "bpm": "175"
  },
  {
   "title": "Rock the house",
@@ -27579,7 +28563,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Matduke",
+  "bpm": "175"
  },
  {
   "title": "Rolling Christmas",
@@ -27657,7 +28643,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "142"
  },
  {
   "title": "Rush-Hour",
@@ -27717,7 +28705,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "litmus*",
+  "bpm": "112"
  },
  {
   "title": "Rush-More",
@@ -27783,7 +28773,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "litmus*",
+  "bpm": "160"
  },
  {
   "title": "Sarabande",
@@ -27867,7 +28859,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "157"
  },
  {
   "title": "Sarabande",
@@ -27885,7 +28879,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "157"
  },
  {
   "title": "Scorpion King",
@@ -27957,7 +28953,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "r300k",
+  "bpm": "113"
  },
  {
   "title": "See",
@@ -28023,7 +29021,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "293"
  },
  {
   "title": "Selfishness",
@@ -28083,7 +29083,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "160"
  },
  {
   "title": "Selfishness",
@@ -28101,7 +29103,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "160"
  },
  {
   "title": "Set me up",
@@ -28155,7 +29159,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "120"
  },
  {
   "title": "Set Up Me2 Mix",
@@ -28173,7 +29179,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "122"
  },
  {
   "title": "She Likes Pizza",
@@ -28227,7 +29235,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "230"
  },
  {
   "title": "Showdown",
@@ -28299,7 +29309,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "litmus*",
+  "bpm": "130"
  },
  {
   "title": "Shub Niggurath",
@@ -28365,7 +29377,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "220"
  },
  {
   "title": "Shub Niggurath",
@@ -28383,7 +29397,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "220"
  },
  {
   "title": "Shub Sothoth",
@@ -28401,7 +29417,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Nato & EXC",
+  "bpm": "220"
  },
  {
   "title": "Silhouette Effect",
@@ -28455,7 +29473,9 @@
     "of": 85,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "167"
  },
  {
   "title": "Silhouette Effect",
@@ -28473,7 +29493,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "167"
  },
  {
   "title": "Silver Beat feat. ChisaUezono",
@@ -28533,7 +29555,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Tatsh feat. ChisaUezono",
+  "bpm": "153"
  },
  {
   "title": "Simon Says, EURODANCE!! (feat. Sara☆M)",
@@ -28605,7 +29629,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Jehezukiel, KAZEMURA, Hideky feat. Sara☆M",
+  "bpm": "157"
  },
  {
   "title": "Skeptic",
@@ -28665,7 +29691,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200.1"
  },
  {
   "title": "Slam",
@@ -28731,7 +29759,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Novasonic",
+  "bpm": "131.99"
  },
  {
   "title": "Slapstick Parfait",
@@ -28803,7 +29833,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "t+pazolite",
+  "bpm": "160"
  },
  {
   "title": "Smells Like A Chocolate",
@@ -28857,7 +29889,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Vospi",
+  "bpm": "175.9"
  },
  {
   "title": "Smile Diary",
@@ -28923,7 +29957,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "you",
+  "bpm": "175"
  },
  {
   "title": "Soldiers (TANO*C W TEAM RED ANTHEM)",
@@ -28995,7 +30031,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DJ Noriken, TANO*C W TEAM RED ANTHEM",
+  "bpm": "170"
  },
  {
   "title": "Solfeggietto",
@@ -29073,7 +30111,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Fiverwater",
+  "bpm": "157"
  },
  {
   "title": "Solitary",
@@ -29145,7 +30185,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "136"
  },
  {
   "title": "Solitary 1.5",
@@ -29181,7 +30223,9 @@
     "of": 150,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "136"
  },
  {
   "title": "Solitary 2",
@@ -29235,7 +30279,9 @@
     "of": 91,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "136"
  },
  {
   "title": "Solitary 2",
@@ -29253,7 +30299,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "136"
  },
  {
   "title": "Solve My Hurt",
@@ -29313,7 +30361,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "234"
  },
  {
   "title": "Solve My Hurt",
@@ -29331,7 +30381,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "234"
  },
  {
   "title": "SONIC BOOM",
@@ -29415,7 +30467,9 @@
     "of": 154,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "USAO",
+  "bpm": "205"
  },
  {
   "title": "Sorceress Elise",
@@ -29499,7 +30553,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "158"
  },
  {
   "title": "Spooky Macaron",
@@ -29565,7 +30621,9 @@
     "of": 66,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Sobrem",
+  "bpm": "201"
  },
  {
   "title": "STAGER",
@@ -29637,7 +30695,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Ras",
+  "bpm": "146"
  },
  {
   "title": "Star Command",
@@ -29703,7 +30763,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Zircon",
+  "bpm": "155"
  },
  {
   "title": "Stardream (feat. Romelon)",
@@ -29787,7 +30849,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew, Rorychesell (SID-SOUND)",
+  "bpm": "160"
  },
  {
   "title": "Stardream -Eurobeat Remix-",
@@ -29859,7 +30923,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX x Cashew x Dave Rodgers",
+  "bpm": "160"
  },
  {
   "title": "Stardream -Eurobeat Remix-",
@@ -29877,7 +30943,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX x Cashew x Dave Rodgers",
+  "bpm": "160"
  },
  {
   "title": "Stardust Overdrive",
@@ -29949,7 +31017,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "typeMARS",
+  "bpm": "175"
  },
  {
   "title": "Stardust Overdrive",
@@ -29967,7 +31037,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "typeMARS",
+  "bpm": "175"
  },
  {
   "title": "Start On Red",
@@ -30033,7 +31105,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "160"
  },
  {
   "title": "STEP",
@@ -30087,7 +31161,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "156"
  },
  {
   "title": "STORM",
@@ -30159,7 +31235,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "koyote",
+  "bpm": "139"
  },
  {
   "title": "Storm Chaser",
@@ -30237,7 +31315,9 @@
     "of": 51,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "r300k",
+  "bpm": "123.45"
  },
  {
   "title": "Street show down",
@@ -30285,7 +31365,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "124"
  },
  {
   "title": "Sudden Appearance Image",
@@ -30357,7 +31439,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Blacklolita",
+  "bpm": "170"
  },
  {
   "title": "Sudden Romance [PIU Edit]",
@@ -30423,7 +31507,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "void",
+  "bpm": "152"
  },
  {
   "title": "Sugar Conspiracy Theory",
@@ -30507,7 +31593,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "170"
  },
  {
   "title": "Sugar Plum",
@@ -30573,7 +31661,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Mr. Weq",
+  "bpm": "170"
  },
  {
   "title": "Super Akuma Emperor",
@@ -30639,7 +31729,9 @@
     "of": 130,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "REDALiCE",
+  "bpm": "240"
  },
  {
   "title": "Super Capriccio",
@@ -30705,7 +31797,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "150"
  },
  {
   "title": "Super Fantasy",
@@ -30789,7 +31883,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "145"
  },
  {
   "title": "Super Fantasy",
@@ -30807,7 +31903,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "145"
  },
  {
   "title": "Super Stylin'",
@@ -30873,7 +31971,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Warak",
+  "bpm": "146"
  },
  {
   "title": "SUPER☆HARAGURO☆POP",
@@ -30969,7 +32069,9 @@
     "of": 104,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Zekk",
+  "bpm": "160"
  },
  {
   "title": "SWEET WONDERLAND",
@@ -31047,7 +32149,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX feat. ankimo",
+  "bpm": "170"
  },
  {
   "title": "Switronic",
@@ -31125,7 +32229,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "120-170"
  },
  {
   "title": "Switronic",
@@ -31143,7 +32249,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "120"
  },
  {
   "title": "T.B.H",
@@ -31227,7 +32335,9 @@
     "of": 100,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "QWER",
+  "bpm": "178"
  },
  {
   "title": "Take Out",
@@ -31299,7 +32409,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "170"
  },
  {
   "title": "Take Out",
@@ -31317,7 +32429,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "170"
  },
  {
   "title": "Tales of Pumpnia",
@@ -31377,7 +32491,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Applesoda",
+  "bpm": "200"
  },
  {
   "title": "Tantanmen",
@@ -31449,7 +32565,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "185"
  },
  {
   "title": "Tek -Club Copenhagen-",
@@ -31497,7 +32615,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "132"
  },
  {
   "title": "Telling Fortune Flower",
@@ -31575,7 +32695,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Koharu feat. Renyata",
+  "bpm": "200"
  },
  {
   "title": "Tepris",
@@ -31629,7 +32751,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "145"
  },
  {
   "title": "That Kitty (PIU Edit.)",
@@ -31695,7 +32819,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MonstDeath",
+  "bpm": "190"
  },
  {
   "title": "The Apocalypse",
@@ -31785,7 +32911,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN feat. Elika",
+  "bpm": "171"
  },
  {
   "title": "The Devil",
@@ -31845,7 +32973,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "130-240"
  },
  {
   "title": "The End of the World ft. Skizzo",
@@ -31911,7 +33041,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MonstDeath feat. Skizzo",
+  "bpm": "150"
  },
  {
   "title": "The Festival of Ghost 2 (Sneak)",
@@ -31971,7 +33103,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Brandy",
+  "bpm": "136"
  },
  {
   "title": "The Last Rebellion",
@@ -32037,7 +33171,9 @@
     "of": 114,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "MonstDeath",
+  "bpm": "199"
  },
  {
   "title": "The People didn't know",
@@ -32091,7 +33227,9 @@
     "of": 18,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "134"
  },
  {
   "title": "The People didn't know Pumping up",
@@ -32109,7 +33247,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "134"
  },
  {
   "title": "The Quick Brown Fox Jumps Over The Lazy Dog",
@@ -32169,7 +33309,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "The Reverie",
@@ -32253,7 +33395,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "uma",
+  "bpm": "150"
  },
  {
   "title": "THE REVOLUTION",
@@ -32313,7 +33457,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX, DOOM",
+  "bpm": "160"
  },
  {
   "title": "The Stranger",
@@ -32415,7 +33561,9 @@
     "of": 36,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "ONF",
+  "bpm": "116"
  },
  {
   "title": "Till the end of time",
@@ -32481,7 +33629,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "140"
  },
  {
   "title": "Time Attack <Blue>",
@@ -32535,7 +33685,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "r300k",
+  "bpm": "119"
  },
  {
   "title": "Timing",
@@ -32601,7 +33753,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HIGHTEEN",
+  "bpm": "164"
  },
  {
   "title": "Toccata",
@@ -32655,7 +33809,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "104"
  },
  {
   "title": "Top City",
@@ -32709,7 +33865,9 @@
     "of": 16,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "110.8"
  },
  {
   "title": "Transacaglia in G-minor",
@@ -32781,7 +33939,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "ATAS",
+  "bpm": "158"
  },
  {
   "title": "Travel to Future",
@@ -32853,7 +34013,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Neutral Moon",
+  "bpm": "160"
  },
  {
   "title": "Tream Vook of the war REMIX",
@@ -32871,7 +34033,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "184-202"
  },
  {
   "title": "Tribe Attacker",
@@ -32925,7 +34089,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Hi-G",
+  "bpm": "150"
  },
  {
   "title": "TRICKL4SH 220",
@@ -32991,7 +34157,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Lite Show Magic",
+  "bpm": "220"
  },
  {
   "title": "Tritium",
@@ -33057,7 +34225,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "180"
  },
  {
   "title": "Tropicanic",
@@ -33135,7 +34305,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "145"
  },
  {
   "title": "Trotpris",
@@ -33153,7 +34325,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "156.118"
  },
  {
   "title": "Turkey March",
@@ -33219,7 +34393,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "150"
  },
  {
   "title": "Turkey March -Minimal Tunes-",
@@ -33273,7 +34449,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "130"
  },
  {
   "title": "Turkey Virus",
@@ -33291,7 +34469,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "150-162"
  },
  {
   "title": "Twist of Fate (feat. Ruriling)",
@@ -33357,7 +34537,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Jehezukiel feat. Ruriling",
+  "bpm": "141"
  },
  {
   "title": "U Got 2 Know",
@@ -33417,7 +34599,9 @@
     "of": 33,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "127"
  },
  {
   "title": "U Got Me Rocking",
@@ -33477,7 +34661,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "128"
  },
  {
   "title": "U Got Me Rocking",
@@ -33495,7 +34681,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "128"
  },
  {
   "title": "Ugly Dee",
@@ -33549,7 +34737,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "92"
  },
  {
   "title": "Ugly duck Toccata",
@@ -33567,7 +34757,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "104"
  },
  {
   "title": "Ultimate Eyes",
@@ -33645,7 +34837,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN",
+  "bpm": "185"
  },
  {
   "title": "Ultimatum",
@@ -33699,7 +34893,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cosmograph",
+  "bpm": "202"
  },
  {
   "title": "ULTRA SYNERGY MATRIX",
@@ -33777,7 +34973,9 @@
     "of": 82,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Tanchiky",
+  "bpm": "160"
  },
  {
   "title": "Underworld ft. Skizzo (PIU Edit.)",
@@ -33849,7 +35047,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MonstDeath vs Neutral Moon ft. Skizzo",
+  "bpm": "190"
  },
  {
   "title": "Unique",
@@ -33921,7 +35121,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "145"
  },
  {
   "title": "Unique",
@@ -33939,7 +35141,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "145"
  },
  {
   "title": "Until Defined",
@@ -34005,7 +35209,9 @@
     "of": 86,
     "source": "computed"
    }
-  ]
+  ],
+  "artist": "Palami feat. Dyon Joo & neur6sia",
+  "bpm": "180"
  },
  {
   "title": "Up & Up (Produced by AWAL)",
@@ -34065,7 +35271,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Skizzo ProducedBy AWAL",
+  "bpm": "150"
  },
  {
   "title": "Uranium",
@@ -34131,7 +35339,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "170"
  },
  {
   "title": "Utopia",
@@ -34197,7 +35407,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Smiley",
+  "bpm": "166"
  },
  {
   "title": "Utsushiyo No Kaze feat. Kana",
@@ -34257,7 +35469,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "void feat. Kana",
+  "bpm": "152"
  },
  {
   "title": "V3",
@@ -34323,7 +35537,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Beautiful Day",
+  "bpm": "160"
  },
  {
   "title": "Vacuum",
@@ -34383,7 +35599,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "200"
  },
  {
   "title": "Vacuum Cleaner",
@@ -34401,7 +35619,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin",
+  "bpm": "222.22"
  },
  {
   "title": "VANISH",
@@ -34473,7 +35693,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Applesoda",
+  "bpm": "174"
  },
  {
   "title": "Vanish 2 - Roar of the invisible dragon",
@@ -34533,7 +35755,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Applesoda",
+  "bpm": "190"
  },
  {
   "title": "VECTOR",
@@ -34593,7 +35817,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Zekk",
+  "bpm": "178"
  },
  {
   "title": "Versailles",
@@ -34659,7 +35885,9 @@
     "of": 114,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "HyuN & MIIM",
+  "bpm": "160-175"
  },
  {
   "title": "video out c",
@@ -34713,7 +35941,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Vospi",
+  "bpm": "198"
  },
  {
   "title": "Violet Perfume",
@@ -34779,7 +36009,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "140"
  },
  {
   "title": "Visual Dream II (In Fiction)",
@@ -34833,7 +36065,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Aragon",
+  "bpm": "175"
  },
  {
   "title": "Viyella's Nightmare",
@@ -34893,7 +36127,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Laur",
+  "bpm": "220"
  },
  {
   "title": "Vook",
@@ -34965,7 +36201,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "184"
  },
  {
   "title": "Vulcan",
@@ -34983,7 +36221,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Memme",
+  "bpm": "175"
  },
  {
   "title": "VVV",
@@ -35025,7 +36265,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Zig Zag",
+  "bpm": "310"
  },
  {
   "title": "Waltz of Doge",
@@ -35091,7 +36333,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Cashew",
+  "bpm": "250"
  },
  {
   "title": "We Got 2 Know",
@@ -35145,7 +36389,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "128"
  },
  {
   "title": "We will meet again",
@@ -35187,7 +36433,9 @@
     "of": 51,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "118"
  },
  {
   "title": "Wedding Crashers",
@@ -35265,7 +36513,9 @@
     "of": 15,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "165"
  },
  {
   "title": "Wedding Crashers",
@@ -35283,7 +36533,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "SHK",
+  "bpm": "165"
  },
  {
   "title": "What Are You Doin?",
@@ -35301,7 +36553,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Doin, MAX",
+  "bpm": "200"
  },
  {
   "title": "What Happened",
@@ -35361,7 +36615,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Throwdown",
+  "bpm": "130"
  },
  {
   "title": "WI-EX-DOC-VA",
@@ -35379,7 +36635,9 @@
     "of": 38,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "195"
  },
  {
   "title": "Wicked Legend",
@@ -35433,7 +36691,9 @@
     "of": 61,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "D_AAN",
+  "bpm": "150"
  },
  {
   "title": "Will-O-The-Wisp",
@@ -35511,7 +36771,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "210"
  },
  {
   "title": "Windmill",
@@ -35571,7 +36833,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yak Won",
+  "bpm": "246"
  },
  {
   "title": "Winter",
@@ -35637,7 +36901,9 @@
     "of": 150,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "168"
  },
  {
   "title": "Winter",
@@ -35655,7 +36921,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "168"
  },
  {
   "title": "Witch Doctor",
@@ -35727,7 +36995,9 @@
     "of": 100,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "195"
  },
  {
   "title": "Witch Doctor",
@@ -35745,7 +37015,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "195"
  },
  {
   "title": "Witch Doctor #1",
@@ -35823,7 +37095,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "122"
  },
  {
   "title": "With My Lover",
@@ -35865,7 +37139,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "124"
  },
  {
   "title": "wither garden",
@@ -35937,7 +37213,9 @@
     "of": 110,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "uma feat. Kanon Tachibana",
+  "bpm": "168"
  },
  {
   "title": "X Treme",
@@ -35997,7 +37275,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa",
+  "bpm": "162"
  },
  {
   "title": "X-Rave",
@@ -36051,7 +37331,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "147"
  },
  {
   "title": "X-Rave",
@@ -36069,7 +37351,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "DM Ashura",
+  "bpm": "147"
  },
  {
   "title": "Xenesis",
@@ -36129,7 +37413,9 @@
     "of": 82,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "BanYa Production",
+  "bpm": "152"
  },
  {
   "title": "Xeroize",
@@ -36189,7 +37475,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "FE",
+  "bpm": "200"
  },
  {
   "title": "XTREE",
@@ -36249,7 +37537,9 @@
     "of": 104,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Yahpp",
+  "bpm": "190"
  },
  {
   "title": "Xuxa",
@@ -36303,7 +37593,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Smiley",
+  "bpm": "160"
  },
  {
   "title": "XX OPENING",
@@ -36321,7 +37613,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "175"
  },
  {
   "title": "Yeo rae a",
@@ -36381,7 +37675,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "SID-Sound",
+  "bpm": "90"
  },
  {
   "title": "Yo! Say!! Fairy!!!",
@@ -36447,7 +37743,9 @@
     "of": 93,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MYUKKE.",
+  "bpm": "150"
  },
  {
   "title": "Yog-Sothoth",
@@ -36513,7 +37811,9 @@
     "of": 182,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "200"
  },
  {
   "title": "Yog-Sothoth",
@@ -36531,7 +37831,9 @@
     "of": 62,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "Nato",
+  "bpm": "200"
  },
  {
   "title": "Yoropiku Pikuyoro!",
@@ -36597,7 +37899,9 @@
     "of": 17,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Bakusute Sotokanda Icchome",
+  "bpm": "198"
  },
  {
   "title": "You again my love",
@@ -36651,7 +37955,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "CYO Style, Henohenomoheji",
+  "bpm": "137"
  },
  {
   "title": "YOU AND I",
@@ -36729,7 +38035,9 @@
     "of": 20,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Dreamcatcher",
+  "bpm": "194"
  },
  {
   "title": "You Got Me Crazy",
@@ -36789,7 +38097,9 @@
     "of": 8,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "MAX",
+  "bpm": "128"
  },
  {
   "title": "Your Mind",
@@ -36849,7 +38159,9 @@
     "of": 36,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Roy Mikelate",
+  "bpm": "180"
  },
  {
   "title": "†DOOF†SENC†",
@@ -36915,7 +38227,9 @@
     "of": 86,
     "source": "upstream order, shifted for new songs"
    }
-  ]
+  ],
+  "artist": "Kobaryo",
+  "bpm": "200"
  },
  {
   "title": "러브 이즈 어 데인저 존 2 (Try To B.P.M)",
@@ -36927,6 +38241,8 @@
     "of": 81,
     "source": "observed"
    }
-  ]
+  ],
+  "artist": "",
+  "bpm": ""
  }
 ]

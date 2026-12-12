@@ -35,9 +35,10 @@ stay byte-identical unless sources changed (`git diff --stat data` after a run).
 ## Web data file
 
 ```
-{"t":[titles...], "r":658, "c":[[channel, trust, [songId,...]], ...]}
+{"t":[titles...], "a":[artists...], "b":[bpm...], "r":658, "c":[[channel, trust, [songId,...]], ...]}
 ```
-- Song id = index in `t`. Ids `>= r` are RISE songs (appended after the 658).
+- Song id = index in `t`. `a` (artist) and `b` (BPM, e.g. `150` or `40-240`) use the same index,
+  `""` if unknown. Ids `>= r` are RISE songs (appended after the 658).
 - Channel row: list index + 1 = position on the cabinet. `-1` = the RANDOM slot (slot 1 of a
   difficulty channel; only present if `SKIP` is emptied). No `of` is stored: it is the row length.
 - **Difficulty channels are not in the file.** `build_web.py` `SKIP = ("DIFFICULTY",)` drops them
@@ -109,5 +110,5 @@ GitHub Actions, already enabled on the repo). Takes about a minute. GitHub Pages
 `Cache-Control: max-age=600` and cannot be changed. Check the deploy with
 `gh run list --limit 1` and `curl https://fieoner.github.io/pump-song-finder/`.
 
-Sizes at the time of writing: index.html 15.4 KB raw / 6.9 KB gzipped, data 17.2 KB raw /
-7.3 KB gzipped, total about 14.2 KB gzipped (`build_web.py` prints the exact numbers).
+Sizes at the time of writing: index.html 15.9 KB raw / 7.1 KB gzipped, data 29.8 KB raw /
+11.1 KB gzipped, total about 18.2 KB gzipped (`build_web.py` prints the exact numbers).

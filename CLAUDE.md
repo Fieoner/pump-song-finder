@@ -35,7 +35,7 @@ as is and does not build. After changing `data/*.json`, run `build_web.py` and c
 
 - Light as a plain web page: one `web/index.html` with inline CSS and JS, one versioned data
   file, one tiny `sw.js`. No framework, library, bundler, web font, image, analytics, cookie.
-  System font stack. Budget: HTML + data under 25 KB gzipped together (now about 14 KB).
+  System font stack. Budget: HTML + data under 25 KB gzipped together (now about 18 KB).
 - **Plain look.** No rounded corners, no card boxes, no "modern app" styling. The owner
   objected to this explicitly. Square default-looking buttons, thin rules.
 - **Useful information only.** No explanatory notes, trust blurbs or labels that do not

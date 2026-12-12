@@ -98,6 +98,10 @@ console.log("hearts ok");
 const truth = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "songs.json"), "utf8"));
 const rise = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "rise.json"), "utf8"));
 assert.strictEqual(data.t.length, truth.length + rise.songs.length);
+// artist and BPM line up with the titles
+const info = truth.concat(rise.info);
+assert.deepStrictEqual(data.a, info.map(s => s.artist));
+assert.deepStrictEqual(data.b, info.map(s => s.bpm));
 assert.strictEqual(data.r, truth.length);
 const off = R.view(data, false, 6, K), on = R.view(data, true, 6, K);
 truth.forEach((s, i) => {
