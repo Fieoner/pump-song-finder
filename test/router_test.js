@@ -3,10 +3,11 @@ const fs = require("fs"), assert = require("assert"), path = require("path");
 const web = path.join(__dirname, "..", "web");
 const html = fs.readFileSync(path.join(web, "index.html"), "utf8");
 const src = html.split("/*ROUTER*/")[1].split("/*END*/")[0];
-const R = new Function(src + ";return{route,routes,search,fold,ring,parse,SERIES,after,left,view}")();
+const R = new Function(src + ";return{route,routes,search,fold,ring,parse,SERIES,after,left,view,kinds}")();
 const data = JSON.parse(fs.readFileSync(path.join(web, fs.readdirSync(web).find(f => /^songs\..*\.json$/.test(f)))));
-const base = R.view(data, false);   // a cabinet without RISE: the verified numbers
-const S = { N: c => base.sz[c], opts: x => base.zo[x], lock: base.lock };
+const K = R.kinds(data);
+const base = R.view(data, false, 6, K);   // a cabinet without RISE: the verified numbers
+const S = { N: c => base.sz[c], opts: x => base.zo[x], lock: base.lock, tiles: base.tiles, entry: base.entry };
 const at = (c, p) => ({ c, p });
 const strip = s => s.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g, "[$1]").replace(/<[^>]+>/g, "");
 const cost = (f, t) => R.route(f, t, S).cost;
@@ -32,15 +33,14 @@ assert.strictEqual(cost(NT1, at("K-POP", 1)), 1 + 1 + 1 + 0);
 assert.strictEqual(cost(NT1, at("K-POP", 22)), 1 + 1 + 1 + 1);
 // SHORT CUT is tile 7, five tiles right of NEW TUNES (tile 2)
 assert.strictEqual(cost(NT1, at("SHORT CUT", 1)), 1 + 5 + 1);
-// DIFFICULTY SINGLE is tile 13: right 11 + 1 for locked RISE = 12, left 5 (ARCADE MIX locked +1): left wins
-let r = R.route(NT1, at("DIFFICULTY SINGLE > S13", 1), S);
-assert.strictEqual(r.cost, 1 + 5 + 1 + 1);         // back, left x5, open, zone S13 is default so just open it
-assert.match(strip(r.steps[1]), /\[bottom-left\] ×5.*1 locked/);
-// zone list: S13 -> S14 is one right, wraps S1 <-> S26
-r = R.route(NT1, at("DIFFICULTY SINGLE > S14", 3), S);
-assert.strictEqual(r.cost, 1 + 5 + 1 + 1 + 1 + 2);
-r = R.route(NT1, at("DIFFICULTY DOUBLE > D5", 2), S);   // D16 -> D5, 24 zones: min(11, 13) = 11 left
-assert.match(r.steps.map(strip).join("|"), /\[bottom-left\] ×11 D5/);
+// SERIES ZONE is tile 11: right 9 tiles, left 8 (ARCADE MIX and RISE VOL.1 are locked, +1 each)
+let r = R.route(NT1, at("SERIES ZONE > 1st~ZERO", 1), S);
+assert.strictEqual(r.cost, 1 + 8 + 1 + 1);       // back, left, open tile, open default zone
+assert.match(strip(r.steps[1]), /\[bottom-left\] ×8.*2 locked/);
+// zone list: 1st~ZERO -> XX is 3 left (wraps), -> PRIME 2 is 4 either way (right wins)
+r = R.route(NT1, at("SERIES ZONE > XX", 3), S);
+assert.strictEqual(r.cost, 1 + 8 + 1 + 3 + 1 + 2);
+assert.match(r.steps.map(strip).join("|"), /\[bottom-left\] ×3 XX/);
 // series: 1st~ZERO -> PHOENIX 2 wraps left in 1
 r = R.route(NT1, at("SERIES ZONE > PHOENIX 2", 1), S);
 assert.match(r.steps.map(strip).join("|"), /\[bottom-left\] ×1 PHOENIX 2/);
@@ -69,15 +69,15 @@ const tt = L.findIndex(x => x === "doof senc");
 assert.ok(tt >= 0 && R.search(L, "†doof", 3).includes(tt));
 // every song is reachable and every route has finite cost (RISE songs only with RISE shown)
 let n = 0;
-const onv = R.view(data, true), SON = { N: c => onv.sz[c], opts: x => onv.zo[x], lock: onv.lock };
+const onv = R.view(data, true, 6, K), SON = { N: c => onv.sz[c], opts: x => onv.zo[x], lock: onv.lock, tiles: onv.tiles, entry: onv.entry };
 for (let i = 0; i < data.t.length; i++) {
   const where = (i < data.r ? base : onv).W[i];
   assert.ok(where.length, data.t[i]);
   R.routes(NT1, where, i < data.r ? S : SON).forEach(x => { assert.ok(Number.isFinite(x.cost)); n++; });
 }
 console.log("router ok,", n, "routes checked");
-// fallback (difficulty) routes never outrank a trusted one, however cheap
-const w3 = [{ c: "DIFFICULTY SINGLE > S13", p: 2, tr: 3 }, { c: "SERIES ZONE > XX", p: 50, tr: 0 }];
+// fallback (tier 3) routes never outrank a trusted one, however cheap
+const w3 = [{ c: "RISE VOL.1", p: 2, tr: 3 }, { c: "SERIES ZONE > XX", p: 50, tr: 0 }];
 assert.strictEqual(R.routes(NT1, w3, S)[0].t.c, "SERIES ZONE > XX");
 console.log("fallback ranking ok");
 // hearts: refund only if not 0 after paying
@@ -99,29 +99,69 @@ const truth = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "son
 const rise = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "rise.json"), "utf8"));
 assert.strictEqual(data.t.length, truth.length + rise.songs.length);
 assert.strictEqual(data.r, truth.length);
-const off = R.view(data, false), on = R.view(data, true);
+const off = R.view(data, false, 6, K), on = R.view(data, true, 6, K);
 truth.forEach((s, i) => {
   assert.strictEqual(data.t[i], s.title);
-  const key = w => `${w.c}|${w.p}`, want = s.where.map(w => `${w.channel}|${w.position}`).sort();
+  const shipped = s.where.filter(w => !w.channel.startsWith("DIFFICULTY"));   // difficulty channels are not shipped
+  const key = w => `${w.c}|${w.p}`, want = shipped.map(w => `${w.channel}|${w.position}`).sort();
   assert.deepStrictEqual(off.W[i].map(key).sort(), want, s.title);
-  s.where.forEach(w => assert.strictEqual(off.sz[w.channel], w.of, w.channel));
+  shipped.forEach(w => assert.strictEqual(off.sz[w.channel], w.of, w.channel));
   // RISE songs only ever sit after the others, so no existing position moves
   assert.deepStrictEqual(on.W[i].map(key).sort(), want, s.title + " (RISE shown)");
 });
 assert.ok(!off.sz["RISE VOL.1"] && on.sz["RISE VOL.1"] === 29);
 assert.strictEqual(on.sz["NEW TUNES"], 38 + 29);
-assert.strictEqual(on.sz["DIFFICULTY SINGLE > S13"], off.sz["DIFFICULTY SINGLE > S13"] + on.W.slice(data.r).filter(w => w.some(x => x.c === "DIFFICULTY SINGLE > S13")).length);
+assert.ok(!Object.keys(on.sz).some(n => n.startsWith("DIFFICULTY")));
 for (let i = data.r; i < data.t.length; i++) {
   assert.deepStrictEqual(off.W[i], []);
-  assert.ok(on.W[i].length >= 3 && on.W[i].every(w => w.tr === 3), data.t[i]);
+  assert.deepStrictEqual(on.W[i].map(w => w.c).sort(), ["NEW TUNES", "RISE VOL.1", "SERIES ZONE > PHOENIX 2"], data.t[i]);
+  assert.ok(on.W[i].every(w => w.tr === 3));
 }
 // the RISE tile is locked (one extra press to pass) only when RISE is off
 assert.strictEqual(off.lock("RISE VOL.1"), true);
 assert.strictEqual(on.lock("RISE VOL.1"), false);
 assert.strictEqual(on.lock("ARCADE MIX"), true);
-const S2 = { N: c => on.sz[c], opts: x => on.zo[x], lock: on.lock };
-const S1 = { N: c => off.sz[c], opts: x => off.zo[x], lock: off.lock };
-// SERIES ZONE -> DIFFICULTY SINGLE passes the RISE tile: 3 presses when locked, 2 when not
-const fromSZ = { c: "SERIES ZONE > XX", p: 1 }, toD = { c: "DIFFICULTY SINGLE > S13", p: 1 };
-assert.strictEqual(R.route(fromSZ, toD, S1).cost - R.route(fromSZ, toD, S2).cost, 1);
+const S2 = { N: c => on.sz[c], opts: x => on.zo[x], lock: on.lock, tiles: on.tiles, entry: on.entry };
+const S1 = { N: c => off.sz[c], opts: x => off.zo[x], lock: off.lock, tiles: off.tiles, entry: off.entry };
+// SERIES ZONE -> NEW TUNES goes right through the RISE tile: one press more while it is locked
+const fromSZ = { c: "SERIES ZONE > XX", p: 1 };
+assert.strictEqual(R.route(fromSZ, NT1, S1).cost - R.route(fromSZ, NT1, S2).cost, 1);
 console.log("rise toggle ok");
+
+// hearts: songs that cost more than the hearts left are not listed, positions are recounted
+const need = { normal: 2, short: 1, remix: 3, full: 4 };
+const names = v => Object.keys(v.sz);
+const h6 = base, h3 = R.view(data, false, 3, K), h2 = R.view(data, false, 2, K), h1 = R.view(data, false, 1, K), h0 = R.view(data, false, 0, K);
+assert.ok(names(h6).includes("REMIX") && names(h6).includes("FULL SONG"));
+assert.ok(names(h3).includes("REMIX") && !names(h3).includes("FULL SONG"));
+assert.ok(!names(h2).includes("REMIX") && !names(h2).includes("FULL SONG"));
+assert.deepStrictEqual(names(h1), ["SHORT CUT"]);
+assert.deepStrictEqual(h1.tiles, ["SHORT CUT"]);
+assert.deepStrictEqual(names(h0), []);
+for (const [h, v] of [[3, h3], [2, h2], [1, h1]]) {
+  data.c.forEach(([n, , row]) => {
+    if (!v.rows[n]) return;
+    const keep = row.filter(s => s < 0 || (s < data.r && need[K[s]] <= h));
+    assert.deepStrictEqual(v.rows[n], keep, `${n} at ${h} hearts`);                // recounted, order kept
+    assert.strictEqual(v.sz[n], keep.length);
+  });
+  data.t.forEach((_, i) => { if (i < data.r && need[K[i]] > h) assert.deepStrictEqual(v.W[i], [], `${data.t[i]} at ${h}`) });
+}
+// a song after a removed one moves up by the number removed before it
+const nt6 = h6.rows["NEW TUNES"], nt2 = h2.rows["NEW TUNES"];
+assert.ok(nt2.length <= nt6.length && nt2.every(s => need[K[s]] <= 2));
+// non-song tiles (online matching, co-op, locked ones) stay from 2 hearts up, go at 1
+assert.ok(h2.tiles.includes("ARCADE MIX") && h2.tiles.includes("CO-OP") && h2.tiles.includes("SHORT CUT"));
+assert.ok(!h2.tiles.includes("REMIX") && !h2.tiles.includes("FULL SONG") && h3.tiles.includes("REMIX"));
+// vanished tiles shorten the walk: SERIES ZONE from NEW TUNES is 8 tiles left with 6 hearts, 7 right with 2
+const szTarget = { c: "SERIES ZONE > 1st~ZERO", p: 1 };
+const mk = v => ({ N: c => v.sz[c], opts: x => v.zo[x], lock: v.lock, tiles: v.tiles, entry: v.entry });
+assert.strictEqual(R.route(NT1, szTarget, mk(h6)).cost, 1 + 8 + 1 + 1);
+assert.strictEqual(R.route(NT1, szTarget, mk(h2)).cost, 1 + 7 + 1 + 1);
+// the default zone falls back to the first one left when 1st~ZERO is gone
+const e = R.view(data, false, 6, K); e.zo["SERIES ZONE"].shift();
+assert.strictEqual(e.entry("SERIES ZONE"), "NX~NXA");
+// difficulty tiles are not shipped but still sit in the tile row (a press each)
+assert.ok(h6.tiles.includes("DIFFICULTY ZONE SINGLE") && h6.tiles.includes("DIFFICULTY ZONE DOUBLE"));
+assert.ok(!Object.keys(h6.sz).some(n => n.startsWith("DIFFICULTY")));
+console.log("hearts visibility ok");

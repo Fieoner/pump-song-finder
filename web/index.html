@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Pump Song Finder</title>
-<script>const DATA="songs.33de5ccf.json",P=fetch(DATA).then(r=>r.json())</script>
+<script>const DATA="songs.e61ebba4.json",P=fetch(DATA).then(r=>r.json())</script>
 <style>
 :root{--bg:#fff;--fg:#111;--mut:#555;--bd:#767676;--ac:#0000ee;--bad:#a30000}
 @media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#b0b0b0;--bd:#8a8a8a;--ac:#8ab4ff;--bad:#ff9a9a}}
@@ -73,8 +73,11 @@ const HEARTS=6;
 const TILES=["ONLINE MATCHING","ARCADE MIX","NEW TUNES","K-POP","ORIGINAL","WORLD MUSIC","XROSS","SHORT CUT","REMIX","FULL SONG","CO-OP","SERIES ZONE","RISE VOL.1","DIFFICULTY ZONE SINGLE","DIFFICULTY ZONE DOUBLE"];
 const LOCKED=["ARCADE MIX","RISE VOL.1"]; // landing on one costs 2 presses
 const SERIES=["1st~ZERO","NX~NXA","FIESTA~FIESTA 2","PRIME","PRIME 2","XX","PHOENIX","PHOENIX 2"];
-const ENTRY={"SERIES ZONE":"1st~ZERO","DIFFICULTY ZONE SINGLE":"S13","DIFFICULTY ZONE DOUBLE":"D16"};
-const PEN=[0,1,2,99]; // ranking penalty per trust tier; tier 3 (difficulty) only ever a fallback
+// tiles with no songs in our data: still on the cabinet, so still a press each. The two difficulty
+// tiles are here because routes never go through them (the level would have to be chosen too).
+const NOSONG=["ONLINE MATCHING","ARCADE MIX","CO-OP","RISE VOL.1","DIFFICULTY ZONE SINGLE","DIFFICULTY ZONE DOUBLE"];
+const ENTRY={"SERIES ZONE":"1st~ZERO"};
+const PEN=[0,1,2,99]; // ranking penalty per trust tier; tier 3 (RISE) only ever a fallback
 const START={c:"NEW TUNES",p:1};
 // hearts after playing one song of this kind (caller checks it was affordable)
 function after(h,k){const x=COST[k];h=Math.max(0,h-x.c);return h>0?h+x.r:h}
@@ -83,7 +86,7 @@ function left(h,k){let n=0;while(h>=COST[k].c){h=after(h,k);n++}return n}
 const AR='<polygon points="2,2 16,2 11,7 22,18 18,22 7,11 2,16"/>';
 const key=(c,r,n)=>`<svg class="k ${c}" viewBox="0 0 24 24" role="img" aria-label="${n}"${r?` style="transform:rotate(${r}deg)"`:""}>${c==="yl"?'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.5"/>':AR}</svg>`;
 const BTN={l:key("bl",270,"bottom-left"),r:key("bl",180,"bottom-right"),back:key("rd",0,"top-left or top-right, back"),ok:key("yl",0,"centre")};
-function parse(ch){const a=ch.split(" > ");return{tile:a[0].replace(/^DIFFICULTY (SINGLE|DOUBLE)$/,"DIFFICULTY ZONE $1"),opt:a[1]||null}}
+function parse(ch){const a=ch.split(" > ");return{tile:a[0],opt:a[1]||null}}
 // shortest way round a ring of n from a to b (0-based); w(i) = presses to land on i
 function ring(a,b,n,w){const d=(b-a+n)%n;if(!d)return{n:0,dir:"r",skip:0};
  let r=0,l=0,sr=0,sl=0,i;
@@ -103,10 +106,10 @@ function route(f,t,S){
   if(A.tile===B.tile&&A.opt){add(BTN.back,1);opts(B.tile,A.opt,B.opt)}
   else{
    add(BTN.back+(A.opt?" ×2":""),A.opt?2:1);
-   const m=ring(TILES.indexOf(A.tile),TILES.indexOf(B.tile),TILES.length,i=>lk(TILES[i])?2:1);
+   const tl=S.tiles||TILES,m=ring(tl.indexOf(A.tile),tl.indexOf(B.tile),tl.length,i=>lk(tl[i])?2:1);
    if(m.n)add(`${BTN[m.dir]} ×${m.n} ${B.tile}`+(m.skip?` (${m.skip} locked)`:""),m.n);
    add(`${BTN.ok} ${B.tile}`,1);
-   if(B.opt)opts(B.tile,ENTRY[B.tile],B.opt)}
+   if(B.opt)opts(B.tile,S.entry?S.entry(B.tile):ENTRY[B.tile],B.opt)}
   songs(1,t.p,S.N(t.c))}
  return{cost,steps:st,t}}
 // routes to one song: where = [{c,p,tr}], best first (presses + trust penalty)
@@ -115,32 +118,40 @@ function fold(s){return s.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036
 function search(L,q,cap){q=fold(q);if(!q)return[];const a=[],b=[];
  for(let i=0;i<L.length;i++){const k=L[i].indexOf(q);if(k===0)a.push(i);else if(k>0)b.push(i)}
  return a.concat(b).slice(0,cap)}
-// What the account sees: ids >= D.r are RISE songs, dropped unless `rise`. Positions are
-// recounted from what is left, so hiding them gives back the plain numbers.
-function view(D,rise){const r=D.r,sz={},rows={},zo={},W=D.t.map(()=>[]);
- D.c.forEach(([n,tr,row])=>{const v=rise?row:row.filter(s=>s<r);if(!v.some(s=>s>=0))return;
+// song type from the channels it is listed in
+function kinds(D){const K=D.t.map(()=>"normal"),kn={"SHORT CUT":"short","REMIX":"remix","FULL SONG":"full"};
+ D.c.forEach(([n,,row])=>{if(kn[n])row.forEach(s=>{if(s>=0)K[s]=kn[n]})});return K}
+// What the player sees: ids >= D.r are RISE songs (dropped unless `rise`); songs that cost more
+// than the hearts left (h) are not listed; a channel or tile with nothing left disappears;
+// with 1 heart or less only SHORT CUT is left. Positions are recounted from what remains.
+function view(D,rise,h,K){const r=D.r,sz={},rows={},zo={},W=D.t.map(()=>[]);
+ const vis=s=>s<0||((rise||s<r)&&COST[K[s]].c<=h);
+ D.c.forEach(([n,tr,row])=>{if(h<=1&&n!=="SHORT CUT")return;const v=row.filter(vis);if(!v.some(s=>s>=0))return;
   sz[n]=v.length;rows[n]=v;const o=parse(n);if(o.opt)(zo[o.tile]=zo[o.tile]||[]).push(o.opt);
   v.forEach((s,i)=>{if(s>=0)W[s].push({c:n,p:i+1,tr:s>=r?3:tr})})});
- zo["SERIES ZONE"]=SERIES.filter(x=>zo["SERIES ZONE"].includes(x));
- for(const k of["DIFFICULTY ZONE SINGLE","DIFFICULTY ZONE DOUBLE"])zo[k].sort((a,b)=>a.slice(1)-b.slice(1));
- return{sz,rows,zo,W,lock:x=>x==="ARCADE MIX"||(x==="RISE VOL.1"&&!rise)}}
+ if(zo["SERIES ZONE"])zo["SERIES ZONE"]=SERIES.filter(x=>zo["SERIES ZONE"].includes(x));
+ const has=new Set(Object.keys(rows).map(n=>parse(n).tile));
+ const tiles=TILES.filter(x=>has.has(x)||(h>=2&&NOSONG.includes(x)));
+ return{sz,rows,zo,W,tiles,entry:x=>zo[x].includes(ENTRY[x])?ENTRY[x]:zo[x][0],lock:x=>x==="ARCADE MIX"||(x==="RISE VOL.1"&&!rise)}}
 /*END*/
 (async()=>{
 const $=id=>document.getElementById(id),q=$("q"),LS=localStorage;
 const get=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch(e){}};
 const TN={0:"",1:"",2:"about ",3:"unconfirmed "};
 let D,T,L,L0,W,K,sz,V,S,rise=get("psf-rise",false),cur=get("psf",{c:START.c,p:START.p,h:HEARTS}),rs=[],ri=0,pend=null,id=-1;
-function build(){V=view(D,rise);W=V.W;sz=V.sz;S={N:c=>sz[c],opts:x=>V.zo[x],lock:V.lock};L0=rise?L:L.slice(0,D.r)}
-// put the cursor back on the same song after the visible songs change, else start over
+function build(){V=view(D,rise,cur.h,K);W=V.W;sz=V.sz;S={N:c=>sz[c],opts:x=>V.zo[x],lock:V.lock,tiles:V.tiles,entry:V.entry};L0=rise?L:L.slice(0,D.r)}
+// Put the cursor back on the same song after what is listed changes (hearts, RISE). If that song
+// is no longer listed the cabinet starts over: NEW TUNES, else the first channel left.
 function place(){const row=V.rows[cur.c],i=row?(cur.s!==undefined?row.indexOf(cur.s):cur.p<=row.length?cur.p-1:-1):-1;
- if(i<0)cur={c:START.c,p:START.p,h:cur.h};else cur.p=i+1}
-function ready(d){D=d;T=d.t;L=T.map(fold);K=T.map(()=>"normal");
- const kn={"SHORT CUT":"short","REMIX":"remix","FULL SONG":"full"};
- D.c.forEach(([n,,row])=>{if(kn[n])row.forEach(s=>{if(s>=0)K[s]=kn[n]})});
- build();if(Date.now()-(cur.t||0)>IDLE)cur={c:START.c,p:START.p,h:HEARTS};place()}
+ if(i>=0){cur.p=i+1;return}
+ const c=V.rows[START.c]?START.c:Object.keys(V.rows).sort((a,b)=>V.tiles.indexOf(parse(a).tile)-V.tiles.indexOf(parse(b).tile))[0];
+ if(c)cur={c,p:1,h:cur.h}}
+const sync=()=>{build();place()};
+function ready(d){D=d;T=d.t;L=T.map(fold);K=kinds(d);
+ if(Date.now()-(cur.t||0)>IDLE)cur={c:START.c,p:START.p,h:HEARTS};sync()}
 const IDLE=30*60000; // a saved position older than this is a new credit
-const save=()=>{cur.t=Date.now();cur.s=V.rows[cur.c][cur.p-1];put("psf",cur)};
-const lab=(c,p)=>`${c} ${p}/${sz[c]}`;
+const save=()=>{cur.t=Date.now();cur.s=(V.rows[cur.c]||[])[cur.p-1];put("psf",cur)};
+const lab=(c,p)=>sz[c]?`${c} ${p}/${sz[c]}`:c;
 const kl={normal:"",short:" (short cut)",remix:" (remix)",full:" (full song)"};
 const name=i=>T[i]+kl[K[i]];
 function status(){const n=left(cur.h,"normal");
@@ -148,8 +159,12 @@ function status(){const n=left(cur.h,"normal");
 <div><span>Hearts left: <b>${cur.h}</b> of ${HEARTS}</span><span><button id="hm" aria-label="One heart less">−</button> <button id="hp" aria-label="One heart more">+</button></span></div>
 ${cur.h?"":'<div class="w">No hearts left. Press New credit.</div>'}
 <div class="m">Songs left: ${n} normal</div>`;
- $("hm").onclick=()=>{cur.h=Math.max(0,cur.h-1);save();status();show();results()};
- $("hp").onclick=()=>{cur.h=Math.min(HEARTS,cur.h+1);save();status();show();results()}}
+ $("hm").onclick=()=>hearts(-1);
+ $("hp").onclick=()=>hearts(1)}
+// hearts changed by hand: what is listed changes, so positions and any shown route do too
+function hearts(d){cur.h=Math.max(0,Math.min(HEARTS,cur.h+d));sync();save();
+ if(pend){const i=pend.id;if(ok(i)){rs=routes(cur,W[i],S);ri=0}else{rs=[];pend=null}}
+ status();show();results()}
 const ok=i=>COST[K[i]].c<=cur.h;
 function results(){const all=search(L0,q.value,60),r=all.filter(ok).concat(all.filter(i=>!ok(i))).slice(0,12),u=$("res");u.textContent="";
  r.forEach(i=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=name(i);
@@ -157,10 +172,9 @@ function results(){const all=search(L0,q.value,60),r=all.filter(ok).concat(all.f
   else{b.disabled=true;const n=document.createElement("span");n.className="n";n.textContent=`can't play: needs ${COST[K[i]].c} hearts, you have ${cur.h}`;b.append(n)}
   li.append(b);u.append(li)});
  if(q.value&&!r.length)u.innerHTML='<li class="m" style="padding:10px 0">No match</li>'}
-function commit(){if(!pend)return;const k=K[pend.id],r=pend.r;
- cur={c:r.t.c,p:r.t.p,h:after(cur.h,k)};
- if(COST[k].c>cur.h)cur={c:START.c,p:START.p,h:cur.h};
- pend=null;rs=[];save()}
+function commit(){if(!pend)return;const r=pend.r;
+ cur={c:r.t.c,p:r.t.p,s:pend.id,h:after(cur.h,K[pend.id])};
+ pend=null;rs=[];sync();save()}
 function choose(i,kb){commit();id=i;rs=routes(cur,W[i],S);ri=0;q.value="";results();show();status();$("rt").scrollIntoView({block:"nearest"});if(kb)$("pk").focus()}
 function show(){const el=$("rt");if(!rs.length){el.hidden=true;return}
  const r=rs[ri],i=id,k=COST[K[i]].c,t=r.t,tr=r.tr;
@@ -178,10 +192,10 @@ function show(){const el=$("rt");if(!rs.length){el.hidden=true;return}
 function flags(){const f=get("psf-flags",[]);$("fs").textContent=`Wrong positions (${f.length})`;$("fx").value=f.length?JSON.stringify(f):""}
 $("cp").onclick=async()=>{const x=$("fx");try{await navigator.clipboard.writeText(x.value)}catch(e){x.select();document.execCommand("copy")}$("cp").textContent="Copied";setTimeout(()=>$("cp").textContent="Copy",1500)};
 $("cl").onclick=()=>{put("psf-flags",[]);flags()};
-$("nc").onclick=()=>{cur={c:START.c,p:START.p,h:HEARTS};pend=null;rs=[];save();$("rt").hidden=true;status();results();q.focus()};
+$("nc").onclick=()=>{cur={c:START.c,p:START.p,h:HEARTS};pend=null;rs=[];sync();save();$("rt").hidden=true;status();results();q.focus()};
 q.oninput=results;
 $("rise").checked=rise;
-$("rise").onchange=e=>{rise=e.target.checked;put("psf-rise",rise);build();pend=null;rs=[];$("rt").hidden=true;place();save();status();results()};
+$("rise").onchange=e=>{rise=e.target.checked;put("psf-rise",rise);pend=null;rs=[];$("rt").hidden=true;sync();save();status();results()};
 // keyboard: Down from the box into the results, Up/Down inside them, Up from the first goes back to the box
 const rb=()=>[...document.querySelectorAll("#res button:not(:disabled)")];
 const rtb=()=>[...document.querySelectorAll("#rt button")];

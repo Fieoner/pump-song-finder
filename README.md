@@ -3,7 +3,10 @@ This is AI slop. I just hate the pump it up UI.
 
 # Pump Song Finder
 
-Where is each song on a Pump It Up Phoenix 2 cabinet?
+Where is each song on a Pump It Up Phoenix 2 cabinet? Live at https://fieoner.github.io/pump-song-finder/
+
+For contributors and new sessions: `CLAUDE.md`, `docs/controls.md` (how the game works),
+`docs/architecture.md`, `docs/known-issues.md`.
 
 ## Data
 
@@ -58,8 +61,8 @@ So the Series Zones are enough to compute those channels.
   RISE depends on the player's account, not the cabinet. The account we filmed with has no RISE, so
   none of the following has been seen. The page has an
   "I have RISE Vol.1" switch, off by default. When on, the songs appear at the end of
-  the RISE VOL.1 tile, NEW TUNES, SERIES ZONE > PHOENIX 2 and every difficulty channel they
-  have charts in, in song-id order. This follows the sort rule (category RISE sorts after
+  the RISE VOL.1 tile, NEW TUNES and SERIES ZONE > PHOENIX 2 (in `rise.json` also the difficulty
+  channels they have charts in), in song-id order. This follows the sort rule (category RISE sorts after
   XROSS) but the order and which channels they join are an estimate, and they are shown as
   "unconfirmed". Their category is RISE, so they are not put in K-POP, ORIGINAL, WORLD MUSIC
   or XROSS. With the switch off the numbers are exactly `songs.json`.
@@ -101,21 +104,21 @@ Sizes (measured with `gzip -9`, 2026-12-12, including the RISE songs):
 
 | File | Raw | Gzipped |
 |---|---|---|
-| index.html | 14.4 KB | 6.4 KB |
-| songs.<hash>.json | 35.8 KB | 13.6 KB |
+| index.html | 15.4 KB | 6.9 KB |
+| songs.<hash>.json | 17.2 KB | 7.3 KB |
 | sw.js | 0.6 KB | 0.4 KB |
-| HTML + data | | 20.0 KB (budget 25 KB) |
+| HTML + data | | 14.2 KB (budget 25 KB) |
 
 The page needs two sequential requests (HTML, then the data file, started from the first
 script in `<head>`).
 
 How it works: `docs/controls.md` has the button model (confirmed and assumed). The data file
 is one title list plus, per channel, a trust tier and the list of song indexes (position =
-list index + 1, `-1` is the RANDOM slot). Routes are ranked by presses plus a trust penalty.
-Difficulty channels only appear after every trusted route. Hearts follow cost and refund per song type (`COST`). Only the last position, hearts
+list index + 1). Routes are ranked by presses plus a trust penalty. **Difficulty channels are not
+shipped** (the player would also have to pick a level, which makes the page tedious); they stay
+in `data/songs.json`, and `SKIP` in `build_web.py` controls it. Hearts follow cost and refund per song type (`COST`). Only the last position, hearts
 and "position wrong" flags are stored, in `localStorage`.
 
 Open items:
-- Difficulty channels: the RANDOM slot 1 and the S13/D16 entry points are confirmed, their order is not.
 - Flagged positions: use the Copy button in the page, film the channel, rerun
   `build_data.py` then `build_web.py`.

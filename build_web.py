@@ -11,7 +11,7 @@ Trust tiers (lower is better), derived from the `source` field:
   0 observed on a cabinet or upstream (Series Zones, SHORT CUT, REMIX, FULL SONG)
   1 counter verified on our cabinet, order computed (K-POP, WORLD MUSIC, XROSS, NEW TUNES)
   2 order computed, may be off by 1 (ORIGINAL)
-  3 upstream order shifted for new songs, never confirmed (difficulty channels)
+  3 never confirmed: RISE VOL.1 (and the difficulty channels, if SKIP is emptied)
 RISE songs are always treated as tier 3 by the page, whatever channel they are in.
 
 Then rewrites the data filename in web/index.html and web/sw.js and removes stale
@@ -38,6 +38,9 @@ TRUST = {
 }
 # difficulty channels mix "computed" and "upstream..." rows; they are tier 3 as a whole
 RANDOM_SLOT = -1
+# Difficulty channels are not shipped: a route into one also needs the level the player wants
+# (S1..S26, D5..D28), which we cannot know. data/songs.json keeps them. Set to () to ship them.
+SKIP = ("DIFFICULTY",)
 
 
 def trust_of(channel, sources):
@@ -58,6 +61,8 @@ def main():
     chans = {}
     for i, s in enumerate(songs):
         for w in s["where"]:
+            if w["channel"].startswith(SKIP):
+                continue
             c = chans.setdefault(w["channel"], {"of": w["of"], "pos": {}, "src": set()})
             if c["of"] != w["of"] or w["position"] in c["pos"]:
                 sys.exit(f"inconsistent {w['channel']} at {w['position']}")
@@ -65,7 +70,7 @@ def main():
             c["src"].add(w["source"])
 
     out = []
-    for name in sorted(set(chans) | set(rise["append"])):
+    for name in sorted(set(chans) | {n for n in rise["append"] if not n.startswith(SKIP)}):
         c = chans.setdefault(name, {"of": 0, "pos": {}, "src": {"computed"}})  # RISE VOL.1 only
         row = []
         for p in range(1, c["of"] + 1):
