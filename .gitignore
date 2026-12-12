@@ -2,3 +2,5 @@
 sources/*.db
 __pycache__/
 node_modules/
+# built by build_web.py
+web/songs.json

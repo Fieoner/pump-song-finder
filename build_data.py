@@ -103,13 +103,8 @@ def canon(s):
 
 series = {canon(k): v for k, v in n["series"].items()}
 channel = {canon(k): v for k, v in n["channel"].items()}
-cats = {canon(k): v for k, v in n["cats"].items()}
-levels = collections.defaultdict(dict)
-for key, pos in n["levels"].items():
-    name, lv = key.rsplit("|", 1)
-    levels[canon(name)][lv] = pos["all"]
 chart_list = {canon(k): v for k, v in n["chartsOf"].items()}
-names = sorted(set(series) | set(channel) | set(cats) | set(chart_list))
+names = sorted(set(series) | set(channel) | set(chart_list))
 
 
 def split_cut(s):
@@ -119,7 +114,7 @@ def split_cut(s):
     return s, 3 if channel.get(s, {}).get("kind") == "리믹스" else None
 
 
-def fold(lv):  # the cabinet's top level folders are S25+ and D27+
+def fold(lv):  # upstream lumps the top levels together: S25+ and D27+
     return lv[0] + str(min(int(lv[1:]), {"S": 25, "D": 27}[lv[0]]))
 
 
@@ -158,7 +153,7 @@ KIND = {"숏컷": "SHORT CUT", "리믹스": "REMIX", "풀송": "FULL SONG"}
 
 songs, unmatched = [], []
 for s in names:
-    if s not in series and s not in channel and s not in cats and s not in levels:
+    if s not in series and s not in channel:
         continue  # not on the Phoenix 2 cabinet
     i = ids.get(s)
     if i is None:
@@ -168,17 +163,10 @@ for s in names:
         z = series[s]["zone"]
         song["where"].append({"channel": f"SERIES ZONE > {z}", "position": series[s]["pos"]["all"],
                               "of": n["seriesTotals"][z]["all"], "source": "observed"})
-    for e in cats.get(s, []):
-        song["where"].append({"channel": e["tile"], "position": e["pos"], "of": e["total"],
-                              "source": "observed"})
     if s in channel:
         e = channel[s]
         song["where"].append({"channel": KIND[e["kind"]], "position": e["pos"], "of": e["total"],
                               "source": "observed"})
-    for lv, pos in levels.get(s, {}).items():
-        side = "SINGLE" if lv[0] == "S" else "DOUBLE"
-        song["where"].append({"channel": f"DIFFICULTY {side} > {lv}", "position": pos,
-                              "of": n["levelTotals"][lv]["all"], "source": "observed"})
     song["_id"] = i
     song["_cut"] = cut.get(i)
     songs.append(song)
@@ -235,39 +223,14 @@ for tile in CATS:
                     key=sort_key)
     for pos, i in enumerate(ids_in, 1):
         song = by_id[i]
-        song["where"] = [w for w in song["where"] if w["channel"] != tile]
         song["where"].append({"channel": tile, "position": pos, "of": len(ids_in),
                               "source": "computed" if tile != "ORIGINAL" else "computed, may be off by 1"})
 
 # NEW TUNES had exactly the same songs in the same order as the PHOENIX 2 zone upstream.
-for song in songs:
-    song["where"] = [w for w in song["where"] if w["channel"] != "NEW TUNES"]
 for pos, i in enumerate(zone, 1):
     by_id[i]["where"].append({"channel": "NEW TUNES", "position": pos, "of": len(zone),
                               "source": "assumed same as PHOENIX 2 zone"})
 
-# Difficulty channels: keep the order read upstream, drop our removed songs, and slot
-# the PHOENIX 2 songs in by the sort rule. Slot 1 of each is the RANDOM entry.
-channels = collections.defaultdict(list)
-for song in songs:
-    for w in song["where"]:
-        if w["channel"].startswith("DIFFICULTY") and song["_id"] not in zone:
-            channels[w["channel"]].append((w["position"], song))
-for song in songs:
-    song["where"] = [w for w in song["where"] if not w["channel"].startswith("DIFFICULTY")]
-for name, members in channels.items():
-    lv = name.split("> ")[1]
-    base = [s for _, s in sorted(members, key=lambda m: m[0]) if s["_id"] not in removed]
-    new = sorted((by_id[i] for i in zone if lv in {fold(x) for x in charts[i]}), key=lambda s: sort_key(s["_id"]))
-    out = list(base)
-    for song in reversed(new):
-        k = sort_key(song["_id"])
-        at = next((n for n, s in enumerate(out)
-                   if s["_id"] in zone_pos and cut[s["_id"]] == 2 and sort_key(s["_id"]) > k), len(out))
-        out.insert(at, song)
-    for pos, song in enumerate(out, 2):
-        song["where"].append({"channel": name, "position": pos, "of": len(out) + 1,
-                              "source": "upstream order, shifted for new songs" if song["_id"] not in zone else "computed"})
 for song in songs:
     song.update(info(song["_id"]))
     del song["_id"], song["_cut"]
@@ -276,22 +239,12 @@ songs.sort(key=lambda x: x["title"].lower())
 json.dump(songs, open("data/songs.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(songs)} songs written, {len(unmatched)} without English title: {unmatched}")
 
-# ---- RISE Vol.1 overlay (data/rise.json) ----
-# RISE Vol.1 belongs to the player's account, and the account we filmed with has none, so none of this has been seen. The 29 RISE songs are kept out of
-# songs.json (which describes an account without RISE) and written as songs to *append* to
-# channels: sorted by song id (an assumption), after every other song. The sort rule puts the
-# RISE category after XROSS, so the end is where they land in difficulty channels; NEW TUNES
-# and the PHOENIX 2 zone get them after the 38 filmed songs. Their database category is RISE,
-# not K-POP/ORIGINAL/WORLD MUSIC/XROSS, so they are not placed in those four channels.
+# ---- RISE Vol.1 (data/rise.json) ----
+# RISE Vol.1 belongs to the player's account, and the account we filmed with has none, so none of
+# these has been seen. They are kept out of songs.json (which describes an account without RISE).
+# Sorted by song id, which is a guess at their order. build_web.py appends them to channels.
 rise = sorted(i for i, k in category.items() if k == "RISE" and i in live)
 assert all(cut[i] == 2 for i in rise)
-append = {"RISE VOL.1": list(range(len(rise))),
-          "NEW TUNES": list(range(len(rise))),
-          "SERIES ZONE > PHOENIX 2": list(range(len(rise)))}
-for k, i in enumerate(rise):
-    for lv in sorted({fold(x) for x in charts[i]}, key=lambda x: (x[0], int(x[1:]))):
-        side = "SINGLE" if lv[0] == "S" else "DOUBLE"
-        append.setdefault(f"DIFFICULTY {side} > {lv}", []).append(k)
-json.dump({"songs": [english[i].strip() for i in rise], "info": [info(i) for i in rise], "append": append},
+json.dump([{"title": english[i].strip(), **info(i)} for i in rise],
           open("data/rise.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(rise)} RISE songs written to data/rise.json")

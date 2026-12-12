@@ -5,205 +5,494 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Pump Song Finder</title>
-<script>const DATA="songs.fd74113b.json",P=fetch(DATA).then(r=>r.json())</script>
+<script>const DATA = fetch("songs.json").then(r => r.json())</script>
 <style>
-:root{--bg:#fff;--fg:#111;--mut:#555;--bd:#767676;--ac:#0000ee;--bad:#a30000;--used:#c4c4c4}
-@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mut:#b0b0b0;--bd:#8a8a8a;--ac:#8ab4ff;--bad:#ff9a9a;--used:#555}}
-*{box-sizing:border-box}
-body{margin:0 auto;padding:12px;max-width:34rem;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
-h1{font-size:1.1rem;margin:0 0 8px}
-h2{font-size:1.2rem;margin:0}
-button,input{font:inherit;color:inherit}
-button{min-height:48px;padding:6px 14px;border:1px solid var(--bd);border-radius:0;background:var(--bg);cursor:pointer}
-input{width:100%;min-height:48px;padding:6px;border:1px solid var(--bd);border-radius:0;background:var(--bg)}
-:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
-#st,#rt{border-top:1px solid var(--bd);padding:8px 0;margin:8px 0}
-#st>div:first-child{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
-.hb{flex:none;display:grid;gap:6px}.hb>span:last-child{display:flex;gap:8px}
-#st button{flex:1;min-height:40px;min-width:48px;padding:2px 10px}
-.m{color:var(--mut);font-size:.9rem}
-#res{list-style:none;margin:6px 0;padding:0}
-#res button{width:100%;text-align:left;border-width:0 0 1px;min-height:44px}
-#rt .t{font-size:1.3rem;font-weight:700;margin:4px 0}
-#rt ol{padding-left:1.6rem;margin:8px 0}
-#rt li{margin:6px 0}
-#rt .b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#rt .b button{flex:1 1 9rem}
-.k{width:1.6em;height:1.6em;vertical-align:middle;stroke:var(--fg);stroke-width:1.2;stroke-linejoin:round}
-.k.bl{fill:#2a6df4}.k.rd{fill:#e0202a}.k.yl{fill:#ffd400}
-.h{width:1.4em;height:1.4em;vertical-align:middle;fill:#e0202a}.h.u{fill:var(--used)}
-#res button:disabled{color:var(--mut);cursor:default}
-#res .n{display:block;font-size:.85rem}
-.p{font-weight:700;border-width:2px}
-.w{color:var(--bad);font-weight:700}
-#nc{width:100%;min-height:72px;font-size:1.4rem;margin:14px 0}
-#rl{display:block;min-height:44px;padding:10px 0}#rl input{width:1.3em;height:1.3em;min-height:0;vertical-align:middle;margin:0 6px 0 0}
-@media(min-width:700px){
-body{max-width:64rem;padding:20px 24px;font-size:20px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:32px;align-items:start}
-h1{grid-column:1/3}
-#l{grid-column:1;grid-row:2/7}
-#st,#rl,#rt,#nc{grid-column:2}
-#st{margin-top:0}
-#rt .b button{flex:0 1 auto}
-#nc{width:auto;min-width:16rem}
+:root { --bg: #fff; --fg: #111; --muted: #555; --border: #767676; --focus: #0000ee; --warning: #a30000; --used: #c4c4c4 }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111; --fg: #eee; --muted: #b0b0b0; --border: #8a8a8a; --focus: #8ab4ff; --warning: #ff9a9a; --used: #555 }
+}
+* { box-sizing: border-box }
+body { margin: 0 auto; padding: 12px; max-width: 34rem; background: var(--bg); color: var(--fg); font: 18px/1.4 system-ui, sans-serif; overflow-wrap: anywhere }
+h1 { font-size: 1.1rem; margin: 0 0 8px }
+h2 { font-size: 1.2rem; margin: 0 }
+button, input { font: inherit; color: inherit }
+button, input[type=search] { min-height: 48px; border: 1px solid var(--border); border-radius: 0; background: var(--bg) }
+button { padding: 6px 14px; cursor: pointer }
+input[type=search] { width: 100%; padding: 6px }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px }
+.muted { color: var(--muted); font-size: .9rem }
+.warning { color: var(--warning); font-weight: 700 }
+.primary { font-weight: 700; border-width: 2px }
+
+/* current position and hearts */
+#status, #route { border-top: 1px solid var(--border); padding: 8px 0; margin: 8px 0 }
+#status > div:first-child { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start }
+.hearts { flex: none; display: grid; gap: 6px }
+.hearts > span:last-child { display: flex; gap: 8px }
+#status button { flex: 1; min-height: 40px; min-width: 48px; padding: 2px 10px }
+.heart { width: 1.4em; height: 1.4em; vertical-align: middle; fill: #e0202a }
+.heart.used { fill: var(--used) }
+
+/* search results */
+#results { list-style: none; margin: 6px 0; padding: 0 }
+#results button { width: 100%; text-align: left; border-width: 0 0 1px; min-height: 44px }
+#results button:disabled { color: var(--muted); cursor: default }
+#results .note { display: block; font-size: .85rem }
+
+/* route */
+#route .target { font-size: 1.3rem; font-weight: 700; margin: 4px 0 }
+#route ol { padding-left: 1.6rem; margin: 8px 0 }
+#route li { margin: 6px 0 }
+#route .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+#route .buttons button { flex: 1 1 9rem }
+.key { width: 1.6em; height: 1.6em; vertical-align: middle; stroke: var(--fg); stroke-width: 1.2; stroke-linejoin: round }
+.key.blue { fill: #2a6df4 }
+.key.red { fill: #e0202a }
+.key.yellow { fill: #ffd400 }
+
+#new-credit { width: 100%; min-height: 72px; font-size: 1.4rem; margin: 14px 0 }
+#rise-label { display: block; min-height: 44px; padding: 10px 0 }
+#rise { width: 1.3em; height: 1.3em; vertical-align: middle; margin: 0 6px 0 0 }
+
+/* two columns: search on the left, the rest on the right */
+@media (min-width: 700px) {
+  body { max-width: 64rem; padding: 20px 24px; font-size: 20px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 32px; align-items: start }
+  h1 { grid-column: 1 / 3 }
+  #finder { grid-column: 1; grid-row: 2 / 7 }
+  #status, #rise-label, #route, #new-credit { grid-column: 2 }
+  #status { margin-top: 0 }
+  #route .buttons button { flex: 0 1 auto }
+  #new-credit { width: auto; min-width: 16rem }
 }
 </style>
 </head>
 <body>
 <h1>Pump Song Finder · Phoenix 2 v1.03.0</h1>
-<div id="st" aria-live="polite"></div>
-<div id="l">
-<label for="q" class="m">Song title</label>
-<input id="q" type="search" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" disabled placeholder="Loading…">
-<ul id="res"></ul>
+<div id="status" aria-live="polite"></div>
+<div id="finder">
+  <label for="search" class="muted">Song title</label>
+  <input id="search" type="search" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" disabled placeholder="Loading…">
+  <ul id="results"></ul>
 </div>
-<section id="rt" aria-live="polite" hidden></section>
-<button id="nc" class="p" type="button">New credit</button>
-<label id="rl"><input type="checkbox" id="rise"> I have RISE Vol.1</label>
+<section id="route" aria-live="polite" hidden></section>
+<button id="new-credit" class="primary" type="button">New credit</button>
+<label id="rise-label"><input type="checkbox" id="rise"> I have RISE Vol.1</label>
+
 <script>
+// ROUTER: pure functions and the game rules, no DOM. test/router_test.js loads the text between
+// the two markers. The rules are explained in docs/controls.md.
 /*ROUTER*/
-// Hearts per song type: c = cost, r = refund after the song (only if hearts are not 0 by then).
-const COST={normal:{c:2,r:1},short:{c:1,r:0},remix:{c:3,r:1},full:{c:4,r:2}};
-const HEARTS=6;
-const TILES=["ONLINE MATCHING","ARCADE MIX","NEW TUNES","K-POP","ORIGINAL","WORLD MUSIC","XROSS","SHORT CUT","REMIX","FULL SONG","CO-OP","SERIES ZONE","RISE VOL.1","DIFFICULTY ZONE SINGLE","DIFFICULTY ZONE DOUBLE"];
-const LOCKED=["ARCADE MIX","RISE VOL.1"]; // landing on one costs 2 presses
-const SERIES=["1st~ZERO","NX~NXA","FIESTA~FIESTA 2","PRIME","PRIME 2","XX","PHOENIX","PHOENIX 2"];
-// tiles with no songs in our data: still on the cabinet, so still a press each. The two difficulty
-// tiles are here because routes never go through them (the level would have to be chosen too).
-const NOSONG=["ONLINE MATCHING","ARCADE MIX","CO-OP","RISE VOL.1","DIFFICULTY ZONE SINGLE","DIFFICULTY ZONE DOUBLE"];
-const ENTRY={"SERIES ZONE":"1st~ZERO"};
-const PEN=[0,1,2,99]; // ranking penalty per trust tier; tier 3 (RISE) only ever a fallback
-const START={c:"NEW TUNES",p:1};
-// hearts after playing one song of this kind (caller checks it was affordable)
-function after(h,k){const x=COST[k];h=Math.max(0,h-x.c);return h>0?h+x.r:h}
-const AR='<polygon points="2,2 16,2 11,7 22,18 18,22 7,11 2,16"/>';
-const key=(c,r,n)=>`<svg class="k ${c}" viewBox="0 0 24 24" role="img" aria-label="${n}"${r?` style="transform:rotate(${r}deg)"`:""}>${c==="yl"?'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.5"/>':AR}</svg>`;
-const BTN={l:key("bl",270,"bottom-left"),r:key("bl",180,"bottom-right"),back:key("rd",0,"top-left or top-right, back"),ok:key("yl",0,"centre")};
-const HEART='<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
-function parse(ch){const a=ch.split(" > ");return{tile:a[0],opt:a[1]||null}}
-// shortest way round a ring of n from a to b (0-based); w(i) = presses to land on i
-function ring(a,b,n,w){const d=(b-a+n)%n;if(!d)return{n:0,dir:"r",skip:0};
- let r=0,l=0,sr=0,sl=0,i;
- for(i=1;i<=d;i++){const k=w?w((a+i)%n):1;r+=k;sr+=k-1}
- for(i=1;i<=n-d;i++){const k=w?w((a-i+n)%n):1;l+=k;sl+=k-1}
- return r<=l?{n:r,dir:"r",skip:sr}:{n:l,dir:"l",skip:sl}}
-// S = {N(ch) -> songs in channel, opts(tile) -> ordered sub-zone names, lock(tile) optional}
-function route(f,t,S){
- const lk=S.lock||(x=>LOCKED.includes(x));
- const A=parse(f.c),B=parse(t.c),st=[];let cost=0;
- const add=(x,n)=>{st.push(x);cost+=n};
- const songs=(from,to,n)=>{const m=ring(from-1,to-1,n);if(m.n)add(`${BTN[m.dir]} ×${m.n} song ${to}`,m.n)};
- const opts=(tile,from,to)=>{const o=S.opts(tile),m=ring(o.indexOf(from),o.indexOf(to),o.length);
-  if(m.n)add(`${BTN[m.dir]} ×${m.n} ${to}`,m.n);add(`${BTN.ok} ${to}`,1)};
- if(f.c===t.c)songs(f.p,t.p,S.N(t.c));
- else{
-  if(A.tile===B.tile&&A.opt){add(BTN.back,1);opts(B.tile,A.opt,B.opt)}
-  else{
-   add(BTN.back+(A.opt?" ×2":""),A.opt?2:1);
-   const tl=S.tiles||TILES,m=ring(tl.indexOf(A.tile),tl.indexOf(B.tile),tl.length,i=>lk(tl[i])?2:1);
-   if(m.n)add(`${BTN[m.dir]} ×${m.n} ${B.tile}`+(m.skip?` (${m.skip} locked)`:""),m.n);
-   add(`${BTN.ok} ${B.tile}`,1);
-   if(B.opt)opts(B.tile,S.entry?S.entry(B.tile):ENTRY[B.tile],B.opt)}
-  songs(1,t.p,S.N(t.c))}
- return{cost,steps:st,t}}
-// routes to one song: where = [{c,p,tr}], best first (presses + trust penalty)
-function routes(f,where,S){return where.map(w=>{const r=route(f,w,S);r.tr=w.tr;r.score=r.cost+PEN[w.tr];return r}).sort((a,b)=>a.score-b.score||a.cost-b.cost)}
-function fold(s){return s.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()}
-function search(L,q,cap){q=fold(q);if(!q)return[];const a=[],b=[];
- for(let i=0;i<L.length;i++){const k=L[i].indexOf(q);if(k===0)a.push(i);else if(k>0)b.push(i)}
- return a.concat(b).slice(0,cap)}
-// song type from the channels it is listed in
-function kinds(D){const K=D.t.map(()=>"normal"),kn={"SHORT CUT":"short","REMIX":"remix","FULL SONG":"full"};
- D.c.forEach(([n,,row])=>{if(kn[n])row.forEach(s=>{if(s>=0)K[s]=kn[n]})});return K}
-// What the player sees: ids >= D.r are RISE songs (dropped unless `rise`); songs that cost more
-// than the hearts left (h) are not listed; a channel or tile with nothing left disappears;
-// with 1 heart or less only SHORT CUT is left. Positions are recounted from what remains.
-function view(D,rise,h,K){const r=D.r,sz={},rows={},zo={},W=D.t.map(()=>[]);
- const vis=s=>s<0||((rise||s<r)&&COST[K[s]].c<=h);
- D.c.forEach(([n,tr,row])=>{if(h<=1&&n!=="SHORT CUT")return;const v=row.filter(vis);if(!v.some(s=>s>=0))return;
-  sz[n]=v.length;rows[n]=v;const o=parse(n);if(o.opt)(zo[o.tile]=zo[o.tile]||[]).push(o.opt);
-  v.forEach((s,i)=>{if(s>=0)W[s].push({c:n,p:i+1,tr:s>=r?3:tr})})});
- if(zo["SERIES ZONE"])zo["SERIES ZONE"]=SERIES.filter(x=>zo["SERIES ZONE"].includes(x));
- const has=new Set(Object.keys(rows).map(n=>parse(n).tile));
- const tiles=TILES.filter(x=>has.has(x)||(h>=2&&NOSONG.includes(x)));
- return{sz,rows,zo,W,tiles,entry:x=>zo[x].includes(ENTRY[x])?ENTRY[x]:zo[x][0],lock:x=>x==="ARCADE MIX"||(x==="RISE VOL.1"&&!rise)}}
-/*END*/
-(async()=>{
-const $=id=>document.getElementById(id),q=$("q"),LS=localStorage;
-const get=(k,d)=>{try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch(e){}};
-const TN={0:"",1:"",2:"about ",3:"unconfirmed "};
-let D,T,L,L0,W,K,sz,V,S,rise=get("psf-rise",false),cur=get("psf",{c:START.c,p:START.p,h:HEARTS}),rs=[],ri=0,pend=null,id=-1;
-function build(){V=view(D,rise,cur.h,K);W=V.W;sz=V.sz;S={N:c=>sz[c],opts:x=>V.zo[x],lock:V.lock,tiles:V.tiles,entry:V.entry};L0=rise?L:L.slice(0,D.r)}
-// Put the cursor back on the same song after what is listed changes (hearts, RISE). If that song
-// is no longer listed the cabinet starts over: NEW TUNES, else the first channel left.
-function place(){const row=V.rows[cur.c],i=row?(cur.s!==undefined?row.indexOf(cur.s):cur.p<=row.length?cur.p-1:-1):-1;
- if(i>=0){cur.p=i+1;return}
- const c=V.rows[START.c]?START.c:Object.keys(V.rows).sort((a,b)=>V.tiles.indexOf(parse(a).tile)-V.tiles.indexOf(parse(b).tile))[0];
- if(c)cur={c,p:1,h:cur.h}}
-const sync=()=>{build();place()};
-function ready(d){D=d;T=d.t;L=T.map(fold);K=kinds(d);
- if(Date.now()-(cur.t||0)>IDLE)cur={c:START.c,p:START.p,h:HEARTS};sync()}
-const IDLE=30*60000; // a saved position older than this is a new credit
-const save=()=>{cur.t=Date.now();cur.s=(V.rows[cur.c]||[])[cur.p-1];put("psf",cur)};
-const lab=(c,p)=>sz[c]?`${c} ${p}/${sz[c]}`:c;
-const kl={normal:"",short:" (short cut)",remix:" (remix)",full:" (full song)"};
-const name=i=>T[i]+kl[K[i]];
-const info=i=>[D.a[i],D.b[i]&&D.b[i]+" BPM"].filter(Boolean).join(" · ").replace(/&/g,"&amp;").replace(/</g,"&lt;");
-function status(){
- $("st").innerHTML=`<div><b>Now: ${lab(cur.c,cur.p)}</b>
-<div class="hb"><span role="img" aria-label="${cur.h} of ${HEARTS} hearts left">${Array.from({length:HEARTS},(_,i)=>`<svg class="h${i<HEARTS-cur.h?" u":""}" viewBox="0 0 24 24">${HEART}</svg>`).join("")}</span><span><button id="hm" aria-label="One heart less">−</button> <button id="hp" aria-label="One heart more">+</button></span></div></div>
-${cur.h?"":'<div class="w">No hearts left. Press New credit.</div>'}`;
- $("hm").onclick=()=>hearts(-1);
- $("hp").onclick=()=>hearts(1)}
-// hearts changed by hand: what is listed changes, so positions and any shown route do too
-function hearts(d){cur.h=Math.max(0,Math.min(HEARTS,cur.h+d));sync();save();
- if(pend){const i=pend.id;if(ok(i)){rs=routes(cur,W[i],S);ri=0}else{rs=[];pend=null}}
- status();show();results()}
-const ok=i=>COST[K[i]].c<=cur.h;
-function results(){const all=search(L0,q.value,60),r=all.filter(ok).concat(all.filter(i=>!ok(i))).slice(0,12),u=$("res");u.textContent="";
- r.forEach(i=>{const li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=name(i);
-  if(ok(i))b.onclick=e=>choose(i,e.detail===0);
-  else{b.disabled=true;const n=document.createElement("span");n.className="n";n.textContent=`can't play: needs ${COST[K[i]].c} hearts, you have ${cur.h}`;b.append(n)}
-  li.append(b);u.append(li)});
- if(q.value&&!r.length)u.innerHTML='<li class="m" style="padding:10px 0">No match</li>'}
-function commit(){if(!pend)return;const r=pend.r;
- cur={c:r.t.c,p:r.t.p,s:pend.id,h:after(cur.h,K[pend.id])};
- pend=null;rs=[];sync();save()}
-function choose(i,kb){commit();id=i;rs=routes(cur,W[i],S);ri=0;q.value="";results();show();status();$("rt").scrollIntoView({block:"nearest"});if(kb)$("pk").focus()}
-function show(){const el=$("rt");if(!rs.length){el.hidden=true;return}
- const r=rs[ri],i=id,k=COST[K[i]].c,t=r.t,tr=r.tr;
- pend={id:i,r};
- let h=`<h2>${name(i)}</h2><div class="m">${info(i)}</div><div class="t">${TN[tr]}${lab(t.c,t.p)}</div>`;
- if(k>cur.h)h+=`<div class="w">Needs ${k} hearts, you have ${cur.h}. Start a new credit.</div>`;
- h+=r.steps.length?`<ol>${r.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div><b>${r.cost} presses</b></div>`:`<p><b>You are already on this song.</b></p>`;
- h+='<div class="b"><button id="pk" class="p" type="button">Picked it</button>';
- if(rs.length>1){const n=rs[(ri+1)%rs.length];h+=`<button id="nx" type="button">Next best: ${TN[n.tr]}${lab(n.t.c,n.t.p)}, ${n.cost} presses</button>`}
- h+='</div>';
- el.innerHTML=h;el.hidden=false;
- $("pk").onclick=()=>{commit();el.hidden=true;status();results();q.focus()};
- if($("nx"))$("nx").onclick=()=>{ri=(ri+1)%rs.length;show()};
+const HEARTS = 6;
+// Hearts per song type. The refund is only paid if hearts are not 0 after the cost.
+const COST = {
+  normal: { cost: 2, refund: 1 },
+  short:  { cost: 1, refund: 0 },
+  remix:  { cost: 3, refund: 1 },
+  full:   { cost: 4, refund: 2 },
+};
+// the channel tiles, left to right; the row wraps
+const TILES = ["ONLINE MATCHING", "ARCADE MIX", "NEW TUNES", "K-POP", "ORIGINAL", "WORLD MUSIC", "XROSS", "SHORT CUT", "REMIX", "FULL SONG", "CO-OP", "SERIES ZONE", "RISE VOL.1", "DIFFICULTY ZONE SINGLE", "DIFFICULTY ZONE DOUBLE"];
+// tiles we have no songs for. They are still on the cabinet, so passing them still costs a press.
+const TILES_WITHOUT_SONGS = ["ONLINE MATCHING", "ARCADE MIX", "CO-OP", "RISE VOL.1", "DIFFICULTY ZONE SINGLE", "DIFFICULTY ZONE DOUBLE"];
+// sub-zones of SERIES ZONE, in cabinet order, and the one selected when you open the tile
+const SERIES = ["1st~ZERO", "NX~NXA", "FIESTA~FIESTA 2", "PRIME", "PRIME 2", "XX", "PHOENIX", "PHOENIX 2"];
+const DEFAULT_ZONE = { "SERIES ZONE": "1st~ZERO" };
+// a new credit starts here
+const START = { channel: "NEW TUNES", position: 1 };
+// Added to the press count when ranking routes, by trust tier (see build_web.py). The big one means
+// an unconfirmed (RISE) position is only used when there is nothing else.
+const PENALTY = [0, 1, 2, 99];
+const RISE_TRUST = 3;
+
+// hearts left after playing a song of this type (the caller checks it was affordable)
+function heartsAfter(hearts, type) {
+  const { cost, refund } = COST[type];
+  const left = Math.max(0, hearts - cost);
+  return left > 0 ? left + refund : left;
 }
-$("nc").onclick=()=>{cur={c:START.c,p:START.p,h:HEARTS};pend=null;rs=[];sync();save();$("rt").hidden=true;status();results();q.focus()};
-q.oninput=results;
-$("rise").checked=rise;
-$("rise").onchange=e=>{rise=e.target.checked;put("psf-rise",rise);pend=null;rs=[];$("rt").hidden=true;sync();save();status();results()};
-// keyboard: Down from the box into the results, Up/Down inside them, Up from the first goes back to the box
-const rb=()=>[...document.querySelectorAll("#res button:not(:disabled)")];
-const rtb=()=>[...document.querySelectorAll("#rt button")];
-q.onkeydown=e=>{if(e.key==="ArrowDown"){const b=rb()[0]||(!$("rt").hidden&&rtb()[0]);if(b){e.preventDefault();b.focus()}}
- else if(e.key==="Escape"){q.value="";results()}};
-// route buttons: arrows move between them, Up from the first goes to the box
-$("rt").onkeydown=e=>{const a=rtb(),i=a.indexOf(document.activeElement),k=e.key;if(i<0)return;
- if(k==="ArrowRight"||k==="ArrowDown"){e.preventDefault();a[Math.min(i+1,a.length-1)].focus()}
- else if(k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();(i?a[i-1]:q).focus()}};
-// typing anywhere else goes to the search box
-document.onkeydown=e=>{if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&!(e.key===" "&&e.target.tagName==="BUTTON"))q.focus()};
-$("res").onkeydown=e=>{const a=rb(),i=a.indexOf(document.activeElement);if(i<0)return;
- if(e.key==="ArrowDown"){e.preventDefault();a[Math.min(i+1,a.length-1)].focus()}
- else if(e.key==="ArrowUp"){e.preventDefault();(i?a[i-1]:q).focus()}};
-try{ready(await P);q.disabled=false;q.placeholder="Type part of a title";q.focus();status()}
-catch(e){q.placeholder="Could not load song data. Reload.";console.error(e)}
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+// "SERIES ZONE > XX" -> tile "SERIES ZONE", zone "XX"; other channels have no zone
+function parse(channel) {
+  const [tile, zone] = channel.split(" > ");
+  return { tile, zone: zone || null };
+}
+
+// Shortest way round a ring of `size` items from index `from` to index `to`; a tie goes right.
+// weight(i) is the presses needed to land on item i. `extra` is how many of the presses were
+// caused by weights above 1.
+function ring(from, to, size, weight) {
+  const distance = (to - from + size) % size;
+  if (!distance) return { presses: 0, direction: "right", extra: 0 };
+  const walk = (step, count) => {
+    let presses = 0;
+    for (let i = 1; i <= count; i++) presses += weight ? weight((from + step * i + size) % size) : 1;
+    return { presses, direction: step > 0 ? "right" : "left", extra: presses - count };
+  };
+  const right = walk(1, distance), left = walk(-1, size - distance);
+  return right.presses <= left.presses ? right : left;
+}
+
+const ARROW = '<polygon points="2,2 16,2 11,7 22,18 18,22 7,11 2,16"/>';
+const RINGS = '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.5"/>';
+function keyIcon(color, shape, rotation, label) {
+  const style = rotation ? ` style="transform:rotate(${rotation}deg)"` : "";
+  return `<svg class="key ${color}" viewBox="0 0 24 24" role="img" aria-label="${label}"${style}>${shape}</svg>`;
+}
+const KEYS = {
+  left: keyIcon("blue", ARROW, 270, "bottom-left"),
+  right: keyIcon("blue", ARROW, 180, "bottom-right"),
+  back: keyIcon("red", ARROW, 0, "top-left or top-right, back"),
+  open: keyIcon("yellow", RINGS, 0, "centre"),
+};
+
+// Button presses from one song to another. `from` and `to` are { channel, position };
+// `listing` is what view() returns. -> { to, cost: number of presses, steps: [html] }
+function route(from, to, listing) {
+  const steps = [];
+  let cost = 0;
+  const add = (text, presses) => { steps.push(text); cost += presses };
+  // walk the song list of the channel we are in
+  const walkSongs = (start, end) => {
+    const move = ring(start - 1, end - 1, listing.rows[to.channel].length);
+    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses} song ${end}`, move.presses);
+  };
+  // walk the sub-zone list and open one
+  const openZone = (tile, start, end) => {
+    const zones = listing.zones[tile];
+    const move = ring(zones.indexOf(start), zones.indexOf(end), zones.length);
+    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses} ${end}`, move.presses);
+    add(`${KEYS.open} ${end}`, 1);
+  };
+
+  const source = parse(from.channel), target = parse(to.channel);
+  if (from.channel === to.channel) {
+    walkSongs(from.position, to.position);
+    return { to, cost, steps };
+  }
+  if (source.tile === target.tile && source.zone) {
+    add(KEYS.back, 1);
+    openZone(target.tile, source.zone, target.zone);
+  } else {
+    // back out to the tiles (twice from inside a sub-zone), walk to the tile, open it
+    add(KEYS.back + (source.zone ? " ×2" : ""), source.zone ? 2 : 1);
+    const tiles = listing.tiles;
+    const move = ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length, i => listing.locked(tiles[i]) ? 2 : 1);
+    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses} ${target.tile}` + (move.extra ? ` (${move.extra} locked)` : ""), move.presses);
+    add(`${KEYS.open} ${target.tile}`, 1);
+    if (target.zone) openZone(target.tile, listing.entry(target.tile), target.zone);
+  }
+  walkSongs(1, to.position);
+  return { to, cost, steps };
+}
+
+// every route to a song, best first. `places` is where it is listed: [{ channel, position, trust }]
+function routes(from, places, listing) {
+  return places
+    .map(place => {
+      const found = route(from, place, listing);
+      return { ...found, trust: place.trust, score: found.cost + PENALTY[place.trust] };
+    })
+    .sort((a, b) => a.score - b.score || a.cost - b.cost);
+}
+
+// lower case, no accents, no punctuation
+function fold(text) {
+  return text.normalize("NFKD").toLowerCase().replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// indexes of the folded titles matching the query: titles starting with it first
+function search(folded, query, limit) {
+  query = fold(query);
+  if (!query) return [];
+  const starts = [], contains = [];
+  folded.forEach((title, id) => {
+    const at = title.indexOf(query);
+    if (at === 0) starts.push(id);
+    else if (at > 0) contains.push(id);
+  });
+  return starts.concat(contains).slice(0, limit);
+}
+
+// song type of every song, from the channels it is listed in
+function songTypes(data) {
+  const types = data.t.map(() => "normal");
+  const channelType = { "SHORT CUT": "short", "REMIX": "remix", "FULL SONG": "full" };
+  for (const [channel, , ids] of data.c)
+    if (channelType[channel]) ids.forEach(id => types[id] = channelType[channel]);
+  return types;
+}
+
+// What the cabinet lists. `data` is songs.json (format in build_web.py).
+// - RISE songs (ids >= data.r) are only there with riseOn.
+// - Songs costing more than the hearts left are not listed, and a channel or tile with nothing
+//   left disappears. With 1 heart or less only SHORT CUT is left.
+// - Positions are counted over what remains.
+function view(data, riseOn, hearts, types) {
+  const rows = {};                       // channel -> song ids, in cabinet order
+  const zones = {};                      // tile -> its sub-zones
+  const places = data.t.map(() => []);   // song id -> [{ channel, position, trust }]
+  const listed = id => (riseOn || id < data.r) && COST[types[id]].cost <= hearts;
+  for (const [channel, trust, ids] of data.c) {
+    if (hearts <= 1 && channel !== "SHORT CUT") continue;
+    const row = ids.filter(listed);
+    if (!row.length) continue;
+    rows[channel] = row;
+    const { tile, zone } = parse(channel);
+    if (zone) (zones[tile] = zones[tile] || []).push(zone);
+    row.forEach((id, i) => places[id].push({ channel, position: i + 1, trust: id >= data.r ? RISE_TRUST : trust }));
+  }
+  if (zones["SERIES ZONE"]) zones["SERIES ZONE"] = SERIES.filter(zone => zones["SERIES ZONE"].includes(zone));
+  const tilesWithSongs = new Set(Object.keys(rows).map(channel => parse(channel).tile));
+  const tiles = TILES.filter(tile => tilesWithSongs.has(tile) || (hearts >= 2 && TILES_WITHOUT_SONGS.includes(tile)));
+  return {
+    rows, zones, tiles, places,
+    // sub-zone selected on opening a tile
+    entry: tile => zones[tile].includes(DEFAULT_ZONE[tile]) ? DEFAULT_ZONE[tile] : zones[tile][0],
+    // a locked tile takes one extra press to pass
+    locked: tile => tile === "ARCADE MIX" || (tile === "RISE VOL.1" && !riseOn),
+  };
+}
+/*END*/
+
+// THE PAGE
+(async () => {
+  const $ = id => document.getElementById(id);
+  const searchBox = $("search"), results = $("results"), routePanel = $("route");
+
+  const RESULT_LIMIT = 12;
+  const IDLE = 30 * 60000;   // a saved position older than this is a new credit
+  const TRUST_LABEL = ["", "", "about ", "unconfirmed "];
+  const TYPE_LABEL = { normal: "", short: " (short cut)", remix: " (remix)", full: " (full song)" };
+  const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
+
+  const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback } catch (e) { return fallback } };
+  const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch (e) {} };
+  const newCredit = () => ({ ...START, hearts: HEARTS });
+
+  let data, types, folded;
+  let listing;                                  // view() for the current hearts and RISE switch
+  let riseOn = load("psf-rise", false);
+  // where the player is: { channel, position, song (id), hearts, time (when saved) }
+  let cursor = load("psf", newCredit());
+  let shown = null;                             // the route on screen: { song, routes, index }
+
+  const playable = id => COST[types[id]].cost <= cursor.hearts;
+  const songName = id => data.t[id] + TYPE_LABEL[types[id]];
+  const placeName = ({ channel, position }) => listing.rows[channel] ? `${channel} ${position}/${listing.rows[channel].length}` : channel;
+  const songInfo = id => [data.a[id], data.b[id] && data.b[id] + " BPM"].filter(Boolean).join(" · ").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  // Call after hearts or the RISE switch change: rebuild what is listed and keep the cursor on the
+  // same song. If it is gone the cabinet starts over: NEW TUNES, else the first tile left.
+  function refresh() {
+    listing = view(data, riseOn, cursor.hearts, types);
+    const row = listing.rows[cursor.channel];
+    let index = -1;
+    if (row) {
+      if (cursor.song !== undefined) index = row.indexOf(cursor.song);
+      else if (cursor.position <= row.length) index = cursor.position - 1;
+    }
+    if (index >= 0) {
+      cursor.position = index + 1;
+      return;
+    }
+    const order = channel => listing.tiles.indexOf(parse(channel).tile);
+    const channel = listing.rows[START.channel] ? START.channel : Object.keys(listing.rows).sort((a, b) => order(a) - order(b))[0];
+    if (channel) cursor = { channel, position: 1, hearts: cursor.hearts };
+  }
+
+  function save() {
+    cursor.time = Date.now();
+    cursor.song = (listing.rows[cursor.channel] || [])[cursor.position - 1];
+    store("psf", cursor);
+  }
+
+  function renderStatus() {
+    const hearts = Array.from({ length: HEARTS }, (_, i) =>
+      `<svg class="heart${i < HEARTS - cursor.hearts ? " used" : ""}" viewBox="0 0 24 24">${HEART}</svg>`).join("");
+    $("status").innerHTML = `<div><b>Now: ${placeName(cursor)}</b>
+      <div class="hearts">
+        <span role="img" aria-label="${cursor.hearts} of ${HEARTS} hearts left">${hearts}</span>
+        <span><button id="heart-less" aria-label="One heart less">−</button> <button id="heart-more" aria-label="One heart more">+</button></span>
+      </div></div>
+      ${cursor.hearts ? "" : '<div class="warning">No hearts left. Press New credit.</div>'}`;
+    $("heart-less").onclick = () => changeHearts(-1);
+    $("heart-more").onclick = () => changeHearts(1);
+  }
+
+  function renderResults() {
+    const found = search(riseOn ? folded : folded.slice(0, data.r), searchBox.value, 60);
+    // playable songs first
+    const ids = found.filter(playable).concat(found.filter(id => !playable(id))).slice(0, RESULT_LIMIT);
+    results.textContent = "";
+    for (const id of ids) {
+      const item = document.createElement("li"), button = document.createElement("button");
+      button.type = "button";
+      button.textContent = songName(id);
+      if (playable(id)) {
+        button.onclick = event => choose(id, event.detail === 0);   // detail 0: pressed by keyboard
+      } else {
+        button.disabled = true;
+        const note = document.createElement("span");
+        note.className = "note";
+        note.textContent = `can't play: needs ${COST[types[id]].cost} hearts, you have ${cursor.hearts}`;
+        button.append(note);
+      }
+      item.append(button);
+      results.append(item);
+    }
+    if (searchBox.value && !ids.length) results.innerHTML = '<li class="muted" style="padding:10px 0">No match</li>';
+  }
+
+  function renderRoute() {
+    if (!shown) {
+      routePanel.hidden = true;
+      return;
+    }
+    const { song, routes: options, index } = shown;
+    const best = options[index];
+    let html = `<h2>${songName(song)}</h2><div class="muted">${songInfo(song)}</div>
+      <div class="target">${TRUST_LABEL[best.trust]}${placeName(best.to)}</div>`;
+    html += best.steps.length
+      ? `<ol>${best.steps.map(step => `<li>${step}</li>`).join("")}</ol><div><b>${best.cost} presses</b></div>`
+      : `<p><b>You are already on this song.</b></p>`;
+    html += '<div class="buttons"><button id="picked" class="primary" type="button">Picked it</button>';
+    if (options.length > 1) {
+      const next = options[(index + 1) % options.length];
+      html += `<button id="next" type="button">Next best: ${TRUST_LABEL[next.trust]}${placeName(next.to)}, ${next.cost} presses</button>`;
+    }
+    routePanel.innerHTML = html + "</div>";
+    routePanel.hidden = false;
+    $("picked").onclick = () => {
+      commit();
+      renderRoute();
+      renderStatus();
+      renderResults();
+      searchBox.focus();
+    };
+    if ($("next")) $("next").onclick = () => {
+      shown.index = (index + 1) % options.length;
+      renderRoute();
+    };
+  }
+
+  function showRoutes(song) {
+    const options = routes(cursor, listing.places[song], listing);
+    shown = options.length ? { song, routes: options, index: 0 } : null;
+  }
+
+  // the song on screen was played: move there and pay for it
+  function commit() {
+    if (!shown) return;
+    const { channel, position } = shown.routes[shown.index].to;
+    cursor = { channel, position, song: shown.song, hearts: heartsAfter(cursor.hearts, types[shown.song]) };
+    shown = null;
+    refresh();
+    save();
+  }
+
+  // searching for the next song counts as having picked the one on screen
+  function choose(song, byKeyboard) {
+    commit();
+    showRoutes(song);
+    searchBox.value = "";
+    renderResults();
+    renderRoute();
+    renderStatus();
+    routePanel.scrollIntoView({ block: "nearest" });
+    if (byKeyboard && shown) $("picked").focus();
+  }
+
+  // hearts corrected by hand: what is listed changes, so positions and the route on screen do too
+  function changeHearts(delta) {
+    cursor.hearts = Math.max(0, Math.min(HEARTS, cursor.hearts + delta));
+    refresh();
+    save();
+    if (shown) {
+      if (playable(shown.song)) showRoutes(shown.song);
+      else shown = null;
+    }
+    renderStatus();
+    renderRoute();
+    renderResults();
+  }
+
+  $("new-credit").onclick = () => {
+    cursor = newCredit();
+    shown = null;
+    refresh();
+    save();
+    renderRoute();
+    renderStatus();
+    renderResults();
+    searchBox.focus();
+  };
+
+  $("rise").checked = riseOn;
+  $("rise").onchange = event => {
+    riseOn = event.target.checked;
+    store("psf-rise", riseOn);
+    shown = null;
+    refresh();
+    save();
+    renderRoute();
+    renderStatus();
+    renderResults();
+  };
+
+  searchBox.oninput = renderResults;
+
+  // Keyboard: Down from the box goes into the results (or the route), arrows move between
+  // buttons, Up from the first one goes back to the box.
+  const resultButtons = () => [...results.querySelectorAll("button:not(:disabled)")];
+  const routeButtons = () => [...routePanel.querySelectorAll("button")];
+  const arrows = (buttons, forward, backward) => event => {
+    const all = buttons(), i = all.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (forward.includes(event.key)) {
+      event.preventDefault();
+      all[Math.min(i + 1, all.length - 1)].focus();
+    } else if (backward.includes(event.key)) {
+      event.preventDefault();
+      (i ? all[i - 1] : searchBox).focus();
+    }
+  };
+  results.onkeydown = arrows(resultButtons, ["ArrowDown"], ["ArrowUp"]);
+  routePanel.onkeydown = arrows(routeButtons, ["ArrowRight", "ArrowDown"], ["ArrowLeft", "ArrowUp"]);
+  searchBox.onkeydown = event => {
+    if (event.key === "ArrowDown") {
+      const button = resultButtons()[0] || (!routePanel.hidden && routeButtons()[0]);
+      if (button) {
+        event.preventDefault();
+        button.focus();
+      }
+    } else if (event.key === "Escape") {
+      searchBox.value = "";
+      renderResults();
+    }
+  };
+  // typing anywhere else goes to the search box
+  document.onkeydown = event => {
+    const tag = event.target.tagName;
+    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || (event.key === " " && tag === "BUTTON")) return;
+    searchBox.focus();
+  };
+
+  try {
+    data = await DATA;
+    types = songTypes(data);
+    folded = data.t.map(fold);
+    if (Date.now() - (cursor.time || 0) > IDLE) cursor = newCredit();
+    refresh();
+    searchBox.disabled = false;
+    searchBox.placeholder = "Type part of a title";
+    searchBox.focus();
+    renderStatus();
+  } catch (error) {
+    searchBox.placeholder = "Could not load song data. Reload.";
+    console.error(error);
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
 </body>

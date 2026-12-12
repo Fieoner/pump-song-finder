@@ -1,7 +1,25 @@
-// Stale-while-revalidate for the page and the versioned data file. Offline after first load.
-const C="psf",D="songs.fd74113b.json";
-addEventListener("install",e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./",D])))});
-addEventListener("activate",e=>e.waitUntil(clients.claim()));
-addEventListener("fetch",e=>{if(e.request.method!=="GET")return;
- e.respondWith(caches.open(C).then(async c=>{const m=await c.match(e.request,{ignoreSearch:true});
-  const n=fetch(e.request).then(r=>{if(r.ok)c.put(e.request,r.clone());return r}).catch(()=>m);return m||n}))});
+// Offline after the first load: answer from the cache, then refresh the cache from the network.
+const CACHE = "psf2";
+
+addEventListener("install", event => {
+  skipWaiting();
+  // "reload" skips the browser's HTTP cache, so the page and the data are from the same deploy
+  const files = ["./", "songs.json"].map(url => new Request(url, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(files)));
+});
+
+addEventListener("activate", event => {
+  event.waitUntil(caches.delete("psf").then(() => clients.claim()));   // "psf": the old cache
+});
+
+addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(caches.open(CACHE).then(async cache => {
+    const cached = await cache.match(event.request, { ignoreSearch: true });
+    const fresh = fetch(event.request).then(response => {
+      if (response.ok) cache.put(event.request, response.clone());
+      return response;
+    }).catch(() => cached);
+    return cached || fresh;
+  }));
+});
