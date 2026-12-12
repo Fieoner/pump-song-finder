@@ -1,0 +1,4 @@
+# upstream database has no licence; download it instead (see README)
+sources/*.db
+__pycache__/
+node_modules/
