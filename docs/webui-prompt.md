@@ -1,3 +1,7 @@
+> **Historical.** This is the original brief. It has been superseded: heart costs, the hearts
+> rules, the RISE switch and the removal of difficulty channels came later. See `CLAUDE.md`,
+> `docs/controls.md` and `docs/architecture.md` for the current state.
+
 # Prompt for a new session: build the web UI
 
 Paste everything below the line into a new Claude Code session started in

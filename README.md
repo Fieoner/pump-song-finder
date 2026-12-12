@@ -119,6 +119,7 @@ shipped** (the player would also have to pick a level, which makes the page tedi
 in `data/songs.json`, and `SKIP` in `build_web.py` controls it. Hearts follow cost and refund per song type (`COST`). Only the last position, hearts
 and "position wrong" flags are stored, in `localStorage`.
 
-Open items:
+Open items (details in `docs/known-issues.md`):
+- Unverified on a cabinet: ORIGINAL order, the hearts-visibility details, everything about RISE.
 - Flagged positions: use the Copy button in the page, film the channel, rerun
   `build_data.py` then `build_web.py`.

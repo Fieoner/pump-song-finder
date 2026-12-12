@@ -99,7 +99,7 @@ Derived or assumed (not stated, please verify at the cabinet):
 - The cursor stays on the song you played. If that song is no longer listed (it costs more
   than the hearts left) the cabinet starts over at NEW TUNES 1, or at the first tile that is
   left (SHORT CUT 1 at 1 heart). The page does the same.
-- A sub-zone with nothing left would vanish too, and the default sub-zone (S13/D16) falls back
+- A sub-zone with nothing left would vanish too, and the default sub-zone (1st~ZERO for Series Zone) falls back
   to the first one left. Not seen.
 - At 0 hearts the credit is over: nothing is listed.
 
