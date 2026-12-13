@@ -260,7 +260,6 @@ function view(data, riseOn, hearts, types) {
 
   const RESULT_LIMIT = 12;
   const IDLE = 30 * 60000;   // a saved position older than this is a new credit
-  const TRUST_LABEL = ["", "", "about ", "unconfirmed "];
   const TYPE_LABEL = { normal: "", short: " (short cut)", remix: " (remix)", full: " (full song)" };
   const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
 
@@ -350,14 +349,14 @@ function view(data, riseOn, hearts, types) {
     const { song, routes: options, index } = shown;
     const best = options[index];
     let html = `<h2>${songName(song)}</h2><div class="muted">${songInfo(song)}</div>
-      <div class="target">${TRUST_LABEL[best.trust]}${placeName(best.to)}</div>`;
+      <div class="target">${placeName(best.to)}</div>`;
     html += best.steps.length
       ? `<ol>${best.steps.map(step => `<li>${step}</li>`).join("")}</ol><div><b>${best.cost} presses</b></div>`
       : `<p><b>You are already on this song.</b></p>`;
     html += '<div class="buttons"><button id="picked" class="primary" type="button">Picked it</button>';
     if (options.length > 1) {
       const next = options[(index + 1) % options.length];
-      html += `<button id="next" type="button">Next best: ${TRUST_LABEL[next.trust]}${placeName(next.to)}, ${next.cost} presses</button>`;
+      html += `<button id="next" type="button">Next best: ${placeName(next.to)}, ${next.cost} presses</button>`;
     }
     routePanel.innerHTML = html + "</div>";
     routePanel.hidden = false;

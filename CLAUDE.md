@@ -14,7 +14,7 @@ After any change: `python3 build_web.py && node test/router_test.js`.
   gzipped for HTML + data (`build_web.py` prints it).
 - **Plain look.** No rounded corners, card boxes or "modern app" styling.
 - **Useful information only.** No explanatory notes, trust blurbs or labels that do not change
-  what the player does. Only "about" and "unconfirmed" remain in front of a position.
+  what the player does. No "about" or "unconfirmed" in front of a position.
 - **No difficulty channels** (2026-12-12: the level the player wants is unknown and asking makes
   the app tedious). Their data was removed 2026-12-13.
 - Responsive with one media query. No horizontal scroll at 320px. Works offline. State only in

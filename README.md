@@ -56,10 +56,10 @@ Difficulty channels are left out on purpose: routing into one would also need th
 ## How sure we are
 
 - Song counts of K-POP (22), ORIGINAL (340), WORLD MUSIC (133), XROSS (45) and NEW TUNES (38)
-  match our cabinet. Their order is computed; ORIGINAL may be off by 1 (the page says "about").
+  match our cabinet. Their order is computed; ORIGINAL may be off by 1.
 - NEW TUNES is assumed to be in the same order as the PHOENIX 2 zone.
 - RISE Vol.1 is tied to the player's account and we have none that has it. Which channels those
-  songs are in and their order are guesses ("unconfirmed" on the page).
+  songs are in and their order are guesses.
 - Parts of the hearts rules are assumptions: see `docs/controls.md`.
 - One song has no English title.
 

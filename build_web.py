@@ -10,8 +10,9 @@
 trust says how sure we are of a channel's order, lower is better:
   0 read off a cabinet or upstream
   1 song count checked on our cabinet, order computed
-  2 computed, may be off by 1 (the page says "about")
-  3 never seen (RISE VOL.1; the page also treats every RISE song as 3 and says "unconfirmed")
+  2 computed, may be off by 1
+  3 never seen (RISE VOL.1; the page also treats every RISE song as 3)
+The page only uses it to rank routes; it is not shown.
 """
 import gzip
 import json
