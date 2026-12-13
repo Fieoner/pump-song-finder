@@ -118,15 +118,14 @@ function parse(channel) {
 }
 
 // Shortest way round a ring of `size` items from index `from` to index `to`; a tie goes right.
-// weight(i) is the presses needed to land on item i. `extra` is how many of the presses were
-// caused by weights above 1.
+// weight(i) is the presses needed to land on item i.
 function ring(from, to, size, weight) {
   const distance = (to - from + size) % size;
-  if (!distance) return { presses: 0, direction: "right", extra: 0 };
+  if (!distance) return { presses: 0, direction: "right" };
   const walk = (step, count) => {
     let presses = 0;
     for (let i = 1; i <= count; i++) presses += weight ? weight((from + step * i + size) % size) : 1;
-    return { presses, direction: step > 0 ? "right" : "left", extra: presses - count };
+    return { presses, direction: step > 0 ? "right" : "left" };
   };
   const right = walk(1, distance), left = walk(-1, size - distance);
   return right.presses <= left.presses ? right : left;
@@ -160,7 +159,7 @@ function route(from, to, listing) {
   const openZone = (tile, start, end) => {
     const zones = listing.zones[tile];
     const move = ring(zones.indexOf(start), zones.indexOf(end), zones.length);
-    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses} ${end}`, move.presses);
+    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses}`, move.presses);
     add(`${KEYS.open} ${end}`, 1);
   };
 
@@ -177,7 +176,7 @@ function route(from, to, listing) {
     add(KEYS.back + (source.zone ? " ×2" : ""), source.zone ? 2 : 1);
     const tiles = listing.tiles;
     const move = ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length, i => listing.locked(tiles[i]) ? 2 : 1);
-    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses} ${target.tile}` + (move.extra ? ` (${move.extra} locked)` : ""), move.presses);
+    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses}`, move.presses);
     add(`${KEYS.open} ${target.tile}`, 1);
     if (target.zone) openZone(target.tile, listing.entry(target.tile), target.zone);
   }
@@ -464,7 +463,12 @@ function view(data, riseOn, hearts, types) {
   results.onkeydown = arrows(resultButtons, ["ArrowDown"], ["ArrowUp"]);
   routePanel.onkeydown = arrows(routeButtons, ["ArrowRight", "ArrowDown"], ["ArrowLeft", "ArrowUp"]);
   searchBox.onkeydown = event => {
-    if (event.key === "ArrowDown") {
+    if (event.key === "Enter") {
+      // choose the first result; focus lands on "Picked it", so a second Enter accepts it
+      event.preventDefault();
+      const first = resultButtons()[0];
+      if (first) first.click();
+    } else if (event.key === "ArrowDown") {
       const button = resultButtons()[0] || (!routePanel.hidden && routeButtons()[0]);
       if (button) {
         event.preventDefault();

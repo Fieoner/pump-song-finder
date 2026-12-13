@@ -22,8 +22,8 @@ const cost = (from, to, listing = full) => R.route(from, to, listing).cost;
 const text = steps => steps.map(s => s.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g, "[$1]").replace(/<[^>]+>/g, "")).join("|");
 
 // ring: shortest way round, a tie goes right
-assert.deepStrictEqual(R.ring(0, 3, 10), { presses: 3, direction: "right", extra: 0 });
-assert.deepStrictEqual(R.ring(0, 8, 10), { presses: 2, direction: "left", extra: 0 });
+assert.deepStrictEqual(R.ring(0, 3, 10), { presses: 3, direction: "right" });
+assert.deepStrictEqual(R.ring(0, 8, 10), { presses: 2, direction: "left" });
 assert.strictEqual(R.ring(0, 5, 10).direction, "right");
 assert.strictEqual(R.ring(4, 4, 10).presses, 0);
 // a heavy item in the way makes the other direction win
@@ -43,12 +43,12 @@ assert.strictEqual(cost(start, at("SHORT CUT", 1)), 1 + 5 + 1);
 // SERIES ZONE is 9 tiles right, 8 left (ARCADE MIX and RISE VOL.1 are locked, +1 each)
 let found = R.route(start, at("SERIES ZONE > 1st~ZERO", 1), full);
 assert.strictEqual(found.cost, 1 + 8 + 1 + 1);   // back, left, open tile, open default zone
-assert.match(text(found.steps), /\[bottom-left\] ×8.*2 locked/);
+assert.strictEqual(text(found.steps), "[top-left or top-right, back]|[bottom-left] ×8|[centre] SERIES ZONE|[centre] 1st~ZERO");
 // zones: 1st~ZERO -> XX is 3 left (wraps), -> PHOENIX 2 is 1 left
 found = R.route(start, at("SERIES ZONE > XX", 3), full);
 assert.strictEqual(found.cost, 1 + 8 + 1 + 3 + 1 + 2);
-assert.match(text(found.steps), /\[bottom-left\] ×3 XX/);
-assert.match(text(R.route(start, at("SERIES ZONE > PHOENIX 2", 1), full).steps), /\[bottom-left\] ×1 PHOENIX 2/);
+assert.match(text(found.steps), /\[bottom-left\] ×3\|\[centre\] XX\|.* ×2 song 3$/);
+assert.match(text(R.route(start, at("SERIES ZONE > PHOENIX 2", 1), full).steps), /\[bottom-left\] ×1\|\[centre\] PHOENIX 2/);
 // leaving a zone channel takes two backs, changing zone inside a tile takes one
 assert.match(text(R.route(at("SERIES ZONE > XX", 5), start, full).steps), /back\] ×2/);
 assert.strictEqual(cost(at("SERIES ZONE > XX", 5), at("SERIES ZONE > PRIME", 1)), 1 + 2 + 1);
