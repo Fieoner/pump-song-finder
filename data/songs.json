@@ -652,6 +652,26 @@
   "bpm": "192"
  },
  {
+  "title": "Another Truth",
+  "korean": "또다른 진심",
+  "where": [
+   {
+    "channel": "SERIES ZONE > 1st~ZERO",
+    "position": 4,
+    "of": 81,
+    "source": "observed"
+   },
+   {
+    "channel": "K-POP",
+    "position": 22,
+    "of": 22,
+    "source": "computed"
+   }
+  ],
+  "artist": "Novasonic",
+  "bpm": "136"
+ },
+ {
   "title": "Appassionata",
   "korean": "열정",
   "where": [
@@ -2552,26 +2572,6 @@
   ],
   "artist": "Siromaru + Cranky",
   "bpm": "160"
- },
- {
-  "title": "Cordiality",
-  "korean": "또다른 진심",
-  "where": [
-   {
-    "channel": "SERIES ZONE > 1st~ZERO",
-    "position": 4,
-    "of": 81,
-    "source": "observed"
-   },
-   {
-    "channel": "K-POP",
-    "position": 22,
-    "of": 22,
-    "source": "computed"
-   }
-  ],
-  "artist": "Novasonic",
-  "bpm": "136"
  },
  {
   "title": "Cosmical Rhythm",
