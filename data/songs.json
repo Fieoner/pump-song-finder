@@ -1116,6 +1116,26 @@
   "bpm": "162-170"
  },
  {
+  "title": "BanYa HipHop Remix",
+  "korean": "반야 힙합 리믹스",
+  "where": [
+   {
+    "channel": "SERIES ZONE > 1st~ZERO",
+    "position": 20,
+    "of": 81,
+    "source": "observed"
+   },
+   {
+    "channel": "REMIX",
+    "position": 34,
+    "of": 38,
+    "source": "observed"
+   }
+  ],
+  "artist": "BanYa",
+  "bpm": "99"
+ },
+ {
   "title": "Banya-P Classic Remix",
   "korean": "반야-P 클래식 리믹스",
   "where": [
@@ -3954,6 +3974,46 @@
   ],
   "artist": "MAX",
   "bpm": "128"
+ },
+ {
+  "title": "Exceed2 Opening",
+  "korean": "익시드2 오프닝 - SHORT CUT -",
+  "where": [
+   {
+    "channel": "SERIES ZONE > FIESTA~FIESTA 2",
+    "position": 75,
+    "of": 105,
+    "source": "observed"
+   },
+   {
+    "channel": "SHORT CUT",
+    "position": 49,
+    "of": 62,
+    "source": "observed"
+   }
+  ],
+  "artist": "BanYa",
+  "bpm": "178"
+ },
+ {
+  "title": "Extra BanYa Remix",
+  "korean": "엑스트라 반야 리믹스",
+  "where": [
+   {
+    "channel": "SERIES ZONE > 1st~ZERO",
+    "position": 57,
+    "of": 81,
+    "source": "observed"
+   },
+   {
+    "channel": "REMIX",
+    "position": 35,
+    "of": 38,
+    "source": "observed"
+   }
+  ],
+  "artist": "BanYa",
+  "bpm": "200"
  },
  {
   "title": "Extravaganza",
@@ -8330,46 +8390,6 @@
   "bpm": "190"
  },
  {
-  "title": "NON STOP REMIX: Mix 3-3",
-  "korean": "반야 힙합 리믹스",
-  "where": [
-   {
-    "channel": "SERIES ZONE > 1st~ZERO",
-    "position": 20,
-    "of": 81,
-    "source": "observed"
-   },
-   {
-    "channel": "REMIX",
-    "position": 34,
-    "of": 38,
-    "source": "observed"
-   }
-  ],
-  "artist": "BanYa",
-  "bpm": "99"
- },
- {
-  "title": "NON STOP REMIX: Mix 9-5",
-  "korean": "엑스트라 반야 리믹스",
-  "where": [
-   {
-    "channel": "SERIES ZONE > 1st~ZERO",
-    "position": 57,
-    "of": 81,
-    "source": "observed"
-   },
-   {
-    "channel": "REMIX",
-    "position": 35,
-    "of": 38,
-    "source": "observed"
-   }
-  ],
-  "artist": "BanYa",
-  "bpm": "200"
- },
- {
   "title": "Nostalgia",
   "korean": "노스텔지어",
   "where": [
@@ -9738,26 +9758,6 @@
   ],
   "artist": "5argon",
   "bpm": "160"
- },
- {
-  "title": "Raw",
-  "korean": "익시드2 오프닝 - SHORT CUT -",
-  "where": [
-   {
-    "channel": "SERIES ZONE > FIESTA~FIESTA 2",
-    "position": 75,
-    "of": 105,
-    "source": "observed"
-   },
-   {
-    "channel": "SHORT CUT",
-    "position": 49,
-    "of": 62,
-    "source": "observed"
-   }
-  ],
-  "artist": "BanYa",
-  "bpm": "178"
  },
  {
   "title": "Re: End of a Dream",

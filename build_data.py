@@ -66,9 +66,14 @@ for chart_id, song_id in c.execute("select chartId, songId from chart"):
 cut = dict(c.execute("select songId, cutId from song"))
 english = dict(c.execute("select songId, internalTitle from song"))
 english.update(c.execute("select songId, title from songTitle where languageId=22"))
-# The database has two English titles for some songs and the last one wins. Where that is not what
-# the cabinet shows: songId -> title
-english.update({24: "Another Truth"})  # otherwise "Cordiality"
+# The database has two English titles for some songs and the last one wins. These picked the wrong
+# one, going by the Korean name read off a cabinet: songId -> title
+english.update({
+    24: "Another Truth",        # not "Cordiality"
+    44: "Extra BanYa Remix",    # not "NON STOP REMIX: Mix 9-5"
+    61: "BanYa HipHop Remix",   # not "NON STOP REMIX: Mix 3-3"
+    158: "Exceed2 Opening",     # not "Raw"
+})
 live = {s for s, op in song_op.items() if op != 2}
 
 # artist and BPM, shown under the title on the page. Either may be "" (not in the database).
