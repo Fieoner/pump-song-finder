@@ -98,10 +98,8 @@ const SERIES = ["1st~ZERO", "NX~NXA", "FIESTA~FIESTA 2", "PRIME", "PRIME 2", "XX
 const DEFAULT_ZONE = { "SERIES ZONE": "1st~ZERO" };
 // a new credit starts here
 const START = { channel: "NEW TUNES", position: 1 };
-// Added to the press count when ranking routes, by trust tier (see build_web.py). The big one means
-// an unconfirmed (RISE) position is only used when there is nothing else.
-const PENALTY = [0, 1, 2, 99];
-const RISE_TRUST = 3;
+// added to the press count when ranking routes, by trust tier (see build_web.py)
+const PENALTY = [0, 1, 2];
 
 // hearts left after playing a song of this type (the caller checks it was affordable)
 function heartsAfter(hearts, type) {
@@ -236,7 +234,7 @@ function view(data, riseOn, hearts, types) {
     rows[channel] = row;
     const { tile, zone } = parse(channel);
     if (zone) (zones[tile] = zones[tile] || []).push(zone);
-    row.forEach((id, i) => places[id].push({ channel, position: i + 1, trust: id >= data.r ? RISE_TRUST : trust }));
+    row.forEach((id, i) => places[id].push({ channel, position: i + 1, trust }));
   }
   if (zones["SERIES ZONE"]) zones["SERIES ZONE"] = SERIES.filter(zone => zones["SERIES ZONE"].includes(zone));
   const tilesWithSongs = new Set(Object.keys(rows).map(channel => parse(channel).tile));

@@ -4,14 +4,13 @@
 {"t": [title, ...],       one entry per song, index = song id
  "a": [artist, ...],      same index as "t"; "" if unknown
  "b": [bpm, ...],         same
- "r": first RISE song id, ids >= r are RISE Vol.1 songs
+ "r": first RISE song id, ids >= r are RISE Vol.1 songs, listed only in RISE VOL.1
  "c": [[channel, trust, [song id, ...]], ...]}   list index + 1 = position on the cabinet
 
 trust says how sure we are of a channel's order, lower is better:
   0 read off a cabinet or upstream
   1 song count checked on our cabinet, order computed
-  2 computed, may be off by 1
-  3 never seen (RISE VOL.1; the page also treats every RISE song as 3)
+  2 computed and may be off by 1, or guessed (RISE VOL.1)
 The page only uses it to rank routes; it is not shown.
 """
 import gzip
@@ -29,8 +28,6 @@ TRUST = {
     "computed": 1,
     "computed, may be off by 1": 2,
 }
-# RISE songs go after all the others in these channels, so no other position moves
-RISE_CHANNELS = ["NEW TUNES", "SERIES ZONE > PHOENIX 2", "RISE VOL.1"]
 
 
 def load(name):
@@ -53,9 +50,6 @@ def main():
                 sys.exit(f"unknown source {where['source']!r} in {name}")
             channel["songs"][position] = song_id
             channel["trust"] = max(channel["trust"], TRUST[where["source"]])
-    channels["RISE VOL.1"] = {"total": 0, "songs": {}, "trust": 3}
-
-    rise_ids = list(range(len(songs), len(songs) + len(rise)))
     rows = []
     for name, channel in sorted(channels.items()):
         row = []
@@ -63,9 +57,8 @@ def main():
             if position not in channel["songs"]:
                 sys.exit(f"gap in {name} at {position}")
             row.append(channel["songs"][position])
-        if name in RISE_CHANNELS:
-            row += rise_ids
         rows.append([name, channel["trust"], row])
+    rows.append(["RISE VOL.1", 2, list(range(len(songs), len(songs) + len(rise)))])
 
     every = songs + rise
     data = {

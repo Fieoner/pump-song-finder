@@ -1,6 +1,6 @@
 # How the cabinet behaves (Phoenix 2 v1.03.0)
 
-The source of truth for the router. **Confirmed** = stated by the cabinet owner (2026-12-12).
+The source of truth for the router. **Confirmed** = stated by the cabinet owner (2026-12-12 unless dated).
 **Assumed** = not stated or never seen; check at the cabinet before relying on it. Ask, do not
 guess new rules.
 
@@ -76,12 +76,14 @@ Assumed:
 - An empty sub-zone disappears; if it was 1st~ZERO, the first remaining one is selected.
 - At 0 hearts nothing is listed.
 
-## RISE Vol.1 (Assumed, all of it)
+## RISE Vol.1
 
-RISE belongs to the player's account, not the cabinet, and we have no account with it.
+RISE belongs to the player's account, not the cabinet.
 
+Confirmed (2026-12-20):
+- The RISE songs are listed only in the RISE VOL.1 folder, in no other channel.
+
+Assumed:
 - With RISE the RISE VOL.1 tile is unlocked and opens straight to its songs; without it the tile
   is locked.
-- The RISE songs come after all other songs in NEW TUNES, SERIES ZONE > PHOENIX 2 and RISE VOL.1,
-  so no other position changes. They are in no other channel the page uses.
 - Their order is database id order.

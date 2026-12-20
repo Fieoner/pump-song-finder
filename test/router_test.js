@@ -60,9 +60,6 @@ const places = [{ ...at("NEW TUNES", 3), trust: 1 }, { ...at("SERIES ZONE > PHOE
 assert.strictEqual(R.routes(start, places, full)[0].to.channel, "NEW TUNES");   // 2 presses vs about 8
 const close = [{ ...at("ORIGINAL", 1), trust: 2 }, { ...at("K-POP", 1), trust: 1 }];
 assert.strictEqual(R.routes(start, close, full)[0].to.channel, "K-POP");
-// an unconfirmed one never beats a trusted one, however cheap
-const unsure = [{ ...at("RISE VOL.1", 2), trust: 3 }, { ...at("SERIES ZONE > XX", 50), trust: 0 }];
-assert.strictEqual(R.routes(start, unsure, fullRise)[0].to.channel, "SERIES ZONE > XX");
 console.log("ranking ok");
 
 // search: titles starting with the query first, case and punctuation ignored, limited
@@ -97,13 +94,11 @@ songs.forEach((song, id) => {
   assert.deepStrictEqual(fullRise.places[id].map(key).sort(), want, song.title + " (RISE shown)");
   song.where.forEach(w => assert.strictEqual(full.rows[w.channel].length, w.of, w.channel));
 });
-// RISE songs: hidden without RISE, else in three channels, unconfirmed
+// RISE songs: hidden without RISE, else only in RISE VOL.1
 assert.ok(!full.rows["RISE VOL.1"] && fullRise.rows["RISE VOL.1"].length === rise.length);
-assert.strictEqual(fullRise.rows["NEW TUNES"].length, 38 + rise.length);
 for (let id = data.r; id < data.t.length; id++) {
   assert.deepStrictEqual(full.places[id], []);
-  assert.deepStrictEqual(fullRise.places[id].map(p => p.channel).sort(), ["NEW TUNES", "RISE VOL.1", "SERIES ZONE > PHOENIX 2"]);
-  assert.ok(fullRise.places[id].every(p => p.trust === 3));
+  assert.deepStrictEqual(fullRise.places[id].map(p => p.channel), ["RISE VOL.1"]);
 }
 // the RISE tile is locked without RISE: one press more to pass it
 assert.ok(full.locked("RISE VOL.1") && !fullRise.locked("RISE VOL.1") && fullRise.locked("ARCADE MIX"));

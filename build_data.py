@@ -250,7 +250,7 @@ print(f"{len(songs)} songs written, {len(unmatched)} without English title: {unm
 # ---- RISE Vol.1 (data/rise.json) ----
 # RISE Vol.1 belongs to the player's account, and the account we filmed with has none, so none of
 # these has been seen. They are kept out of songs.json (which describes an account without RISE).
-# Sorted by song id, which is a guess at their order. build_web.py appends them to channels.
+# Sorted by song id, which is a guess at their order. build_web.py lists them as the RISE VOL.1 channel.
 rise = sorted(i for i, k in category.items() if k == "RISE" and i in live)
 assert all(cut[i] == 2 for i in rise)
 json.dump([{"title": english[i].strip(), **info(i)} for i in rise],
