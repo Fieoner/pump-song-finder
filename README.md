@@ -4,7 +4,7 @@ This is AI slop. I just hate the pump it up UI.
 # Pump Song Finder
 
 A phone page for a Pump It Up Phoenix 2 (v1.03.0) arcade cabinet: type part of a song title and it
-lists the button presses from the song you last picked to the one you want.
+lists the button presses from the song you last played to the one you want.
 Live at https://fieoner.github.io/pump-song-finder/
 
 ## Run it
@@ -30,8 +30,12 @@ Python 3 and Node, nothing to install. Pushing to `main` builds, tests and deplo
 | `build_data.py`, `sources/` | Rebuild `data/` (below). |
 | `docs/controls.md` | How the cabinet behaves. |
 
-The page remembers the current position, hearts and the RISE switch in `localStorage`. A position
-older than 30 minutes counts as a new credit.
+Going back to the search box counts the song on screen as played, which moves the position and
+takes the hearts; "Choose another song" undoes that. Searching with no hearts left starts a new
+credit.
+
+The page remembers the position, hearts, song on screen and RISE switch in `localStorage`. A
+position older than 30 minutes counts as a new credit.
 
 ## Data
 

@@ -13,7 +13,8 @@
 }
 * { box-sizing: border-box }
 body { margin: 0 auto; padding: 12px; max-width: 34rem; background: var(--bg); color: var(--fg); font: 18px/1.4 system-ui, sans-serif; overflow-wrap: anywhere }
-h1 { font-size: 1.1rem; margin: 0 0 8px }
+[hidden] { display: none !important }
+h1 { font-size: .9rem; font-weight: 400; color: var(--muted); margin: 0 }
 h2 { font-size: 1.2rem; margin: 0 }
 button, input { font: inherit; color: inherit }
 button, input[type=search] { min-height: 48px; border: 1px solid var(--border); border-radius: 0; background: var(--bg) }
@@ -22,61 +23,59 @@ input[type=search] { width: 100%; padding: 6px }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 1px }
 .muted { color: var(--muted); font-size: .9rem }
 .warning { color: var(--warning); font-weight: 700 }
-.primary { font-weight: 700; border-width: 2px }
 
-/* current position and hearts */
-#status, #route { border-top: 1px solid var(--border); padding: 8px 0; margin: 8px 0 }
-#status > div:first-child { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start }
-.hearts { flex: none; display: grid; gap: 6px }
-.hearts > span:last-child { display: flex; gap: 8px }
-#status button { flex: 1; min-height: 40px; min-width: 48px; padding: 2px 10px }
-.heart { width: 1.4em; height: 1.4em; vertical-align: middle; fill: #e0202a }
-.heart.used { fill: var(--used) }
-
-/* search results */
+/* search and results */
+#another { margin-top: 8px }
 #results { list-style: none; margin: 6px 0; padding: 0 }
 #results button { width: 100%; text-align: left; border-width: 0 0 1px; min-height: 44px }
 #results button:disabled { color: var(--muted); cursor: default }
 #results .note { display: block; font-size: .85rem }
+#results > .muted, #results > .warning { padding: 10px 0 }
 
-/* route */
-#route .target { font-size: 1.3rem; font-weight: 700; margin: 4px 0 }
-#route ol { padding-left: 1.6rem; margin: 8px 0 }
-#route li { margin: 6px 0 }
-#route .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
-#route .buttons button { flex: 1 1 9rem }
+/* route: the destination is the largest text, then the directions */
+#route { margin: 14px 0 }
+.searching #route { display: none }   /* the results take its place */
+#route .target { font-size: 1.6rem; line-height: 1.2; font-weight: 700; margin: 8px 0 }
+#route ol { list-style: none; padding: 0; margin: 4px 0 10px; font-size: 1.35rem }
+#route li { margin: 8px 0 }
 .key { width: 1.6em; height: 1.6em; vertical-align: middle; stroke: var(--fg); stroke-width: 1.2; stroke-linejoin: round }
 .key.blue { fill: #2a6df4 }
 .key.red { fill: #e0202a }
 .key.yellow { fill: #ffd400 }
 
-#new-credit { width: 100%; min-height: 72px; font-size: 1.4rem; margin: 14px 0 }
-#rise-label { display: block; min-height: 44px; padding: 10px 0 }
+/* hearts, new credit, RISE */
+#status { display: flex; flex-wrap: wrap; gap: 12px 8px; align-items: center; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px }
+#hearts { margin-right: 8px }
+.heart { width: 1.4em; height: 1.4em; vertical-align: middle; fill: #e0202a }
+.heart.used { fill: var(--used) }
+#rise-label { flex: 1 0 100%; min-height: 44px; padding: 10px 0 }
 #rise { width: 1.3em; height: 1.3em; vertical-align: middle; margin: 0 6px 0 0 }
 
 /* two columns: search on the left, the rest on the right */
 @media (min-width: 700px) {
   body { max-width: 64rem; padding: 20px 24px; font-size: 20px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 32px; align-items: start }
-  h1 { grid-column: 1 / 3 }
-  #finder { grid-column: 1; grid-row: 2 / 7 }
-  #status, #rise-label, #route, #new-credit { grid-column: 2 }
-  #status { margin-top: 0 }
-  #route .buttons button { flex: 0 1 auto }
-  #new-credit { width: auto; min-width: 16rem }
+  #route { margin-top: 0 }
+  .searching #route { display: block }
 }
 </style>
 </head>
 <body>
-<h1>Pump Song Finder · Phoenix 2 v1.03.0</h1>
-<div id="status" aria-live="polite"></div>
-<div id="finder">
-  <label for="search" class="muted">Song title</label>
-  <input id="search" type="search" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" disabled placeholder="Loading…">
+<div>
+  <input id="search" type="search" aria-label="Song title" placeholder="Song title" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button id="another" type="button" hidden>Choose another song</button>
   <ul id="results"></ul>
 </div>
-<section id="route" aria-live="polite" hidden></section>
-<button id="new-credit" class="primary" type="button">New credit</button>
-<label id="rise-label"><input type="checkbox" id="rise"> I have RISE Vol.1</label>
+<div>
+  <section id="route" aria-live="polite" hidden></section>
+  <div id="status" hidden>
+    <span id="hearts" role="img"></span>
+    <button id="heart-less" type="button" aria-label="One heart less">−</button>
+    <button id="heart-more" type="button" aria-label="One heart more">+</button>
+    <button id="new-credit" type="button">New credit</button>
+    <label id="rise-label"><input type="checkbox" id="rise"> I have RISE Vol.1</label>
+  </div>
+  <h1>Pump Song Finder · Phoenix 2 v1.03.0</h1>
+</div>
 
 <script>
 // ROUTER: pure functions and the game rules, no DOM. test/router_test.js loads the text between
@@ -145,7 +144,8 @@ const KEYS = {
 };
 
 // Button presses from one song to another. `from` and `to` are { channel, position };
-// `listing` is what view() returns. -> { to, cost: number of presses, steps: [html] }
+// `listing` is what view() returns. -> { to, cost: number of presses, steps: [html] }, one step
+// per cabinet menu
 function route(from, to, listing) {
   const steps = [];
   let cost = 0;
@@ -155,12 +155,12 @@ function route(from, to, listing) {
     const move = ring(start - 1, end - 1, listing.rows[to.channel].length);
     if (move.presses) add(`${KEYS[move.direction]} ×${move.presses} song ${end}`, move.presses);
   };
-  // walk the sub-zone list and open one
+  // walk a row of tiles or sub-zones and open the one we land on
+  const open = (move, name) =>
+    add(`${move.presses ? `${KEYS[move.direction]} ×${move.presses} ` : ""}${KEYS.open} ${name}`, move.presses + 1);
   const openZone = (tile, start, end) => {
     const zones = listing.zones[tile];
-    const move = ring(zones.indexOf(start), zones.indexOf(end), zones.length);
-    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses}`, move.presses);
-    add(`${KEYS.open} ${end}`, 1);
+    open(ring(zones.indexOf(start), zones.indexOf(end), zones.length), end);
   };
 
   const source = parse(from.channel), target = parse(to.channel);
@@ -169,15 +169,13 @@ function route(from, to, listing) {
     return { to, cost, steps };
   }
   if (source.tile === target.tile && source.zone) {
-    add(KEYS.back, 1);
+    add(`${KEYS.back} back to ${source.tile}`, 1);
     openZone(target.tile, source.zone, target.zone);
   } else {
     // back out to the tiles (twice from inside a sub-zone), walk to the tile, open it
-    add(KEYS.back + (source.zone ? " ×2" : ""), source.zone ? 2 : 1);
+    add(`${KEYS.back}${source.zone ? " ×2" : ""} back to channels`, source.zone ? 2 : 1);
     const tiles = listing.tiles;
-    const move = ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length, i => listing.locked(tiles[i]) ? 2 : 1);
-    if (move.presses) add(`${KEYS[move.direction]} ×${move.presses}`, move.presses);
-    add(`${KEYS.open} ${target.tile}`, 1);
+    open(ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length, i => listing.locked(tiles[i]) ? 2 : 1), target.tile);
     if (target.zone) openZone(target.tile, listing.entry(target.tile), target.zone);
   }
   walkSongs(1, to.position);
@@ -256,7 +254,7 @@ function view(data, riseOn, hearts, types) {
 // THE PAGE
 (async () => {
   const $ = id => document.getElementById(id);
-  const searchBox = $("search"), results = $("results"), routePanel = $("route");
+  const searchBox = $("search"), results = $("results");
 
   const RESULT_LIMIT = 12;
   const IDLE = 30 * 60000;   // a saved position older than this is a new credit
@@ -272,11 +270,16 @@ function view(data, riseOn, hearts, types) {
   let riseOn = load("psf-rise", false);
   // where the player is: { channel, position, song (id), hearts, time (when saved) }
   let cursor = load("psf", newCredit());
-  let shown = null;                             // the route on screen: { song, routes, index }
+  // The song on screen: { song (id), from }. `from` is the cursor before playing it, and is only
+  // there once the song counts as played.
+  let trip = load("psf-trip", null);
+  if (Date.now() - (cursor.time || 0) > IDLE) {
+    cursor = newCredit();
+    trip = null;
+  }
 
   const playable = id => COST[types[id]].cost <= cursor.hearts;
   const songName = id => data.t[id] + TYPE_LABEL[types[id]];
-  const placeName = ({ channel, position }) => listing.rows[channel] ? `${channel} ${position}/${listing.rows[channel].length}` : channel;
   const songInfo = id => [data.a[id], data.b[id] && data.b[id] + " BPM"].filter(Boolean).join(" · ").replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
   // Call after hearts or the RISE switch change: rebuild what is listed and keep the cursor on the
@@ -298,36 +301,46 @@ function view(data, riseOn, hearts, types) {
     if (channel) cursor = { channel, position: 1, hearts: cursor.hearts };
   }
 
-  function save() {
+  // call after any change to cursor, trip or riseOn
+  function update() {
+    refresh();
     cursor.time = Date.now();
     cursor.song = (listing.rows[cursor.channel] || [])[cursor.position - 1];
     store("psf", cursor);
+    store("psf-trip", trip);
+    renderResults();
+    renderRoute();
+    renderStatus();
   }
 
   function renderStatus() {
-    const hearts = Array.from({ length: HEARTS }, (_, i) =>
-      `<svg class="heart${i < HEARTS - cursor.hearts ? " used" : ""}" viewBox="0 0 24 24">${HEART}</svg>`).join("");
-    $("status").innerHTML = `<div><b>Now: ${placeName(cursor)}</b>
-      <div class="hearts">
-        <span role="img" aria-label="${cursor.hearts} of ${HEARTS} hearts left">${hearts}</span>
-        <span><button id="heart-less" aria-label="One heart less">−</button> <button id="heart-more" aria-label="One heart more">+</button></span>
-      </div></div>
-      ${cursor.hearts ? "" : '<div class="warning">No hearts left. Press New credit.</div>'}`;
-    $("heart-less").onclick = () => changeHearts(-1);
-    $("heart-more").onclick = () => changeHearts(1);
+    $("hearts").innerHTML = Array.from({ length: HEARTS }, (_, i) =>
+      `<svg class="heart${i < HEARTS - cursor.hearts ? " used" : ""}" viewBox="0 0 24 24">${HEART}</svg>`).join(" ");
+    $("hearts").setAttribute("aria-label", `${cursor.hearts} of ${HEARTS} hearts left`);
+    $("status").hidden = false;
   }
 
   function renderResults() {
-    const found = search(riseOn ? folded : folded.slice(0, data.r), searchBox.value, 60);
+    const query = searchBox.value;
+    document.body.className = query ? "searching" : "";
+    if (!data) {
+      results.innerHTML = query && '<li class="muted">Loading…</li>';
+      return;
+    }
+    if (!cursor.hearts) {
+      results.innerHTML = '<li class="warning">No hearts left. The next song starts a new credit.</li>';
+      return;
+    }
+    const found = search(riseOn ? folded : folded.slice(0, data.r), query, 60);
     // playable songs first
     const ids = found.filter(playable).concat(found.filter(id => !playable(id))).slice(0, RESULT_LIMIT);
-    results.textContent = "";
+    results.innerHTML = query && !ids.length ? '<li class="muted">No match</li>' : "";
     for (const id of ids) {
       const item = document.createElement("li"), button = document.createElement("button");
       button.type = "button";
       button.textContent = songName(id);
       if (playable(id)) {
-        button.onclick = event => choose(id, event.detail === 0);   // detail 0: pressed by keyboard
+        button.onclick = () => choose(id);
       } else {
         button.disabled = true;
         const note = document.createElement("span");
@@ -338,95 +351,78 @@ function view(data, riseOn, hearts, types) {
       item.append(button);
       results.append(item);
     }
-    if (searchBox.value && !ids.length) results.innerHTML = '<li class="muted" style="padding:10px 0">No match</li>';
+  }
+
+  // routes to the song on screen, best first, and what was listed when setting off
+  function tripRoutes() {
+    const from = trip.from || cursor;
+    const listing = view(data, riseOn, from.hearts, types);
+    return { from, rows: listing.rows, options: routes(from, listing.places[trip.song], listing) };
   }
 
   function renderRoute() {
-    if (!shown) {
-      routePanel.hidden = true;
-      return;
-    }
-    const { song, routes: options, index } = shown;
-    const best = options[index];
-    let html = `<h2>${songName(song)}</h2><div class="muted">${songInfo(song)}</div>
-      <div class="target">${placeName(best.to)}</div>`;
-    html += best.steps.length
-      ? `<ol>${best.steps.map(step => `<li>${step}</li>`).join("")}</ol><div><b>${best.cost} presses</b></div>`
-      : `<p><b>You are already on this song.</b></p>`;
-    html += '<div class="buttons"><button id="picked" class="primary" type="button">Picked it</button>';
-    if (options.length > 1) {
-      const next = options[(index + 1) % options.length];
-      html += `<button id="next" type="button">Next best: ${placeName(next.to)}, ${next.cost} presses</button>`;
-    }
-    routePanel.innerHTML = html + "</div>";
-    routePanel.hidden = false;
-    $("picked").onclick = () => {
-      commit();
-      renderRoute();
-      renderStatus();
+    $("route").hidden = $("another").hidden = !trip;
+    searchBox.placeholder = trip ? "Next song" : "Song title";
+    if (!trip) return;
+    const { from, rows, options: [best, ...others] } = tripRoutes();
+    const placeName = ({ channel, position }) => `${channel} ${position}/${rows[channel].length}`;
+    const also = others.map(({ to }) => placeName(to).replace("SERIES ZONE > ", "")).join(", ");
+    $("route").innerHTML = `<h2>${songName(trip.song)}</h2><div class="muted">${songInfo(trip.song)}</div>
+      <div class="target">${placeName(best.to)}</div>
+      ${best.steps.length
+        ? `<div class="muted">From ${placeName(from)}</div><ol>${best.steps.map(step => `<li>${step}</li>`).join("")}</ol>`
+        : "<p><b>You are already on this song.</b></p>"}
+      ${also && `<div>Also in ${also}</div>`}`;
+  }
+
+  // Going back to the search box means the song on screen was played: move there and pay for it.
+  function play() {
+    if (!data || !trip || trip.from) return;
+    const { channel, position } = tripRoutes().options[0].to;
+    trip.from = cursor;
+    cursor = { channel, position, song: trip.song, hearts: heartsAfter(cursor.hearts, types[trip.song]) };
+    update();
+  }
+
+  // Searching with no hearts left can only be for a new credit. The trip stays, so it can be undone.
+  function searchInput() {
+    if (data && !cursor.hearts && searchBox.value) {
+      cursor = newCredit();
+      update();
+    } else {
       renderResults();
-      searchBox.focus();
-    };
-    if ($("next")) $("next").onclick = () => {
-      shown.index = (index + 1) % options.length;
-      renderRoute();
-    };
-  }
-
-  function showRoutes(song) {
-    const options = routes(cursor, listing.places[song], listing);
-    shown = options.length ? { song, routes: options, index: 0 } : null;
-  }
-
-  // the song on screen was played: move there and pay for it
-  function commit() {
-    if (!shown) return;
-    const { channel, position } = shown.routes[shown.index].to;
-    cursor = { channel, position, song: shown.song, hearts: heartsAfter(cursor.hearts, types[shown.song]) };
-    shown = null;
-    refresh();
-    save();
-  }
-
-  // searching for the next song counts as having picked the one on screen
-  function choose(song, byKeyboard) {
-    commit();
-    showRoutes(song);
-    searchBox.value = "";
-    renderResults();
-    renderRoute();
-    renderStatus();
-    // counting the previous song as played can leave too few hearts for this one
-    if (!playable(song)) {
-      routePanel.innerHTML = `<h2>${songName(song)}</h2><div class="warning">Needs ${COST[types[song]].cost} hearts, you have ${cursor.hearts}. Start a new credit.</div>`;
-      routePanel.hidden = false;
     }
-    routePanel.scrollIntoView({ block: "nearest" });
-    if (byKeyboard && shown) $("picked").focus();
+  }
+
+  function choose(song) {
+    trip = { song };
+    searchBox.value = "";
+    searchBox.blur();   // closes the phone keyboard, and the next focus counts as played
+    update();
+    scrollTo(0, 0);
   }
 
   // hearts corrected by hand: what is listed changes, so positions and the route on screen do too
   function changeHearts(delta) {
     cursor.hearts = Math.max(0, Math.min(HEARTS, cursor.hearts + delta));
-    refresh();
-    save();
-    if (shown) {
-      if (playable(shown.song)) showRoutes(shown.song);
-      else shown = null;
-    }
-    renderStatus();
-    renderRoute();
-    renderResults();
+    if (trip && !trip.from && !playable(trip.song)) trip = null;
+    update();
   }
+  $("heart-less").onclick = () => changeHearts(-1);
+  $("heart-more").onclick = () => changeHearts(1);
+
+  // the song on screen was not played: undo it if it was counted
+  $("another").onclick = () => {
+    cursor = trip.from || cursor;
+    trip = null;
+    update();
+    searchBox.focus();
+  };
 
   $("new-credit").onclick = () => {
     cursor = newCredit();
-    shown = null;
-    refresh();
-    save();
-    renderRoute();
-    renderStatus();
-    renderResults();
+    trip = null;
+    update();
     searchBox.focus();
   };
 
@@ -434,45 +430,31 @@ function view(data, riseOn, hearts, types) {
   $("rise").onchange = event => {
     riseOn = event.target.checked;
     store("psf-rise", riseOn);
-    shown = null;
-    refresh();
-    save();
-    renderRoute();
-    renderStatus();
-    renderResults();
+    trip = null;
+    update();
   };
 
-  searchBox.oninput = renderResults;
+  searchBox.onfocus = play;
+  searchBox.oninput = searchInput;
 
-  // Keyboard: Down from the box goes into the results (or the route), arrows move between
-  // buttons, Up from the first one goes back to the box.
+  // Keyboard: Enter picks the first result, Down goes into the results, Up from the first one
+  // goes back to the box.
   const resultButtons = () => [...results.querySelectorAll("button:not(:disabled)")];
-  const routeButtons = () => [...routePanel.querySelectorAll("button")];
-  const arrows = (buttons, forward, backward) => event => {
-    const all = buttons(), i = all.indexOf(document.activeElement);
-    if (i < 0) return;
-    if (forward.includes(event.key)) {
-      event.preventDefault();
-      all[Math.min(i + 1, all.length - 1)].focus();
-    } else if (backward.includes(event.key)) {
-      event.preventDefault();
-      (i ? all[i - 1] : searchBox).focus();
-    }
+  results.onkeydown = event => {
+    const all = resultButtons(), i = all.indexOf(document.activeElement);
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    if (event.key === "ArrowDown") all[Math.min(i + 1, all.length - 1)].focus();
+    else (i ? all[i - 1] : searchBox).focus();
   };
-  results.onkeydown = arrows(resultButtons, ["ArrowDown"], ["ArrowUp"]);
-  routePanel.onkeydown = arrows(routeButtons, ["ArrowRight", "ArrowDown"], ["ArrowLeft", "ArrowUp"]);
   searchBox.onkeydown = event => {
-    if (event.key === "Enter") {
-      // choose the first result; focus lands on "Picked it", so a second Enter accepts it
+    const first = resultButtons()[0];
+    if (event.key === "Enter" && first) {
       event.preventDefault();
-      const first = resultButtons()[0];
-      if (first) first.click();
-    } else if (event.key === "ArrowDown") {
-      const button = resultButtons()[0] || (!routePanel.hidden && routeButtons()[0]);
-      if (button) {
-        event.preventDefault();
-        button.focus();
-      }
+      first.click();
+    } else if (event.key === "ArrowDown" && first) {
+      event.preventDefault();
+      first.focus();
     } else if (event.key === "Escape") {
       searchBox.value = "";
       renderResults();
@@ -480,24 +462,21 @@ function view(data, riseOn, hearts, types) {
   };
   // typing anywhere else goes to the search box
   document.onkeydown = event => {
-    const tag = event.target.tagName;
-    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (tag === "INPUT" || tag === "TEXTAREA" || (event.key === " " && tag === "BUTTON")) return;
-    searchBox.focus();
+    if (event.key.length !== 1 || event.key === " " || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.tagName !== "INPUT") searchBox.focus();
   };
 
+  if (!trip) searchBox.focus();
   try {
     data = await DATA;
     types = songTypes(data);
     folded = data.t.map(fold);
-    if (Date.now() - (cursor.time || 0) > IDLE) cursor = newCredit();
-    refresh();
-    searchBox.disabled = false;
-    searchBox.placeholder = "Type part of a title";
-    searchBox.focus();
-    renderStatus();
+    update();
+    // tapped or typed while loading
+    if (document.activeElement === searchBox) play();
+    searchInput();
   } catch (error) {
-    searchBox.placeholder = "Could not load song data. Reload.";
+    results.innerHTML = '<li class="warning">Could not load song data. Reload.</li>';
     console.error(error);
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
