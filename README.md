@@ -23,15 +23,18 @@ Python 3 and Node, nothing to install. Pushing to `main` builds, tests and deplo
 | File | What it is |
 |---|---|
 | `web/index.html` | The whole page. The game rules are the block between `/*ROUTER*/` and `/*END*/`; the test loads that block, so no DOM code in it. |
+| `web/bg.avif`, `web/bg-wide.avif` | The background on phones and on wide screens, cropped from [this wallpaper](https://frutigeraeroarchive.org/images/wallpapers/materialdictionary178/materialdictionary178_123.jpg) (Material Dictionary 178). Not covered by the code licence. |
 | `web/sw.js` | Offline use. A phone shows the cached version first, so it gets a new deploy on the visit after. |
 | `web/songs.json` | Built by `build_web.py` (format documented there). Not committed. |
 | `data/songs.json` | Every song with its title, artist, BPM and where it is listed: `channel`, `position`, `of`, `source`. For an account without RISE. |
 | `data/rise.json` | The RISE Vol.1 songs. |
 | `build_data.py`, `sources/` | Rebuild `data/` (below). |
 | `docs/controls.md` | How the cabinet behaves. |
+| `docs/looks.md` | How the page looks and why, and the plan for the old look as an option. |
+| `test/layout_check.js` | Optional check of the layout in a real browser. Needs Playwright, so it is not part of the build. |
 
 Going back to the search box counts the song on screen as played, which moves the position and
-takes the hearts; "Choose another song" undoes that. Searching with no hearts left starts a new
+takes the hearts; "Choose a different song" undoes that. Searching with no hearts left starts a new
 credit.
 
 The page remembers the position, hearts, song on screen and RISE switch in `localStorage`. A

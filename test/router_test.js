@@ -18,8 +18,10 @@ const full = without(), fullRise = withRise();
 const at = (channel, position) => ({ channel, position });
 const start = at("NEW TUNES", 1);
 const cost = (from, to, listing = full) => R.route(from, to, listing).cost;
-// steps as plain text, key icons as [label]
-const text = steps => steps.map(s => s.replace(/<svg[^>]*aria-label="([^"]*)"[\s\S]*?<\/svg>/g, "[$1]").replace(/<[^>]+>/g, "")).join("|");
+// steps as plain text, keys as [label]
+const LABEL = { left: "[bottom-left]", right: "[bottom-right]", back: "[back]" };
+const text = steps => steps.map(({ key, presses, open, back, song }) =>
+  (presses ? `${LABEL[key]} ×${presses} ` : "") + (open ? `[centre] ${open}` : back ? `back to ${back}` : `song ${song}`)).join("|");
 
 // ring: shortest way round, a tie goes right
 assert.deepStrictEqual(R.ring(0, 3, 10), { presses: 3, direction: "right" });
@@ -40,14 +42,14 @@ assert.strictEqual(cost(start, at("SHORT CUT", 1)), 1 + 5 + 1);
 // SERIES ZONE is 9 tiles right, 6 left
 let found = R.route(start, at("SERIES ZONE > 1st~ZERO", 1), full);
 assert.strictEqual(found.cost, 1 + 6 + 1 + 1);   // back, left, open tile, open default zone
-assert.strictEqual(text(found.steps), "[top-left or top-right, back] back to channels|[bottom-left] ×6 [centre] SERIES ZONE|[centre] 1st~ZERO");
+assert.strictEqual(text(found.steps), "[back] ×1 back to CHANNELS|[bottom-left] ×6 [centre] SERIES ZONE|[centre] 1st~ZERO");
 // zones: 1st~ZERO -> XX is 3 left (wraps), -> PHOENIX 2 is 1 left
 found = R.route(start, at("SERIES ZONE > XX", 3), full);
 assert.strictEqual(found.cost, 1 + 6 + 1 + 3 + 1 + 2);
 assert.match(text(found.steps), /\[bottom-left\] ×3 \[centre\] XX\|.* ×2 song 3$/);
 assert.match(text(R.route(start, at("SERIES ZONE > PHOENIX 2", 1), full).steps), /\[bottom-left\] ×1 \[centre\] PHOENIX 2/);
 // leaving a zone channel takes two backs, changing zone inside a tile takes one
-assert.match(text(R.route(at("SERIES ZONE > XX", 5), start, full).steps), /back\] ×2/);
+assert.match(text(R.route(at("SERIES ZONE > XX", 5), start, full).steps), /\[back\] ×2/);
 assert.strictEqual(cost(at("SERIES ZONE > XX", 5), at("SERIES ZONE > PRIME", 1)), 1 + 2 + 1);
 assert.strictEqual(cost(at("SERIES ZONE > XX", 5), at("SERIES ZONE > XX", 9)), 4);
 console.log("router ok");

@@ -1,6 +1,7 @@
 # Pump Song Finder: notes for Claude
 
-Read `README.md` (run, files, data, what is unverified) and `docs/controls.md` (game rules).
+Read `README.md` (run, files, data, what is unverified), `docs/controls.md` (game rules) and, before
+touching how the page looks, `docs/looks.md`.
 Live: https://fieoner.github.io/pump-song-finder/ · `main` deploys.
 
 After any change: `python3 build_web.py && node test/router_test.js`.
@@ -9,15 +10,17 @@ After any change: `python3 build_web.py && node test/router_test.js`.
 
 - Keep it simple: anyone should be able to work on this. No unnecessary complexity, code for
   cases that cannot happen, or the same fact written in two places.
-- Light as a plain web page: `web/index.html` with inline CSS and JS, one data file, a tiny
-  `sw.js`. No framework, library, bundler, web font, image, analytics or cookie. Under 25 KB
-  gzipped for HTML + data (`build_web.py` prints it).
-- **Plain look.** No rounded corners, card boxes or "modern app" styling.
+- Light, for phones on a bad connection: `web/index.html` with inline CSS and JS, one data file, a
+  tiny `sw.js`, one background photo per layout. No framework, library, bundler, web font,
+  analytics or cookie. HTML + data is about 26 KB gzipped (`build_web.py` prints it) and each photo
+  under 30 KB. No hard limit since 2026-12-24, but do not grow it without a reason.
+- **Frutiger Aero look**, see `docs/looks.md`. Made with CSS and inline SVG; only the photo is an
+  image. No `backdrop-filter` (slow on cheap phones). No dark mode in this look.
 - **Useful information only.** No explanatory notes, trust blurbs or labels that do not change
   what the player does. No "about" or "unconfirmed" in front of a position.
 - **No difficulty channels** (2026-12-12: the level the player wants is unknown and asking makes
   the app tedious). Their data was removed 2026-12-13.
-- Responsive with one media query. No horizontal scroll at 320px. Works offline. State only in
+- Responsive with as few media queries as possible. No horizontal scroll at 320px. Works offline. State only in
   `localStorage`. Real input/button/ol, no colour-only cues, usable by keyboard.
 - Do not change `data/songs.json` or the sort rule in `build_data.py` unless asked.
 
@@ -32,4 +35,5 @@ After any change: `python3 build_web.py && node test/router_test.js`.
 - The owner can test on a real Phoenix 2 cabinet (operator menu, free play) and can film
   channels. They have no RISE Vol.1, so they cannot check RISE data.
 - No browser is installed. For browser tests, install Playwright in a scratch directory
-  (`npm i playwright && npx playwright install chromium`).
+  (`npm i playwright && npx playwright install chromium`). After a change to the layout run
+  `test/layout_check.js` (how to: its first lines) and look at its screenshots.
