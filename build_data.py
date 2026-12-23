@@ -2,7 +2,7 @@
 """Build data/songs.json: English-titled song positions on a PIU Phoenix 2 cabinet.
 
 Positions: sources/nav_index.json (github.com/khal1234/pump-zone-order).
-English titles: sources/pumpout-phoenix-2-1.03.db (github.com/aaaaaa2493/pumpout-db-updates).
+English titles: sources/pumpout-phoenix-2-1.04.db (github.com/aaaaaa2493/pumpout-db-updates).
 """
 import collections
 import json
@@ -11,8 +11,8 @@ import sqlite3
 import unicodedata
 
 n = json.load(open("sources/nav_index.json", encoding="utf-8"))
-c = sqlite3.connect("file:sources/pumpout-phoenix-2-1.03.db?mode=ro", uri=True)
-CURRENT = 203  # Phoenix 2 v1.03.0
+c = sqlite3.connect("file:sources/pumpout-phoenix-2-1.04.db?mode=ro", uri=True)
+CURRENT = 216  # Phoenix 2 v1.04.0
 
 # Korean titles whose spelling differs from the database: name -> songId
 MANUAL = {
@@ -33,6 +33,7 @@ MANUAL = {
     "팝 시퀀스": 891, "페이브 가든": 890, "포세이돈": 741, "폴른 엔젤": 494, "풀 문": 800,
     "할로윈 파티 ~Multiverse~": 935, "헬로우": 434, "휴먼 익스팅션 (PIU Edit.)": 1027,
     "히페리온 - SHORT CUT -": 666,
+    "사이먼 세이즈, 유로댄스!! (feat. Sara☆M)": 958,
 }
 
 order = dict(c.execute("select versionId, sortOrder from version"))
@@ -190,7 +191,7 @@ for line in open("sources/phoenix2_zone.txt", encoding="utf-8").read().splitline
         {i for i in titles.get(norm(line), ()) if cut[i] == 2}), None)
     assert found, f"no database match for {line!r}"
     zone.append(found)
-assert len(zone) == len(set(zone)) == 38
+assert len(zone) == len(set(zone)) == 48
 
 old_zone = {s["_id"] for s in songs if any(w["channel"] == "SERIES ZONE > PHOENIX 2" for w in s["where"])}
 for song in songs:

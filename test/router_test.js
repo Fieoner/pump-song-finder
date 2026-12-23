@@ -32,13 +32,13 @@ assert.strictEqual(R.ring(0, 3, 6, i => i === 1 ? 5 : 1).direction, "left");
 
 // same channel: min(d, N - d)
 assert.strictEqual(cost(start, start), 0);
-assert.strictEqual(cost(start, at("NEW TUNES", 38)), 1);
+assert.strictEqual(cost(start, at("NEW TUNES", 48)), 1);
 assert.strictEqual(cost(start, at("NEW TUNES", 20)), 19);
-assert.strictEqual(cost(at("WORLD MUSIC", 104), at("WORLD MUSIC", 3)), 32);
+assert.strictEqual(cost(at("WORLD MUSIC", 104), at("WORLD MUSIC", 3)), 34);
 
 // other tile: back (1) + tiles + open (1) + songs
 assert.strictEqual(cost(start, at("K-POP", 1)), 1 + 1 + 1);
-assert.strictEqual(cost(start, at("K-POP", 22)), 1 + 1 + 1 + 1);
+assert.strictEqual(cost(start, at("K-POP", 24)), 1 + 1 + 1 + 1);
 assert.strictEqual(cost(start, at("SHORT CUT", 1)), 1 + 5 + 1);
 // SERIES ZONE is 9 tiles right, 8 left (ARCADE MIX and RISE VOL.1 are locked, +1 each)
 let found = R.route(start, at("SERIES ZONE > 1st~ZERO", 1), full);
