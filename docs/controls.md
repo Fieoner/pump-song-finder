@@ -19,7 +19,7 @@ Every move is one press. Holding scrolls faster, but the ramp-up is slow.
 - Left to right, wrapping: ONLINE MATCHING, ARCADE MIX [locked], NEW TUNES, K-POP, ORIGINAL,
   WORLD MUSIC, XROSS, SHORT CUT, REMIX, FULL SONG, CO-OP, SERIES ZONE, RISE VOL.1 [locked],
   DIFFICULTY ZONE SINGLE, DIFFICULTY ZONE DOUBLE.
-- A locked tile costs one extra press to pass.
+- A locked tile takes one press to pass, like any other (2026-12-23).
 - A new credit starts in NEW TUNES, already open, on song 1.
 - A channel without sub-zones opens straight to its song list.
 - The page never routes into the two difficulty tiles (owner decision), but walking past them

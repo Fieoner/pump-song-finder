@@ -115,17 +115,11 @@ function parse(channel) {
 }
 
 // Shortest way round a ring of `size` items from index `from` to index `to`; a tie goes right.
-// weight(i) is the presses needed to land on item i.
-function ring(from, to, size, weight) {
+function ring(from, to, size) {
   const distance = (to - from + size) % size;
-  if (!distance) return { presses: 0, direction: "right" };
-  const walk = (step, count) => {
-    let presses = 0;
-    for (let i = 1; i <= count; i++) presses += weight ? weight((from + step * i + size) % size) : 1;
-    return { presses, direction: step > 0 ? "right" : "left" };
-  };
-  const right = walk(1, distance), left = walk(-1, size - distance);
-  return right.presses <= left.presses ? right : left;
+  return distance <= size - distance
+    ? { presses: distance, direction: "right" }
+    : { presses: size - distance, direction: "left" };
 }
 
 const ARROW = '<polygon points="2,2 16,2 11,7 22,18 18,22 7,11 2,16"/>';
@@ -173,7 +167,7 @@ function route(from, to, listing) {
     // back out to the tiles (twice from inside a sub-zone), walk to the tile, open it
     add(`${KEYS.back}${source.zone ? " ×2" : ""} back to channels`, source.zone ? 2 : 1);
     const tiles = listing.tiles;
-    open(ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length, i => listing.locked(tiles[i]) ? 2 : 1), target.tile);
+    open(ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length), target.tile);
     if (target.zone) openZone(target.tile, listing.entry(target.tile), target.zone);
   }
   walkSongs(1, to.position);
@@ -243,8 +237,6 @@ function view(data, riseOn, hearts, types) {
     rows, zones, tiles, places,
     // sub-zone selected on opening a tile
     entry: tile => zones[tile].includes(DEFAULT_ZONE[tile]) ? DEFAULT_ZONE[tile] : zones[tile][0],
-    // a locked tile takes one extra press to pass
-    locked: tile => tile === "ARCADE MIX" || (tile === "RISE VOL.1" && !riseOn),
   };
 }
 /*END*/

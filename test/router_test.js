@@ -26,9 +26,6 @@ assert.deepStrictEqual(R.ring(0, 3, 10), { presses: 3, direction: "right" });
 assert.deepStrictEqual(R.ring(0, 8, 10), { presses: 2, direction: "left" });
 assert.strictEqual(R.ring(0, 5, 10).direction, "right");
 assert.strictEqual(R.ring(4, 4, 10).presses, 0);
-// a heavy item in the way makes the other direction win
-assert.strictEqual(R.ring(0, 2, 6, i => i === 1 ? 2 : 1).presses, 3);   // right 2+1, left 4
-assert.strictEqual(R.ring(0, 3, 6, i => i === 1 ? 5 : 1).direction, "left");
 
 // same channel: min(d, N - d)
 assert.strictEqual(cost(start, start), 0);
@@ -40,13 +37,13 @@ assert.strictEqual(cost(at("WORLD MUSIC", 104), at("WORLD MUSIC", 3)), 34);
 assert.strictEqual(cost(start, at("K-POP", 1)), 1 + 1 + 1);
 assert.strictEqual(cost(start, at("K-POP", 24)), 1 + 1 + 1 + 1);
 assert.strictEqual(cost(start, at("SHORT CUT", 1)), 1 + 5 + 1);
-// SERIES ZONE is 9 tiles right, 8 left (ARCADE MIX and RISE VOL.1 are locked, +1 each)
+// SERIES ZONE is 9 tiles right, 6 left
 let found = R.route(start, at("SERIES ZONE > 1st~ZERO", 1), full);
-assert.strictEqual(found.cost, 1 + 8 + 1 + 1);   // back, left, open tile, open default zone
-assert.strictEqual(text(found.steps), "[top-left or top-right, back] back to channels|[bottom-left] ×8 [centre] SERIES ZONE|[centre] 1st~ZERO");
+assert.strictEqual(found.cost, 1 + 6 + 1 + 1);   // back, left, open tile, open default zone
+assert.strictEqual(text(found.steps), "[top-left or top-right, back] back to channels|[bottom-left] ×6 [centre] SERIES ZONE|[centre] 1st~ZERO");
 // zones: 1st~ZERO -> XX is 3 left (wraps), -> PHOENIX 2 is 1 left
 found = R.route(start, at("SERIES ZONE > XX", 3), full);
-assert.strictEqual(found.cost, 1 + 8 + 1 + 3 + 1 + 2);
+assert.strictEqual(found.cost, 1 + 6 + 1 + 3 + 1 + 2);
 assert.match(text(found.steps), /\[bottom-left\] ×3 \[centre\] XX\|.* ×2 song 3$/);
 assert.match(text(R.route(start, at("SERIES ZONE > PHOENIX 2", 1), full).steps), /\[bottom-left\] ×1 \[centre\] PHOENIX 2/);
 // leaving a zone channel takes two backs, changing zone inside a tile takes one
@@ -101,10 +98,6 @@ for (let id = data.r; id < data.t.length; id++) {
   assert.deepStrictEqual(full.places[id], []);
   assert.deepStrictEqual(fullRise.places[id].map(p => p.channel), ["RISE VOL.1"]);
 }
-// the RISE tile is locked without RISE: one press more to pass it
-assert.ok(full.locked("RISE VOL.1") && !fullRise.locked("RISE VOL.1") && fullRise.locked("ARCADE MIX"));
-const zoneSong = at("SERIES ZONE > XX", 1);
-assert.strictEqual(cost(zoneSong, start, full) - cost(zoneSong, start, fullRise), 1);
 console.log("RISE ok");
 
 // every song can be routed to
@@ -138,8 +131,8 @@ const two = without(2);
 assert.ok(["ARCADE MIX", "CO-OP", "SHORT CUT", "DIFFICULTY ZONE SINGLE", "DIFFICULTY ZONE DOUBLE"].every(t => two.tiles.includes(t)));
 assert.ok(!two.tiles.includes("REMIX") && !two.tiles.includes("FULL SONG") && without(3).tiles.includes("REMIX"));
 // so the walk along the tiles gets shorter
-assert.strictEqual(cost(start, at("SERIES ZONE > 1st~ZERO", 1), full), 1 + 8 + 1 + 1);
-assert.strictEqual(cost(start, at("SERIES ZONE > 1st~ZERO", 1), two), 1 + 7 + 1 + 1);
+assert.strictEqual(cost(at("XROSS", 1), at("SERIES ZONE > 1st~ZERO", 1), full), 1 + 5 + 1 + 1);
+assert.strictEqual(cost(at("XROSS", 1), at("SERIES ZONE > 1st~ZERO", 1), two), 1 + 3 + 1 + 1);
 // if the default zone is gone the first one left is selected
 const noDefault = without();
 noDefault.zones["SERIES ZONE"].shift();
