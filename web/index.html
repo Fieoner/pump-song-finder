@@ -190,9 +190,9 @@ function routes(from, places, listing) {
     .sort((a, b) => a.score - b.score || a.cost - b.cost);
 }
 
-// lower case, no accents, no punctuation
+// only lower case letters and digits, so "eon", "e o n" and "E.O.N" are the same
 function fold(text) {
-  return text.normalize("NFKD").toLowerCase().replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  return text.normalize("NFKD").toLowerCase().replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
 }
 
 // indexes of the folded titles matching the query: titles starting with it first

@@ -62,12 +62,13 @@ const close = [{ ...at("ORIGINAL", 1), trust: 2 }, { ...at("K-POP", 1), trust: 1
 assert.strictEqual(R.routes(start, close, full)[0].to.channel, "K-POP");
 console.log("ranking ok");
 
-// search: titles starting with the query first, case and punctuation ignored, limited
+// search: titles starting with the query first, case, punctuation and spaces ignored, limited
 const folded = data.t.map(R.fold);
 assert.ok(data.t[R.search(folded, "BAD apple", 12)[0]].startsWith("Bad Apple"));
 assert.ok(R.search(folded, "ru", 5).length <= 5);
 assert.deepStrictEqual(R.search(folded, "", 5), []);
-assert.ok(R.search(folded, "†doof", 3).includes(folded.indexOf("doof senc")));
+for (const [query, title] of [["friend", "F(R)IEND"], ["f(r)iend", "F(R)IEND"], ["eon", "E.O.N"], ["e.o.n", "E.O.N"], ["x rave", "X-Rave"], ["xrave", "X-Rave"], ["†doof", "†DOOF†SENC†"]])
+  assert.strictEqual(data.t[R.search(folded, query, 12)[0]], title, query);
 console.log("search ok");
 
 // hearts: the refund is only paid if not at 0
