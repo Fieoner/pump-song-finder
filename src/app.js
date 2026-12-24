@@ -5,7 +5,8 @@
 
   const RESULT_LIMIT = 12;
   const IDLE_LIMIT = 30 * 60000;   // after this long without use a new credit starts
-  const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
+
+  // ---- Where the player is ----
 
   const newCredit = () => ({ ...START, hearts: MAX_HEARTS });
 
@@ -52,11 +53,14 @@
     store("psf-trip", trip);
     renderResults();
     renderRoute();
-    renderStatus();
+    renderHearts();
   }
 
+  // ---- Drawing the hearts and the search results ----
+
+  const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
   let heartsShown;   // to animate only the ones that change
-  function renderStatus() {
+  function renderHearts() {
     $("hearts").innerHTML = Array.from({ length: MAX_HEARTS }, (_, i) => {
       const used = i < MAX_HEARTS - cursor.hearts;
       const changed = heartsShown !== undefined && used !== (i < MAX_HEARTS - heartsShown);
@@ -78,8 +82,8 @@
       results.innerHTML = '<li class="warning">No hearts left. The next song starts a new credit.</li>';
       return;
     }
+    // songs that cost too many hearts go last, so find more than are shown
     const found = search(hasRise ? normalizedTitles : normalizedTitles.slice(0, data.firstRiseId), query, 60);
-    // playable songs first
     const ids = found.filter(playable).concat(found.filter(id => !playable(id))).slice(0, RESULT_LIMIT);
     results.innerHTML = query && !ids.length ? '<li class="muted">No match</li>' : "";
     for (const id of ids) {
@@ -99,6 +103,8 @@
       results.append(item);
     }
   }
+
+  // ---- Drawing the route ----
 
   // routes to the song on screen, best first, and what was listed when setting off
   function tripRoutes() {
@@ -183,6 +189,8 @@
       <div class="other-places">${others.length ? "or " + others.map(({ to }) => drawPlace(to)).join(` ${classicText("or")}`) : ""}</div>`;
   }
 
+  // ---- What the player does ----
+
   // Going back to the search box means the song on screen was played: move there and pay for it.
   function play() {
     if (!data || !trip || trip.from) return;
@@ -201,6 +209,9 @@
       renderResults();
     }
   }
+
+  searchBox.onfocus = play;
+  searchBox.oninput = searchInput;
 
   function choose(song) {
     trip = { song };
@@ -243,6 +254,8 @@
   document.onvisibilitychange = checkIdle;
   setInterval(checkIdle, 60000);
 
+  // ---- Options ----
+
   function showOptions(show) {
     $("options").className = show ? "open" : "";
     $("options-button").setAttribute("aria-expanded", show);
@@ -272,11 +285,9 @@
     showOptions(true);   // the page got longer or shorter: keep the switch in view
   };
 
-  searchBox.onfocus = play;
-  searchBox.oninput = searchInput;
+  // ---- Keyboard ----
 
-  // Keyboard: Enter picks the first result, Down goes into the results, Up from the first one
-  // goes back to the box.
+  // Enter picks the first result, Down goes into the results, Up from the first one goes back to the box
   const resultButtons = () => [...results.querySelectorAll("button:not(:disabled)")];
   results.onkeydown = event => {
     const all = resultButtons(), i = all.indexOf(document.activeElement);
@@ -303,6 +314,8 @@
     if (event.key.length !== 1 || event.key === " " || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.target.tagName !== "INPUT") searchBox.focus();
   };
+
+  // ---- Start ----
 
   if (!trip) searchBox.focus();
   try {
