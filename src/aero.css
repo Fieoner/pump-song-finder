@@ -164,27 +164,50 @@ button {
   --tint: linear-gradient(#8fb4dc, #b8d8f0);
   --photo-place: center / cover;
 }
-/* ... and an idle spectrum of 16 bars. Each bar is a mask layer, 5% wide: the sizes are the heights of
-   the bars from left to right. The keyframes `spectrum` change them. */
-#screen:has(#results:empty):has(#route[hidden])::after {
-  --bar: linear-gradient(#000 0 0);
-  content: "";
-  display: block;
+/* ... and a spectrum, like on a hi-fi. It shows as many bars as fit, the rest wrap out of sight: so all
+   have the same width. The mask cuts everything into cells: 4px, and 2px between them. */
+#screen:has(#results:empty):has(#route[hidden]) #spectrum {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
   height: 100px;
-  opacity: .55;
+  margin: 4px 0 -4px;   /* to the middle of the screen */
+  overflow: hidden;
+  -webkit-mask: repeating-linear-gradient(to top, #000 0 4px, #0000 4px 6px);
+}
+/* a bar: 17 cells that are off, ::before the ones that are on, ::after the peak on top of them. All
+   bars play the same beat, but not at the same time, and --lower is how many cells lower. */
+#spectrum i {
+  --lower: 4;
+  --time: 1.7s;
+  --start: -.4s;
+  position: relative;
+  width: 14px;
+  height: 100px;
+  background: #052a4d38;
+}
+#spectrum i:nth-child(2n) { --time: 2.1s; --start: -1.5s }
+#spectrum i:nth-child(3n) { --lower: 1; --start: -.9s }
+#spectrum i:nth-child(4n + 1) { --lower: 3; --time: 1.5s }
+#spectrum i:nth-child(5n) { --lower: 5; --start: -1.9s }
+#spectrum i:nth-child(7n + 2) { --lower: 0 }
+#spectrum i::before, #spectrum i::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% + var(--lower) * 6px) 0 auto;
+  transform: translateY(-60px);   /* when nothing moves */
+}
+#spectrum i::before {
+  height: 100px;
   background:
-    repeating-linear-gradient(#0000 0 4px, #052a4d 4px 6px),
-    linear-gradient(90deg, var(--glow) 0 0) no-repeat;
-  -webkit-mask-image:
-    var(--bar), var(--bar), var(--bar), var(--bar), var(--bar), var(--bar), var(--bar), var(--bar),
-    var(--bar), var(--bar), var(--bar), var(--bar), var(--bar), var(--bar), var(--bar), var(--bar);
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position:
-    0% 100%, 7% 100%, 13% 100%, 20% 100%, 27% 100%, 33% 100%, 40% 100%, 47% 100%,
-    53% 100%, 60% 100%, 67% 100%, 73% 100%, 80% 100%, 87% 100%, 93% 100%, 100% 100%;
-  -webkit-mask-size:
-    5% 38%, 5% 62%, 5% 84%, 5% 70%, 5% 92%, 5% 66%, 5% 48%, 5% 58%,
-    5% 76%, 5% 54%, 5% 40%, 5% 52%, 5% 34%, 5% 26%, 5% 18%, 5% 12%;
+    linear-gradient(90deg, #fff0, #ffffff8c 40%, #fff0),
+    linear-gradient(#8deafd, #41bdec 40%, #0f7fc4);
+}
+#spectrum i::after {
+  height: 6px;
+  margin-top: -6px;
+  background: #fff;
 }
 
 /* a key of the same blue glass, in the corner of the screen */
@@ -664,8 +687,9 @@ li:last-child .goal {
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
   .searching #search-icon { animation: look .6s }
-  /* the idle spectrum plays for a few seconds, then rests */
-  #screen::after { animation: spectrum 1.1s step-end 5 }
+  /* every bar has its own time, so together they do not repeat */
+  #spectrum i::before { animation: bar var(--time) var(--start) infinite }
+  #spectrum i::after { animation: peak var(--time) var(--start) infinite }
 
   /* A song was just chosen: the screen goes from the height of the results to that of the route and
      takes what is below it along. Meanwhile what is on it comes in from top to bottom: --order is the
@@ -799,12 +823,21 @@ li:last-child .goal {
 @keyframes shrink {
   to { transform: scale(0) }
 }
-/* one line per frame: the heights of the 16 bars, from left to right */
-@keyframes spectrum {
-  0%  { -webkit-mask-size: 5% 24%, 5% 56%, 5% 64%, 5% 64%, 5% 96%, 5% 48%, 5% 24%, 5% 32%, 5% 48%, 5% 48%, 5% 48%, 5% 40%, 5%  8%, 5% 16%, 5% 24%, 5% 16% }
-  17% { -webkit-mask-size: 5% 16%, 5% 72%, 5% 80%, 5% 80%, 5% 88%, 5% 72%, 5% 32%, 5% 40%, 5% 64%, 5% 56%, 5% 32%, 5% 32%, 5% 40%, 5% 16%, 5%  8%, 5%  8% }
-  33% { -webkit-mask-size: 5% 16%, 5% 64%, 5% 96%, 5% 56%, 5% 96%, 5% 72%, 5% 64%, 5% 64%, 5% 96%, 5% 48%, 5% 24%, 5% 64%, 5% 16%, 5%  8%, 5% 16%, 5%  8% }
-  50% { -webkit-mask-size: 5% 24%, 5% 72%, 5% 96%, 5% 56%, 5% 72%, 5% 56%, 5% 32%, 5% 48%, 5% 80%, 5% 24%, 5% 16%, 5% 48%, 5% 48%, 5%  8%, 5%  8%, 5% 24% }
-  67% { -webkit-mask-size: 5% 16%, 5% 48%, 5% 80%, 5% 80%, 5% 72%, 5% 56%, 5% 56%, 5% 32%, 5% 72%, 5% 32%, 5% 40%, 5% 32%, 5% 32%, 5% 24%, 5%  8%, 5% 16% }
-  83% { -webkit-mask-size: 5% 40%, 5% 72%, 5% 72%, 5% 64%, 5% 64%, 5% 48%, 5% 56%, 5% 48%, 5% 72%, 5% 64%, 5% 24%, 5% 56%, 5% 16%, 5% 16%, 5% 16%, 5%  8% }
+/* Three beats, then again. One cell is 6px and the steps() are as many as there are cells to go, so
+   nothing stops between two cells. The peak stays up for a moment. */
+@keyframes bar {
+  0%   { transform: translateY(-36px); animation-timing-function: steps(10) }
+  8%   { transform: translateY(-96px); animation-timing-function: steps(7) }
+  30%  { transform: translateY(-54px); animation-timing-function: steps(4) }
+  38%  { transform: translateY(-78px); animation-timing-function: steps(7) }
+  62%  { transform: translateY(-36px); animation-timing-function: steps(4) }
+  70%  { transform: translateY(-60px); animation-timing-function: steps(4) }
+  100% { transform: translateY(-36px) }
+}
+@keyframes peak {
+  0%       { transform: translateY(-36px); animation-timing-function: steps(10) }
+  8%, 20%  { transform: translateY(-96px); animation-timing-function: steps(3) }
+  38%, 48% { transform: translateY(-78px); animation-timing-function: steps(3) }
+  70%, 80% { transform: translateY(-60px); animation-timing-function: steps(4) }
+  100%     { transform: translateY(-36px) }
 }

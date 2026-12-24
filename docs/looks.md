@@ -58,6 +58,8 @@ New credit / hearts / + over −, and the options in a drawer that opens downwar
   the bar is drawn from left to right, keys pop up, "or ..." only fades in, and "Choose a different
   song" slides out of the corner. All parts moving the same way was "a bit lame".
 - The photo on the screen keeps its size while the screen changes.
+- The spectrum on the empty screen keeps playing. All bars have the same width and everything on it moves
+  by whole cells; it looked wrong when bars and lines were not all the same size.
 
 ## Classic: what the owner settled on
 
