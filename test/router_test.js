@@ -134,8 +134,8 @@ assert.ok(!two.tiles.includes("REMIX") && !two.tiles.includes("FULL SONG") && wi
 // so the walk along the tiles gets shorter
 assert.strictEqual(cost(at("XROSS", 1), at("SERIES ZONE > 1st~ZERO", 1), full), 1 + 5 + 1 + 1);
 assert.strictEqual(cost(at("XROSS", 1), at("SERIES ZONE > 1st~ZERO", 1), two), 1 + 3 + 1 + 1);
-// if the default zone is gone the first one left is selected
-const noDefault = without();
-noDefault.zones["SERIES ZONE"].shift();
-assert.strictEqual(noDefault.entry("SERIES ZONE"), "NX~NXA");
+// if 1st~ZERO is gone, opening SERIES ZONE selects the first zone left
+const noFirst = without();
+noFirst.zones.shift();
+assert.match(text(R.route(start, at("SERIES ZONE > NX~NXA", 1), noFirst).steps), /SERIES ZONE\|\[centre\] NX~NXA$/);
 console.log("hearts visibility ok");

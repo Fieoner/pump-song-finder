@@ -13,13 +13,10 @@ const COST = {
 const TILES = ["ONLINE MATCHING", "ARCADE MIX", "NEW TUNES", "K-POP", "ORIGINAL", "WORLD MUSIC", "XROSS", "SHORT CUT", "REMIX", "FULL SONG", "CO-OP", "SERIES ZONE", "RISE VOL.1", "DIFFICULTY ZONE SINGLE", "DIFFICULTY ZONE DOUBLE"];
 // tiles we have no songs for. They are still on the cabinet, so passing them still costs a press.
 const TILES_WITHOUT_SONGS = ["ONLINE MATCHING", "ARCADE MIX", "CO-OP", "RISE VOL.1", "DIFFICULTY ZONE SINGLE", "DIFFICULTY ZONE DOUBLE"];
-// sub-zones of SERIES ZONE, in cabinet order, and the one selected when you open the tile
+// sub-zones of SERIES ZONE, in cabinet order. Opening the tile selects the first one listed.
 const SERIES = ["1st~ZERO", "NX~NXA", "FIESTA~FIESTA 2", "PRIME", "PRIME 2", "XX", "PHOENIX", "PHOENIX 2"];
-const DEFAULT_ZONE = { "SERIES ZONE": "1st~ZERO" };
 // a new credit starts here
 const START = { channel: "NEW TUNES", position: 1 };
-// added to the press count when ranking routes, by trust tier (see build_web.py)
-const PENALTY = [0, 1, 2];
 
 // hearts left after playing a song of this type (the caller checks it was affordable)
 function heartsAfter(hearts, type) {
@@ -57,8 +54,8 @@ function route(from, to, listing) {
   };
   // walk a row of tiles or sub-zones and open the one we land on
   const open = (move, name) => add({ key: move.direction, presses: move.presses, open: name });
-  const openZone = (tile, start, end) => {
-    const zones = listing.zones[tile];
+  const openZone = (start, end) => {
+    const zones = listing.zones;
     open(ring(zones.indexOf(start), zones.indexOf(end), zones.length), end);
   };
 
@@ -69,31 +66,32 @@ function route(from, to, listing) {
   }
   if (source.tile === target.tile && source.zone) {
     add({ key: "back", presses: 1, back: source.tile });
-    openZone(target.tile, source.zone, target.zone);
+    openZone(source.zone, target.zone);
   } else {
     // back out to the tiles (twice from inside a sub-zone), walk to the tile, open it
     add({ key: "back", presses: source.zone ? 2 : 1, back: "CHANNELS" });
     const tiles = listing.tiles;
     open(ring(tiles.indexOf(source.tile), tiles.indexOf(target.tile), tiles.length), target.tile);
-    if (target.zone) openZone(target.tile, listing.entry(target.tile), target.zone);
+    if (target.zone) openZone(listing.zones[0], target.zone);
   }
   walkSongs(1, to.position);
   return { to, cost, steps };
 }
 
-// every route to a song, best first. `places` is where it is listed: [{ channel, position, trust }]
+// Every route to a song, best first. `places` is where it is listed: [{ channel, position, trust }].
+// A less trusted channel counts as one or two presses more (see build_web.py).
 function routes(from, places, listing) {
   return places
     .map(place => {
       const found = route(from, place, listing);
-      return { ...found, trust: place.trust, score: found.cost + PENALTY[place.trust] };
+      return { ...found, score: found.cost + place.trust };
     })
     .sort((a, b) => a.score - b.score || a.cost - b.cost);
 }
 
 // only lower case letters and digits, so "eon", "e o n" and "E.O.N" are the same
 function fold(text) {
-  return text.normalize("NFKD").toLowerCase().replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
+  return text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
 // indexes of the folded titles matching the query: titles starting with it first
@@ -125,7 +123,6 @@ function songTypes(data) {
 // - Positions are counted over what remains.
 function view(data, riseOn, hearts, types) {
   const rows = {};                       // channel -> song ids, in cabinet order
-  const zones = {};                      // tile -> its sub-zones
   const places = data.t.map(() => []);   // song id -> [{ channel, position, trust }]
   const listed = id => (riseOn || id < data.r) && COST[types[id]].cost <= hearts;
   for (const [channel, trust, ids] of data.c) {
@@ -133,16 +130,10 @@ function view(data, riseOn, hearts, types) {
     const row = ids.filter(listed);
     if (!row.length) continue;
     rows[channel] = row;
-    const { tile, zone } = parse(channel);
-    if (zone) (zones[tile] = zones[tile] || []).push(zone);
     row.forEach((id, i) => places[id].push({ channel, position: i + 1, trust }));
   }
-  if (zones["SERIES ZONE"]) zones["SERIES ZONE"] = SERIES.filter(zone => zones["SERIES ZONE"].includes(zone));
+  const zones = SERIES.filter(zone => rows[`SERIES ZONE > ${zone}`]);
   const tilesWithSongs = new Set(Object.keys(rows).map(channel => parse(channel).tile));
   const tiles = TILES.filter(tile => tilesWithSongs.has(tile) || (hearts >= 2 && TILES_WITHOUT_SONGS.includes(tile)));
-  return {
-    rows, zones, tiles, places,
-    // sub-zone selected on opening a tile
-    entry: tile => zones[tile].includes(DEFAULT_ZONE[tile]) ? DEFAULT_ZONE[tile] : zones[tile][0],
-  };
+  return { rows, zones, tiles, places };
 }
