@@ -521,7 +521,7 @@ function view(data, riseOn, hearts, types) {
   const searchBox = $("search"), results = $("results");
 
   const RESULT_LIMIT = 12;
-  const IDLE = 30 * 60000;   // a saved position older than this is a new credit
+  const IDLE_LIMIT = 30 * 60000;   // after this long without use a new credit starts
   const TYPE_LABEL = { normal: "", short: " (short cut)", remix: " (remix)", full: " (full song)" };
   const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
 
@@ -535,7 +535,8 @@ function view(data, riseOn, hearts, types) {
   // The song on screen: { song (id), from }. `from` is the cursor before playing it, and is only
   // there once the song counts as played.
   let trip = load("psf-trip", null);
-  if (Date.now() - (cursor.time || 0) > IDLE) {
+  const isIdle = () => Date.now() - (cursor.time || 0) > IDLE_LIMIT;
+  if (isIdle()) {
     cursor = newCredit();
     trip = null;
   }
@@ -720,12 +721,20 @@ function view(data, riseOn, hearts, types) {
     searchBox.focus();
   };
 
-  $("new-credit").onclick = () => {
+  function startNewCredit() {
     cursor = newCredit();
     trip = null;
     update();
+  }
+  $("new-credit").onclick = () => {
+    startNewCredit();
     searchBox.focus();
   };
+
+  // The page can stay open for hours: check when the player comes back to it, and while it is in view.
+  const checkIdle = () => { if (data && !document.hidden && isIdle()) startNewCredit(); };
+  document.onvisibilitychange = checkIdle;
+  setInterval(checkIdle, 60000);
 
   function openDrawer(open) {
     $("drawer").className = open ? "open" : "";
