@@ -226,7 +226,7 @@ def sort_key(i):
 
 
 # Category channels: series zones filtered by category, newest version first.
-# Everything on screen so far agrees with this, except ORIGINAL (see README).
+# Everything on screen so far agrees with this, except ORIGINAL (see docs/data.md).
 for tile in CATS:
     ids_in = sorted((i for i in zone_pos if cut[i] == 2 and tile_of(i) == tile),
                     key=sort_key)

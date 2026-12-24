@@ -1,7 +1,7 @@
 # Pump Song Finder: notes for Claude
 
-Read `README.md` (run, files, data, what is unverified), `docs/controls.md` (game rules) and, before
-touching how the page looks, `docs/looks.md`.
+Read `README.md` (run, files) and `docs/controls.md` (game rules). Before touching how the page looks,
+read `docs/looks.md`; before touching the data, `docs/data.md` (sources, what is unverified).
 Live: https://fieoner.github.io/pump-song-finder/ · `main` deploys.
 
 After any change: `python3 build_web.py && node test/router_test.js`.
