@@ -1,3 +1,5 @@
+/* The classic look: plain text on white or black, by the phone's setting. */
+
 :root {
   color-scheme: light dark;
   --bg: #fff;
@@ -19,6 +21,9 @@
     --used: #555;
   }
 }
+
+/* ---- The page ---- */
+
 body {
   display: flex;
   flex-direction: column;
@@ -48,6 +53,7 @@ button { padding: 6px 14px }
   color: var(--warning);
   font-weight: 700;
 }
+
 /* the name goes to the bottom, "Choose a different song" to the top */
 #title-bar {
   order: 1;
@@ -73,12 +79,15 @@ button { padding: 6px 14px }
   align-self: start;
 }
 
+/* ---- Search results ---- */
+
 #results button { border-width: 0 0 1px }
 #results button:disabled { color: var(--muted) }
 #results > .muted, #results > .warning { padding: 10px 0 }
 
-/* The route as text: the place, then the steps. What the other look draws is said here with
-   .classic-text and signs in between. */
+/* ---- The route ---- */
+
+/* As text: what Aero draws is said here with .classic-text and with signs, added as ::before. */
 #route { margin-top: 14px }
 #route .target {
   font-size: 1.3rem;
@@ -100,12 +109,13 @@ button { padding: 6px 14px }
 .goal, .goal .key { margin-right: .3em }
 .press { white-space: nowrap }
 .press b { margin-right: .3em }
-/* the goal has it too */
+/* where nothing but the centre is pressed: .goal shows that key already */
 .press .yellow { display: none }
 li:last-child .goal { margin: 0 }
 #route li h2 { display: inline }
 /* with spaces, so that a long word goes to the next line whole */
 #route li h2::before { content: " · " }
+
 .key {
   width: 1.6em;
   height: 1.6em;
@@ -126,7 +136,8 @@ li:last-child .goal { margin: 0 }
   fill: var(--fg);
 }
 
-/* hearts over the buttons */
+/* ---- Hearts, over the buttons ---- */
+
 #hearts-bar {
   display: flex;
   flex-wrap: wrap;
@@ -154,8 +165,10 @@ li:last-child .goal { margin: 0 }
   width: 18px;
   fill: var(--fg);
 }
-/* the options button is moved up by its own height, onto the line of New credit; the options open
-   under it */
+
+/* ---- Options ---- */
+
+/* the button is moved up by its own height, onto the line of New credit; the options open under it */
 #options {
   display: flex;
   flex-direction: column;
