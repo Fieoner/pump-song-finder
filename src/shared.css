@@ -1,25 +1,72 @@
 /* Both looks. Then a <style> for each, of which one is on: see docs/looks.md */
 * { box-sizing: border-box }
-body { margin: 0 auto; max-width: 34rem; overflow-wrap: anywhere }
+body {
+  margin: 0 auto;
+  max-width: 34rem;
+  overflow-wrap: anywhere;
+}
 [hidden] { display: none !important }
-button, input { font: inherit; color: inherit }
+button, input {
+  font: inherit;
+  color: inherit;
+}
 button { cursor: pointer }
-#search { display: block; width: 100% }
-#results { list-style: none; margin: 0; padding: 0 }
-#results button { width: 100%; min-height: 44px; text-align: left }
+#search {
+  display: block;
+  width: 100%;
+}
+#results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#results button {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+}
 #results button:disabled { cursor: default }
-#results .note { display: block; font-size: .85rem }
-.heart path + path { display: none }   /* only for Aero's animation of a lost heart */
-.searching #route, .searching #different-song { display: none }   /* the results take its place */
-#route ol { list-style: none; padding: 0 }
+#results .note {
+  display: block;
+  font-size: .85rem;
+}
+/* only for Aero's animation of a lost heart */
+.heart path + path { display: none }
+/* the results take its place */
+.searching #route, .searching #different-song { display: none }
+#route ol {
+  list-style: none;
+  padding: 0;
+}
 /* names break between words or after ~, numbers never */
 #route .target, #route ol, .place { overflow-wrap: normal }
 #route b { white-space: nowrap }
 /* The song: title on the left, artist over BPM on the right. Long ones wrap in their own half; only
    if the title's longest word leaves no room do artist and BPM go under it. */
-.song { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 8px; overflow-wrap: break-word }
-.song h2 { flex: 999 1 min-content; min-width: 0; max-width: max-content; font-size: 1.6rem; line-height: 1.2 }
-.song .muted { flex: 1 1 33%; text-align: right; line-height: 1.3 }
+.song {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-bottom: 8px;
+  overflow-wrap: break-word;
+}
+.song h2 {
+  flex: 999 1 min-content;
+  min-width: 0;
+  max-width: max-content;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+.song .muted {
+  flex: 1 1 33%;
+  text-align: right;
+  line-height: 1.3;
+}
 .song .muted div + div { white-space: nowrap }
 #route h2 { margin: 0 }
-#route li h2 { font: inherit; overflow-wrap: break-word }   /* the title again, on the last step */
+/* the title again, on the last step */
+#route li h2 {
+  font: inherit;
+  overflow-wrap: break-word;
+}
