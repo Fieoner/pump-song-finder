@@ -1,5 +1,5 @@
-// Optional browser check, not run in CI. Picks the last song of every channel at four widths and
-// reports text that overflows, touches or splits inside a word. Playwright is not in the repo:
+// Optional browser check, not run in CI. Picks the last song of every channel at four widths in both
+// looks and reports text that overflows, touches or splits inside a word. Playwright is not in the repo:
 //   mkdir /tmp/pw && cd /tmp/pw && npm i playwright && npx playwright install chromium
 //   NODE_PATH=/tmp/pw/node_modules node test/layout_check.js [folder for screenshots]
 // Known: at 320px one very long word (WONDERLAND) splits.
@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 const fs = require("fs"), http = require("http"), path = require("path");
 
 const WEB = path.join(__dirname, "../web");
-const WIDTHS = [320, 360, 390, 1280];
+const WIDTHS = [320, 360, 390, 1280], LOOKS = ["aero", "classic"];
 const shots = process.argv[2];
 const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".avif": "image/avif" };
 const server = http.createServer((request, response) => {
@@ -27,16 +27,17 @@ const picks = data.c.map(([, , ids]) => [...ids].reverse().find(alone)).filter(i
 function problems() {
   const out = [], box = node => node.getBoundingClientRect(), $ = q => document.querySelector(q);
   if (document.documentElement.scrollWidth > innerWidth) out.push("the page scrolls sideways");
-  const screen = box($("#screen")), key = box($("#another"));
-  for (const node of document.querySelectorAll("#route .target *, #route li *, #route .spot *")) {
+  const screen = box($("#screen")), key = box($("#another")), aero = $("#aero").media === "all";
+  const right = screen.right - (aero ? 8 : 0);   // only Aero has a frame around the text
+  for (const node of document.querySelectorAll("#route > .song *, #route .target *, #route li *, #route .spot *")) {
     if (node.closest(".sr") || node.tagName === "WBR") continue;
-    if (box(node).right > screen.right - 8) out.push(`too wide: ${node.textContent}`);
-    if (node.closest(".also") && box(node).right > key.left && box(node).bottom > key.top) out.push(`under the corner key: ${node.textContent}`);
+    if (box(node).right > right) out.push(`too wide: ${node.textContent}`);
+    if (node.closest(".also") && box(node).right > key.left && box(node).bottom > key.top && box(node).top < key.bottom) out.push(`under the corner key: ${node.textContent}`);
   }
-  for (const part of document.querySelectorAll(".bar > span")) {
+  if (aero) for (const part of document.querySelectorAll(".bar > span")) {
     for (const child of part.children) if (box(child).right > box(part).right - 3) out.push(`tight in the bar: ${child.textContent}`);
   }
-  if (box($(".target b")).right > box($(".target")).right - 6) out.push("the bar's number is outside");
+  if (aero && box($(".target b")).right > box($(".target")).right - 6) out.push("the bar's number is outside");
   const texts = document.createTreeWalker($("#route"), NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
     const text = texts.currentNode;
@@ -51,13 +52,16 @@ function problems() {
   return out;
 }
 
-async function check(browser, url, width) {
+async function check(browser, url, width, look) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   page.setDefaultTimeout(5000);
-  page.on("pageerror", error => console.log(width, "page error:", error.message));
-  await page.addInitScript(() => localStorage.setItem("psf-rise", "true"));
+  page.on("pageerror", error => console.log(look, width, "page error:", error.message));
+  await page.addInitScript(look => {
+    localStorage.setItem("psf-rise", "true");
+    localStorage.setItem("psf-look", JSON.stringify(look));
+  }, look);
   await page.goto(url);
-  await page.waitForSelector("#drawer:not([hidden])");
+  await page.waitForSelector("#drawer-front");
   let found = 0;
   for (const id of picks) {
     await page.click("#new-credit");
@@ -66,20 +70,21 @@ async function check(browser, url, width) {
     await page.waitForSelector("#route .target");
     for (const problem of new Set(await page.evaluate(problems))) {
       found++;
-      console.log(`${width}px, ${data.t[id]}: ${problem}`);
+      console.log(`${look} ${width}px, ${data.t[id]}: ${problem}`);
     }
   }
   if (shots) {
     await page.waitForTimeout(1500);   // the route's animation
-    await page.screenshot({ path: path.join(shots, `route-${width}.png`), fullPage: true });
+    await page.screenshot({ path: path.join(shots, `route-${look}-${width}.png`), fullPage: true });
   }
-  console.log(`${width}px: ${picks.length} routes, ${found} problems`);
+  console.log(`${look} ${width}px: ${picks.length} routes, ${found} problems`);
 }
 
 server.listen(0, async () => {
   const browser = await chromium.launch();
   try {
-    await Promise.all(WIDTHS.map(width => check(browser, `http://localhost:${server.address().port}/`, width)));
+    const url = `http://localhost:${server.address().port}/`;
+    await Promise.all(LOOKS.flatMap(look => WIDTHS.map(width => check(browser, url, width, look))));
   } finally {
     await browser.close();
     server.close();

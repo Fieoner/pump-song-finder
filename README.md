@@ -30,14 +30,14 @@ Python 3 and Node, nothing to install. Pushing to `main` builds, tests and deplo
 | `data/rise.json` | The RISE Vol.1 songs. |
 | `build_data.py`, `sources/` | Rebuild `data/` (below). |
 | `docs/controls.md` | How the cabinet behaves. |
-| `docs/looks.md` | How the page looks and why, and the plan for the old look as an option. |
-| `test/layout_check.js` | Optional check of the layout in a real browser. Needs Playwright, so it is not part of the build. |
+| `docs/looks.md` | The two looks, Aero (default) and classic: how they are switched, what they share and why they look like that. |
+| `test/layout_check.js` | Optional check of the layout, in both looks, in a real browser. Needs Playwright, so it is not part of the build. |
 
 Going back to the search box counts the song on screen as played, which moves the position and
 takes the hearts; "Choose a different song" undoes that. Searching with no hearts left starts a new
 credit.
 
-The page remembers the position, hearts, song on screen and RISE switch in `localStorage`. A
+The page remembers the position, hearts, song on screen, RISE switch and look in `localStorage`. A
 position older than 30 minutes counts as a new credit.
 
 ## Data

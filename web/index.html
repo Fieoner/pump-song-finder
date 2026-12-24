@@ -8,6 +8,36 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><polygon fill='%23fcc000' points='0,2 2,0 14,0 16,2 16,14 14,16 2,16 0,14'/><polygon points='1,3 3,1 13,1 15,3 15,13 13,15 3,15 1,13'/><polygon fill='%23fcc000' points='3,3 13,3 13,13 3,13'/><circle cx='8' cy='8' r='3.5' fill='none' stroke='%23000'/><path d='M8 2v5M8 9v5M2 8h5M9 8h5' stroke='%23000'/></svg>">
 <script>const DATA = fetch("songs.json").then(r => r.json())</script>
 <style>
+/* Both looks. Then a <style> for each, of which one is on: see docs/looks.md */
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 34rem; overflow-wrap: anywhere }
+[hidden] { display: none !important }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+#search { display: block; width: 100% }
+#results { list-style: none; margin: 0; padding: 0 }
+#results button { width: 100%; min-height: 44px; text-align: left }
+#results button:disabled { cursor: default }
+#results .note { display: block; font-size: .85rem }
+.searching #route, .searching #another { display: none }   /* the results take its place */
+#route ol { list-style: none; padding: 0 }
+/* names break between words or after ~, numbers never */
+#route .target, #route ol, .spot { overflow-wrap: normal }
+#route b { white-space: nowrap }
+/* The song: title on the left, artist over BPM on the right. Long ones wrap in their own half; only
+   if the title's longest word leaves no room do artist and BPM go under it. The last step has just
+   the title. */
+#route > .song { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 8px }
+#route > .song h2 { flex: 999 1 min-content; min-width: 0; max-width: max-content }
+#route > .song .muted { flex: 1 1 33%; text-align: right; line-height: 1.3 }
+.song { overflow-wrap: break-word }
+.song .muted div + div { white-space: nowrap }
+.song h2 { margin: 0; font-size: 1.6rem; line-height: 1.2 }
+.end h2 { font: inherit }
+.end .muted, .press:has(.done) ~ .song { display: none }
+.press:has(.done)::after { content: " You are here" / "" }   /* read out from the icon */
+</style>
+<style id="aero">
 :root {
   --photo: url(bg.avif);
   /* Corners: nested ones share a centre, so each is the one around it minus the gap between them.
@@ -15,16 +45,12 @@
   --r: 14px; --r-unit: calc(var(--r) + 16px); --r-in: calc(var(--r) - 5px);
   --focus: #ffe14a;
 }
-* { box-sizing: border-box }
-body { margin: 0 auto; padding: 8px 6px 20px; max-width: 34rem; color: #06304f; font: 18px/1.4 Frutiger, "Segoe UI", "Myriad Pro", "Open Sans", system-ui, sans-serif; overflow-wrap: anywhere }
+body { padding: 8px 6px 20px; color: #06304f; font: 18px/1.4 Frutiger, "Segoe UI", "Myriad Pro", "Open Sans", system-ui, sans-serif }
 /* the gradient has the colours of the photo and shows until it loads */
 html { background: #2a5aa8 }
 body::before { content: ""; position: fixed; z-index: -1; inset: 0; height: 100lvh; background: var(--photo) center / cover, linear-gradient(#24539f, #6f94cf 48%, #2bb0c4 52%, #1f75b5 75%, #8fb0ae) }
-[hidden] { display: none !important }
-h2 { font-size: 1.2rem; margin: 0 }
-button, input { font: inherit; color: inherit }
-button { min-height: 48px; border: 0; cursor: pointer }
-#search { --glare: 48%; color-scheme: dark; display: block; width: 100%; min-height: 58px; padding: 6px 12px 6px 66px; appearance: none; -webkit-appearance: none; caret-color: #7fe6ff }
+button { min-height: 48px; border: 0 }
+#search { --glare: 48%; color-scheme: dark; min-height: 58px; padding: 6px 12px 6px 66px; appearance: none; -webkit-appearance: none; caret-color: #7fe6ff }
 #find { position: relative }
 /* a magnifying glass lying on the textbox, its handle over the chrome */
 #lens { position: absolute; left: -1px; top: 1px; width: 66px; height: 66px; pointer-events: none; filter: drop-shadow(1px 3px 2px #000a) }
@@ -64,31 +90,26 @@ button { min-height: 48px; border: 0; cursor: pointer }
 /* nothing to show: an idle spectrum */
 #screen:has(#results:empty):has(#route[hidden])::after { content: ""; display: block; height: 100px; opacity: .55; background: repeating-linear-gradient(#0000 0 4px, #052a4d 4px 6px), linear-gradient(90deg, #35c8ff 0 0) no-repeat; -webkit-mask: linear-gradient(#000 0 0) 0% 100% / 5% 38% no-repeat, linear-gradient(#000 0 0) 7% 100% / 5% 62% no-repeat, linear-gradient(#000 0 0) 13% 100% / 5% 84% no-repeat, linear-gradient(#000 0 0) 20% 100% / 5% 70% no-repeat, linear-gradient(#000 0 0) 27% 100% / 5% 92% no-repeat, linear-gradient(#000 0 0) 33% 100% / 5% 66% no-repeat, linear-gradient(#000 0 0) 40% 100% / 5% 48% no-repeat, linear-gradient(#000 0 0) 47% 100% / 5% 58% no-repeat, linear-gradient(#000 0 0) 53% 100% / 5% 76% no-repeat, linear-gradient(#000 0 0) 60% 100% / 5% 54% no-repeat, linear-gradient(#000 0 0) 67% 100% / 5% 40% no-repeat, linear-gradient(#000 0 0) 73% 100% / 5% 52% no-repeat, linear-gradient(#000 0 0) 80% 100% / 5% 34% no-repeat, linear-gradient(#000 0 0) 87% 100% / 5% 26% no-repeat, linear-gradient(#000 0 0) 93% 100% / 5% 18% no-repeat, linear-gradient(#000 0 0) 100% 100% / 5% 12% no-repeat }
 /* search results */
-#results { list-style: none; margin: 0; padding: 0 }
-#results button { width: 100%; text-align: left; border-radius: var(--r-in); min-height: 44px; padding: 6px 10px; background: none; box-shadow: none; text-shadow: inherit }
+#results button { border-radius: var(--r-in); padding: 6px 10px; background: none; box-shadow: none; text-shadow: inherit }
 #results li + li { background: linear-gradient(90deg, #5fc8f000, #5fc8f073 20% 80%, #5fc8f000) top / 100% 1px no-repeat }
 #results button:hover:enabled, #results button:active, #results button:focus-visible { background: linear-gradient(#2b8fd0, #0f68a8 49%, #07528c 51%, #1b86c4); color: #fff }
 #results button:focus-visible { outline-offset: -3px }
-#results button:disabled { color: #9cc3d8; cursor: default }
-#results .note { display: block; font-size: .85rem }
+#results button:disabled { color: #9cc3d8 }
 #results > .muted, #results > .warning { padding: 10px 18px }
 
 /* the route: where the song is, then the way there */
-.searching #route, .searching #another { display: none }   /* the results take its place */
-/* the song, on the line of the last step. Without a step in the list it has the line to itself */
+/* the title on the last step. Without a walk in the list it has the line to itself */
 #route li.end { align-items: flex-start }
 .end .goal { flex: none; min-height: 42px; gap: 6px }
-.end .press.mark { width: 34px }
-#route .song { flex: 1; min-width: 0; padding: 10px 0 4px; overflow-wrap: anywhere }
-#route .song h2 { font-size: 1rem; line-height: 22px }
-#route .song .muted { display: flex; flex-wrap: wrap; gap: 0 12px; line-height: 1.35 }
+.end .press.mark { width: auto; min-width: 34px }
+.end .song { flex: 1; min-width: 0; padding: 11px 0 4px }
+.end h2 { font-size: 1rem; line-height: 1.2 }
+#route > .song { margin-bottom: 12px }
+#route > .song h2 { font-size: min(1.6rem, 7vw) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 /* a song is a CD, with its position next to it */
 .disc { flex: none; display: inline-block; width: 1.7em; height: 1.7em; border-radius: 50%; vertical-align: middle; border: 1px solid #ffffffb3; box-shadow: 0 1px 3px #001a33b3;
   background: radial-gradient(#0a3a63 0 11%, #ffffffe6 12% 17%, #b9d3e2 18% 28%, #0000 29%), conic-gradient(from 20deg, #dfeaf0, #fff 6%, #b8f0ff 12%, #cdbdff 20%, #ffc4e4 26%, #d7e3ea 34%, #a9bcc8 45%, #eef5f8 53%, #fff 57%, #c4ffe0 64%, #fff3b0 71%, #ffd0c0 77%, #cfdde5 85%, #a9bcc8 94%, #dfeaf0) }
-/* names break between words or after ~, numbers never */
-#route .target, #route ol, .spot { overflow-wrap: normal }
-#route b { white-space: nowrap }
 /* where the song is: an address bar, parts with an arrow between them */
 .bar { display: flex; border-radius: var(--r-in); font-weight: 700; line-height: 1.1; color: #00203a; text-shadow: 0 1px 0 #ffffff80; background: linear-gradient(#d4f7ff, #7fdcf9 49%, #41bdec 51%, #8deafd); box-shadow: inset 0 1px 0 #fff, 0 2px 5px #00142880 }
 .bar > span { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 4px 4px 4px 20px }
@@ -103,7 +124,7 @@ button { min-height: 48px; border: 0; cursor: pointer }
 .seek { position: relative; height: 6px; margin: 14px 0 4px; border-radius: 3px; background: linear-gradient(90deg, #7fe6ff, #35c8ff) 0 0 / calc(var(--at) * 100%) 100% no-repeat, #021426; box-shadow: inset 0 1px 2px #000c, 0 1px 0 #ffffff26 }
 .seek::after { content: ""; position: absolute; top: -5px; left: calc(var(--at) * (100% - 16px)); width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(#fff, #dfeaf0 49%, #b4c6d1 51%, #f2f8fb); box-shadow: 0 1px 3px #000c, 0 0 8px #35c8ff }
 /* the way there: a lit tube with a key at every stop */
-#route ol { --press: min(5.6rem, 27vw); position: relative; isolation: isolate; list-style: none; padding: 0; margin: 14px 0 10px }
+#route ol { --press: min(5.6rem, 27vw); position: relative; isolation: isolate; margin: 14px 0 10px }
 #route li + li::before { content: ""; position: absolute; z-index: -1; left: 15px; top: -21px; height: 42px; width: 4px; background: linear-gradient(90deg, #0b4f80, #6fdcff 45%, #0b4f80); opacity: .7 }
 #route li { position: relative; display: flex; align-items: center; gap: 8px; min-height: 42px }
 #route li b { font-size: 1.35rem; line-height: 1 }
@@ -120,7 +141,7 @@ button { min-height: 48px; border: 0; cursor: pointer }
 #route .spot b { font-size: 1rem; color: #d9f8ff }
 .done { width: 36px; fill: url(#green); stroke: #d9ffd0; stroke-linejoin: round }
 #route .also { min-height: 42px; margin-right: 8.4rem }   /* room for #another: beside it, or under it on narrow phones */
-@media (max-width: 374px) { #route .also { margin: 0 0 40px } .end .press { width: auto } #route .end b { font-size: 1.15rem } #route .song h2 { font-size: .9rem } }
+@media (max-width: 374px) { #route .also { margin: 0 0 40px } .end .press { width: auto } #route .end b { font-size: 1.15rem } .end h2 { font-size: .9rem } }
 .key { width: 1.8em; height: 1.8em; vertical-align: middle; stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 1px 1px #00335580) }
 .key.blue { fill: url(#blue); stroke: #cfe6ff }
 .key.red { fill: url(#red); stroke: #ffd3d0 }
@@ -146,25 +167,27 @@ button { min-height: 48px; border: 0; cursor: pointer }
 #lives #heart-less { border-radius: 0 0 var(--r-in) 0 }
 #new-credit { flex: none; width: 31%; padding: 0 6px; border: 0; border-right: 1px solid #1a2229; color: #fff; font-weight: 700; line-height: 1.2; text-shadow: 0 -1px 1px #10171d }
 /* Options: a drawer in the bottom of the unit. Its front is as wide as the unit, its inside is
-   narrower. Everything above the unit's edge is clipped, so closed = moved up by --tray. */
-#drawer { --tray: 84px; position: relative; display: flex; flex-direction: column-reverse; clip-path: inset(0 -20px -30px) }
+   narrower. Everything above the unit's edge is clipped, so closed = moved up by --tray. The
+   height when closed only sets how far the page scrolls. */
+#drawer { --tray: 132px; position: relative; display: flex; flex-direction: column; height: 138px; clip-path: inset(0 -20px -90px) }
+#drawer.open { height: auto }
 #drawer-front, #tray { transform: translateY(calc(-1 * var(--tray))) }
 .open #drawer-front, .open #tray { transform: none }
-#drawer-front { position: relative; z-index: 2; width: 100%; height: 54px; padding: 0; border-top-color: #11181d; border-radius: 0 0 var(--r-unit) var(--r-unit) }
+#drawer-front { order: 1; flex: none; position: relative; z-index: 2; width: 100%; height: 54px; padding: 0; border-top-color: #11181d; border-radius: 0 0 var(--r-unit) var(--r-unit) }
 #drawer-front:focus-visible { outline-offset: -5px }
 #drawer-front svg { display: block; width: 34px; margin: auto; filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #00203f80) }
 /* 20px taller than what shows, for when it bounces */
-#tray { visibility: hidden; height: calc(var(--tray) + 20px); margin: -20px 22px 0; padding: 38px 12px 0; color: #fff; background: linear-gradient(90deg, #11181d, #59666f 5px, #2b343c 9px, #3d4852 50%, #2b343c calc(100% - 9px), #59666f calc(100% - 5px), #11181d) }
+#tray { visibility: hidden; flex: none; display: grid; justify-content: center; align-content: start; height: calc(var(--tray) + 20px); margin: -20px 22px 0; padding: 38px 12px 0; color: #fff; background: linear-gradient(90deg, #11181d, #59666f 5px, #2b343c 9px, #3d4852 50%, #2b343c calc(100% - 9px), #59666f calc(100% - 5px), #11181d) }
 .open #tray { visibility: visible }
 /* the shadow of the unit on the tray */
 #drawer::before { content: ""; position: absolute; z-index: 1; top: 0; left: 22px; right: 22px; height: 22px; background: linear-gradient(#000c, #0000); opacity: 0 }
 #drawer.open::before { opacity: 1 }
-#rise-label { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; text-shadow: 0 -1px 1px #10171d; cursor: pointer }
+#tray label { display: flex; align-items: center; gap: 12px; min-height: 48px; text-shadow: 0 -1px 1px #10171d; cursor: pointer }
 /* a switch: the knob is ::before */
-#rise { appearance: none; -webkit-appearance: none; width: 72px; height: 34px; margin: 0; padding: 2px; border: 1px solid #4b7288; border-radius: var(--r-in); background: linear-gradient(#8fa9b8, #c9dae3); box-shadow: inset 0 1px 3px #00335580, 0 1px 0 #fff }
-#rise::before { content: ""; display: block; width: 34px; height: 28px; border-radius: calc(var(--r-in) - 3px); background: linear-gradient(#fff, #dfeaf0 49%, #c3d3dc 51%, #f2f8fb); box-shadow: 0 1px 3px #002b4d99 }
-#rise:checked { border-color: #0a4a8c; background: linear-gradient(#0f6fb8, #3fc4f5) }
-#rise:checked::before { transform: translateX(32px) }
+#tray input { appearance: none; -webkit-appearance: none; width: 72px; height: 34px; margin: 0; padding: 2px; border: 1px solid #4b7288; border-radius: var(--r-in); background: linear-gradient(#8fa9b8, #c9dae3); box-shadow: inset 0 1px 3px #00335580, 0 1px 0 #fff }
+#tray input::before { content: ""; display: block; width: 34px; height: 28px; border-radius: calc(var(--r-in) - 3px); background: linear-gradient(#fff, #dfeaf0 49%, #c3d3dc 51%, #f2f8fb); box-shadow: 0 1px 3px #002b4d99 }
+#tray input:checked { border-color: #0a4a8c; background: linear-gradient(#0f6fb8, #3fc4f5) }
+#tray input:checked::before { transform: translateX(32px) }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
@@ -173,7 +196,7 @@ button { min-height: 48px; border: 0; cursor: pointer }
   #drawer::before { transition: opacity .3s }
   #drawer-front svg { transition: transform .45s }
   .open #drawer-front svg { transform: rotate(90deg) }
-  #rise::before { transition: transform .2s }
+  #tray input::before { transition: transform .2s }
   .heart.changed { animation: pop .35s }
   .searching #lens { animation: look .6s }
   /* a song was just chosen: its route comes in line by line */
@@ -205,6 +228,82 @@ button { min-height: 48px; border: 0; cursor: pointer }
   :root { --photo: url(bg-wide.avif) }
 }
 </style>
+<style id="classic" media="not all">
+:root { color-scheme: light dark; --bg: #fff; --fg: #111; --muted: #555; --border: #767676; --focus: #0000ee; --warning: #a30000; --used: #c4c4c4 }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111; --fg: #eee; --muted: #b0b0b0; --border: #8a8a8a; --focus: #8ab4ff; --warning: #ff9a9a; --used: #555 }
+}
+body { display: flex; flex-direction: column; padding: 12px; background: var(--bg); color: var(--fg); font: 18px/1.4 system-ui, sans-serif }
+#lens, .tiles { display: none }
+button, #search { min-height: 48px; border: 1px solid var(--border); border-radius: 0; background: var(--bg) }
+button { padding: 6px 14px }
+#search { padding: 6px }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px }
+.muted { color: var(--muted); font-size: .9rem }
+.warning { color: var(--warning); font-weight: 700 }
+/* the name goes to the bottom, "Choose a different song" to the top */
+#cap { order: 1; display: flex; gap: .4em; margin-top: 14px; color: var(--muted); font-size: .9rem }
+#cap h1 { margin: 0; font-size: inherit; font-weight: 400 }
+#cap br { display: none }
+#screen { display: flex; flex-direction: column; margin: 8px 0 }
+#another { order: -1; align-self: start }
+
+#results button { border-width: 0 0 1px }
+#results button:disabled { color: var(--muted) }
+#results > .muted, #results > .warning { padding: 10px 0 }
+
+/* The route as text: the place, then the steps. What the other look draws is said here with
+   .sr words and signs in between. */
+#route { margin-top: 14px }
+#route .target { font-size: 1.3rem; line-height: 1.25; font-weight: 700 }
+.bar > span + span::before { content: " > " }
+#route ol { margin: 8px 0; font-size: 1.25rem }
+#route li { margin: 8px 0 }
+#route li b, .spot b { font-weight: 400 }
+#route .here, #route .also { color: var(--muted); font-size: .9rem }
+.press b::before { content: " ×" }
+.goal, .goal .key { margin-right: .3em }
+.press { white-space: nowrap }
+.press b { margin-right: .3em }
+.press .yellow { display: none }   /* the goal has it too */
+.end .song, .end h2 { display: inline }
+.end .goal { margin: 0 }
+.end .song::before { content: " · " }   /* with spaces, so that a long word goes to the next line whole */
+.spot + .spot::before { content: "or " }
+.key { width: 1.6em; height: 1.6em; vertical-align: middle; stroke: var(--fg); stroke-width: 1.2; stroke-linejoin: round }
+.key.blue { fill: #2a6df4 }
+.key.red { fill: #e0202a }
+.key.yellow { fill: #ffd400; stroke: #111 }
+.done { width: 1.6em; vertical-align: middle; fill: var(--fg) }
+
+/* hearts over the buttons */
+#lives { display: flex; flex-wrap: wrap; gap: 12px 8px; border-top: 1px solid var(--border); padding-top: 14px }
+#hearts { order: -1; flex: 1 0 100% }
+.heart { width: 1.6em; height: 1.6em; vertical-align: middle; fill: #e0202a }
+.heart.used { fill: var(--used) }
+#stepper { display: flex; gap: 8px }
+#stepper svg { display: block; width: 18px; fill: var(--fg) }
+/* the options button is moved up by its own height, onto the line of New credit; the options open
+   under it */
+#drawer { display: flex; flex-direction: column }
+#drawer-front { align-self: end; width: 48px; margin-top: -48px; padding: 0 }
+#tray { margin-top: 8px }
+#drawer-front svg { display: block; width: 24px; margin: auto }
+#drawer-front path { fill: var(--fg); stroke: none }
+#drawer:not(.open) #tray { display: none }
+#tray label { display: flex; align-items: center; gap: 8px; min-height: 44px }
+#tray input { width: 1.3em; height: 1.3em; margin: 0 }
+</style>
+<script>
+const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback } catch (e) { return fallback } };
+const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch (e) {} };
+// "aero" or "classic". Called here, before anything shows, so the wrong look never flashes.
+function setLook(look) {
+  for (const id of ["aero", "classic"]) document.getElementById(id).media = id === look ? "all" : "not all";
+  document.querySelector("[name=theme-color]").media = document.getElementById("aero").media;
+}
+setLook(load("psf-look", "aero"));
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -220,7 +319,7 @@ button { min-height: 48px; border: 0; cursor: pointer }
   <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a5e6ff"/><stop offset=".52" stop-color="#4fc3f0"/><stop offset="1" stop-color="#b8f0ff"/></linearGradient>
   <linearGradient id="hole" x2="0" y2="1"><stop stop-color="#070b0e"/><stop offset=".35" stop-color="#12181d"/><stop offset="1" stop-color="#232b32"/></linearGradient>
 </svg>
-<header id="cap"><h1>Pump Song Finder</h1><div>Phoenix 2<br>v1.04.0</div></header>
+<header id="cap"><h1>Pump Song Finder</h1><div>Phoenix 2 <br>v1.04.0</div></header>
 <main id="unit">
   <div id="find">
     <input id="search" type="search" aria-label="Song title" placeholder="Song title" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -255,7 +354,10 @@ button { min-height: 48px; border: 0; cursor: pointer }
 </main>
 <div id="drawer" hidden>
   <button id="drawer-front" type="button" aria-expanded="false" aria-controls="tray" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M9.9 4.1L10.2 1.0L13.8 1.0L14.1 4.1L16.1 4.9L18.5 2.9L21.1 5.5L19.1 7.9L19.9 9.9L23.0 10.2L23.0 13.8L19.9 14.1L19.1 16.1L21.1 18.5L18.5 21.1L16.1 19.1L14.1 19.9L13.8 23.0L10.2 23.0L9.9 19.9L7.9 19.1L5.5 21.1L2.9 18.5L4.9 16.1L4.1 14.1L1.0 13.8L1.0 10.2L4.1 9.9L4.9 7.9L2.9 5.5L5.5 2.9L7.9 4.9zM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 0 0 0-7.6z" fill="url(#steel)" fill-rule="evenodd" stroke="#1a2229" stroke-width=".8" stroke-linejoin="round"/></svg></button>
-  <div id="tray"><label id="rise-label"><input type="checkbox" id="rise"> I have RISE Vol.1</label></div>
+  <div id="tray">
+    <label><input type="checkbox" id="rise"> I have RISE Vol.1</label>
+    <label><input type="checkbox" id="classic-look"> Classic look</label>
+  </div>
 </div>
 
 <script>
@@ -419,8 +521,6 @@ function view(data, riseOn, hearts, types) {
   const TYPE_LABEL = { normal: "", short: " (short cut)", remix: " (remix)", full: " (full song)" };
   const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
 
-  const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback } catch (e) { return fallback } };
-  const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch (e) {} };
   const newCredit = () => ({ ...START, hearts: HEARTS });
 
   let data, types, folded;
@@ -562,7 +662,7 @@ function view(data, riseOn, hearts, types) {
     if (!steps.length || !steps.at(-1).song) steps.push({ song: position });
     const { tile, zone } = parse(channel);
     const spot = ({ channel, position }) => `<span class="spot">${parse(channel).zone || channel} ${disc(position)}</span>`;
-    $("route").innerHTML = `<div class="target bar"><span${zone ? "" : ' class="main"'}><span${zone ? ' class="split"' : ""}>${tile}</span></span>${zone ? `<span class="main"><span>${name(zone)}</span></span>` : ""}<span>${disc(position)}</span></div>
+    $("route").innerHTML = `${songCard()}<div class="target bar"><span${zone ? "" : ' class="main"'}><span${zone ? ' class="split"' : ""}>${tile}</span></span>${zone ? `<span class="main"><span>${name(zone)}</span></span>` : ""}<span>${disc(position)}</span></div>
       <div class="seek" style="--at:${(position - 1) / Math.max(1, rows[channel].length - 1)}"></div>
       <ol>${best.cost ? `<li class="here"><span class="sr">From </span>${spot(from)}</li>` : ""}${steps.map(drawStep).join("")}</ol>
       <div class="also">${others.length ? "or " + others.map(({ to }) => spot(to)).join(" ") : ""}</div>`;
@@ -639,6 +739,14 @@ function view(data, riseOn, hearts, types) {
     store("psf-rise", riseOn);
     if (trip && !riseOn && trip.song >= data.r) trip = null;   // the song on screen is a RISE one
     update();
+  };
+
+  $("classic-look").checked = load("psf-look", "aero") === "classic";
+  $("classic-look").onchange = event => {
+    const look = event.target.checked ? "classic" : "aero";
+    store("psf-look", look);
+    setLook(look);
+    openDrawer(true);   // the page got longer or shorter: keep the switch in view
   };
 
   searchBox.onfocus = play;

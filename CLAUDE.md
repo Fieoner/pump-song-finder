@@ -12,10 +12,11 @@ After any change: `python3 build_web.py && node test/router_test.js`.
   cases that cannot happen, or the same fact written in two places.
 - Light, for phones on a bad connection: `web/index.html` with inline CSS and JS, one data file, a
   tiny `sw.js`, one background photo per layout. No framework, library, bundler, web font,
-  analytics or cookie. HTML + data is about 26 KB gzipped (`build_web.py` prints it) and each photo
+  analytics or cookie. HTML + data is about 27 KB gzipped (`build_web.py` prints it) and each photo
   under 30 KB. No hard limit since 2026-12-24, but do not grow it without a reason.
-- **Frutiger Aero look**, see `docs/looks.md`. Made with CSS and inline SVG; only the photo is an
-  image. No `backdrop-filter` (slow on cheap phones). No dark mode in this look.
+- **Two looks**, Frutiger Aero (default) and classic, over the same HTML and script: see
+  `docs/looks.md`. Style and check anything new in both. CSS and inline SVG only; Aero's photo is
+  the only image. No `backdrop-filter` (slow on cheap phones). Only classic has a dark mode.
 - **Useful information only.** No explanatory notes, trust blurbs or labels that do not change
   what the player does. No "about" or "unconfirmed" in front of a position.
 - **No difficulty channels** (2026-12-12: the level the player wants is unknown and asking makes
