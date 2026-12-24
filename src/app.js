@@ -8,11 +8,11 @@
   const TYPE_LABEL = { normal: "", short: " (short cut)", remix: " (remix)", full: " (full song)" };
   const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
 
-  const newCredit = () => ({ ...START, hearts: HEARTS });
+  const newCredit = () => ({ ...START, hearts: MAX_HEARTS });
 
-  let data, types, folded;
-  let listing;                                  // view() for the current hearts and RISE switch
-  let riseOn = load("psf-rise", false);
+  let data, types, normalizedTitles;
+  let listing;                                  // cabinetListing() for the current hearts and RISE switch
+  let hasRise = load("psf-rise", false);
   // where the player is: { channel, position, song (id), hearts, time (when saved) }
   let cursor = load("psf", newCredit());
   // The song on screen: { song (id), from }. `from` is the cursor before playing it, and is only
@@ -24,7 +24,7 @@
     trip = null;
   }
 
-  const playable = id => COST[types[id]].cost <= cursor.hearts;
+  const playable = id => SONG_TYPES[types[id]].cost <= cursor.hearts;
   const songName = id => data.titles[id] + TYPE_LABEL[types[id]];
   const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const songInfo = id => [data.artists[id], data.bpms[id] && data.bpms[id] + " BPM"].filter(Boolean).map(text => `<div>${escapeHtml(text)}</div>`).join("");
@@ -32,30 +32,30 @@
   // Keep a cursor on the same song when what is listed changes. If the song is gone the cabinet
   // starts over: NEW TUNES, else the first tile left.
   function follow(at, listing) {
-    const row = listing.rows[at.channel];
+    const row = listing.channels[at.channel];
     let index = -1;
     if (row) {
       if (at.song !== undefined) index = row.indexOf(at.song);
       else if (at.position <= row.length) index = at.position - 1;
     }
     if (index >= 0) return { ...at, position: index + 1 };
-    const order = channel => listing.tiles.indexOf(parse(channel).tile);
-    const channel = listing.rows[START.channel] ? START.channel : Object.keys(listing.rows).sort((a, b) => order(a) - order(b))[0];
+    const order = channel => listing.tiles.indexOf(splitChannel(channel).tile);
+    const channel = listing.channels[START.channel] ? START.channel : Object.keys(listing.channels).sort((a, b) => order(a) - order(b))[0];
     return channel ? { channel, position: 1, hearts: at.hearts } : at;
   }
 
   // call after hearts or the RISE switch change
   function refresh() {
-    listing = view(data, riseOn, cursor.hearts, types);
+    listing = cabinetListing(data, hasRise, cursor.hearts, types);
     cursor = follow(cursor, listing);
-    if (trip && trip.from) trip.from = follow(trip.from, view(data, riseOn, trip.from.hearts, types));
+    if (trip && trip.from) trip.from = follow(trip.from, cabinetListing(data, hasRise, trip.from.hearts, types));
   }
 
-  // call after any change to cursor, trip or riseOn
+  // call after any change to cursor, trip or hasRise
   function update() {
     refresh();
     cursor.time = Date.now();
-    cursor.song = (listing.rows[cursor.channel] || [])[cursor.position - 1];
+    cursor.song = (listing.channels[cursor.channel] || [])[cursor.position - 1];
     store("psf", cursor);
     store("psf-trip", trip);
     renderResults();
@@ -65,12 +65,12 @@
 
   let heartsShown;   // to animate only the ones that change
   function renderStatus() {
-    $("hearts").innerHTML = Array.from({ length: HEARTS }, (_, i) => {
-      const used = i < HEARTS - cursor.hearts;
-      const changed = heartsShown !== undefined && used !== (i < HEARTS - heartsShown);
+    $("hearts").innerHTML = Array.from({ length: MAX_HEARTS }, (_, i) => {
+      const used = i < MAX_HEARTS - cursor.hearts;
+      const changed = heartsShown !== undefined && used !== (i < MAX_HEARTS - heartsShown);
       return `<svg class="heart${used ? " used" : ""}${changed ? " changed" : ""}" viewBox="0 0 24 24">${HEART}${used && changed ? HEART : ""}</svg>`;
     }).join(" ");
-    $("hearts").setAttribute("aria-label", `${cursor.hearts} of ${HEARTS} hearts left`);
+    $("hearts").setAttribute("aria-label", `${cursor.hearts} of ${MAX_HEARTS} hearts left`);
     heartsShown = cursor.hearts;
     $("status").hidden = $("drawer").hidden = false;
   }
@@ -86,7 +86,7 @@
       results.innerHTML = '<li class="warning">No hearts left. The next song starts a new credit.</li>';
       return;
     }
-    const found = search(riseOn ? folded : folded.slice(0, data.firstRiseId), query, 60);
+    const found = search(hasRise ? normalizedTitles : normalizedTitles.slice(0, data.firstRiseId), query, 60);
     // playable songs first
     const ids = found.filter(playable).concat(found.filter(id => !playable(id))).slice(0, RESULT_LIMIT);
     results.innerHTML = query && !ids.length ? '<li class="muted">No match</li>' : "";
@@ -100,7 +100,7 @@
         button.disabled = true;
         const note = document.createElement("span");
         note.className = "note";
-        note.textContent = `can't play: needs ${COST[types[id]].cost} hearts, you have ${cursor.hearts}`;
+        note.textContent = `can't play: needs ${SONG_TYPES[types[id]].cost} hearts, you have ${cursor.hearts}`;
         button.append(note);
       }
       item.append(button);
@@ -111,8 +111,8 @@
   // routes to the song on screen, best first, and what was listed when setting off
   function tripRoutes() {
     const from = trip.from || cursor;
-    const listing = view(data, riseOn, from.hearts, types);
-    return { from, rows: listing.rows, options: routes(from, listing.places[trip.song], listing) };
+    const listing = cabinetListing(data, hasRise, from.hearts, types);
+    return { from, channels: listing.channels, options: routes(from, listing.places[trip.song], listing) };
   }
 
   const PANEL = '<polygon points="1.5,6 6,1.5 18,1.5 22.5,6 22.5,18 18,22.5 6,22.5 1.5,18"/><polygon points="5,7.5 7.5,5 16.5,5 19,7.5 19,16.5 16.5,19 7.5,19 5,16.5"/><circle cx="12" cy="12" r="3.5"/>';
@@ -148,13 +148,13 @@
     $("route").className = "";
     searchBox.placeholder = trip ? "Next song" : "Song title";
     if (!trip) return;
-    const { from, rows, options: [best, ...others] } = tripRoutes();
+    const { from, channels, options: [best, ...others] } = tripRoutes();
     const { channel, position } = best.to, steps = best.steps;
     if (!steps.length || !steps.at(-1).song) steps.push({ song: position });
-    const { tile, zone } = parse(channel);
-    const spot = ({ channel, position }) => `<span class="spot">${parse(channel).zone || channel} ${disc(position)}</span>`;
+    const { tile, zone } = splitChannel(channel);
+    const spot = ({ channel, position }) => `<span class="spot">${splitChannel(channel).zone || channel} ${disc(position)}</span>`;
     $("route").innerHTML = `${songCard()}<div class="target bar"><span${zone ? "" : ' class="main"'}><span${zone ? ' class="split"' : ""}>${tile}</span></span>${zone ? `<span class="main"><span>${name(zone)}</span></span>` : ""}<span>${disc(position)}</span></div>
-      <div class="seek" style="--at:${(position - 1) / Math.max(1, rows[channel].length - 1)}"></div>
+      <div class="seek" style="--at:${(position - 1) / Math.max(1, channels[channel].length - 1)}"></div>
       <ol>${best.cost ? `<li class="here"><span class="sr">From </span>${spot(from)}</li>` : ""}${steps.map(drawStep).join("")}</ol>
       <div class="also">${others.length ? "or " + others.map(({ to }) => spot(to)).join(" ") : ""}</div>`;
   }
@@ -189,7 +189,7 @@
 
   // hearts corrected by hand: what is listed changes, so positions and the route on screen do too
   function changeHearts(delta) {
-    cursor.hearts = Math.max(0, Math.min(HEARTS, cursor.hearts + delta));
+    cursor.hearts = Math.max(0, Math.min(MAX_HEARTS, cursor.hearts + delta));
     if (trip && !trip.from && !playable(trip.song)) trip = null;
     update();
   }
@@ -232,11 +232,11 @@
     $("drawer-front").focus();
   };
 
-  $("rise").checked = riseOn;
+  $("rise").checked = hasRise;
   $("rise").onchange = event => {
-    riseOn = event.target.checked;
-    store("psf-rise", riseOn);
-    if (trip && !riseOn && trip.song >= data.firstRiseId) trip = null;   // the song on screen is a RISE one
+    hasRise = event.target.checked;
+    store("psf-rise", hasRise);
+    if (trip && !hasRise && trip.song >= data.firstRiseId) trip = null;   // the song on screen is a RISE one
     update();
   };
 
@@ -284,7 +284,7 @@
   try {
     data = await DATA;
     types = songTypes(data);
-    folded = data.titles.map(fold);
+    normalizedTitles = data.titles.map(normalize);
     update();
     // tapped or typed while loading
     if (document.activeElement === searchBox) play();

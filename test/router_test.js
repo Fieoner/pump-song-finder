@@ -3,15 +3,15 @@ const fs = require("fs"), assert = require("assert"), path = require("path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 // src/router.js is a plain script for the page, so it exports nothing: run it and return its functions
-const R = new Function(read("src/router.js") + "; return { route, routes, search, fold, ring, heartsAfter, view, songTypes }")();
+const R = new Function(read("src/router.js") + "; return { route, routes, search, normalize, shortestWay, heartsAfter, cabinetListing, songTypes }")();
 
 const data = JSON.parse(read("web/data.json"));
 const songs = JSON.parse(read("data/songs.json"));
 const rise = JSON.parse(read("data/rise.json"));
 const types = R.songTypes(data);
 // what the cabinet lists for some hearts, without and with RISE
-const without = (hearts = 6) => R.view(data, false, hearts, types);
-const withRise = (hearts = 6) => R.view(data, true, hearts, types);
+const without = (hearts = 6) => R.cabinetListing(data, false, hearts, types);
+const withRise = (hearts = 6) => R.cabinetListing(data, true, hearts, types);
 const full = without(), fullRise = withRise();
 
 const at = (channel, position) => ({ channel, position });
@@ -22,11 +22,11 @@ const LABEL = { left: "[bottom-left]", right: "[bottom-right]", back: "[back]" }
 const text = steps => steps.map(({ key, presses, open, back, song }) =>
   (presses ? `${LABEL[key]} ×${presses} ` : "") + (open ? `[centre] ${open}` : back ? `back to ${back}` : `song ${song}`)).join("|");
 
-// ring: shortest way round, a tie goes right
-assert.deepStrictEqual(R.ring(0, 3, 10), { presses: 3, direction: "right" });
-assert.deepStrictEqual(R.ring(0, 8, 10), { presses: 2, direction: "left" });
-assert.strictEqual(R.ring(0, 5, 10).direction, "right");
-assert.strictEqual(R.ring(4, 4, 10).presses, 0);
+// shortest way round, a tie goes right
+assert.deepStrictEqual(R.shortestWay(0, 3, 10), { key: "right", presses: 3 });
+assert.deepStrictEqual(R.shortestWay(0, 8, 10), { key: "left", presses: 2 });
+assert.strictEqual(R.shortestWay(0, 5, 10).key, "right");
+assert.strictEqual(R.shortestWay(4, 4, 10).presses, 0);
 
 // same channel: min(d, N - d)
 assert.strictEqual(cost(start, start), 0);
@@ -61,12 +61,12 @@ assert.strictEqual(R.routes(start, close, full)[0].to.channel, "K-POP");
 console.log("ranking ok");
 
 // search: titles starting with the query first, case, punctuation and spaces ignored, limited
-const folded = data.titles.map(R.fold);
-assert.ok(data.titles[R.search(folded, "BAD apple", 12)[0]].startsWith("Bad Apple"));
-assert.ok(R.search(folded, "ru", 5).length <= 5);
-assert.deepStrictEqual(R.search(folded, "", 5), []);
+const titles = data.titles.map(R.normalize);
+assert.ok(data.titles[R.search(titles, "BAD apple", 12)[0]].startsWith("Bad Apple"));
+assert.ok(R.search(titles, "ru", 5).length <= 5);
+assert.deepStrictEqual(R.search(titles, "", 5), []);
 for (const [query, title] of [["friend", "F(R)IEND"], ["f(r)iend", "F(R)IEND"], ["eon", "E.O.N"], ["e.o.n", "E.O.N"], ["x rave", "X-Rave"], ["xrave", "X-Rave"], ["†doof", "†DOOF†SENC†"]])
-  assert.strictEqual(data.titles[R.search(folded, query, 12)[0]], title, query);
+  assert.strictEqual(data.titles[R.search(titles, query, 12)[0]], title, query);
 console.log("search ok");
 
 // hearts: the refund is only paid if not at 0
@@ -91,10 +91,10 @@ songs.forEach((song, id) => {
   const want = song.where.map(key).sort();
   assert.deepStrictEqual(full.places[id].map(key).sort(), want, song.title);
   assert.deepStrictEqual(fullRise.places[id].map(key).sort(), want, song.title + " (RISE shown)");
-  song.where.forEach(w => assert.strictEqual(full.rows[w.channel].length, w.of, w.channel));
+  song.where.forEach(w => assert.strictEqual(full.channels[w.channel].length, w.of, w.channel));
 });
 // RISE songs: hidden without RISE, else only in RISE VOL.1
-assert.ok(!full.rows["RISE VOL.1"] && fullRise.rows["RISE VOL.1"].length === rise.length);
+assert.ok(!full.channels["RISE VOL.1"] && fullRise.channels["RISE VOL.1"].length === rise.length);
 for (let id = data.firstRiseId; id < data.titles.length; id++) {
   assert.deepStrictEqual(full.places[id], []);
   assert.deepStrictEqual(fullRise.places[id].map(p => p.channel), ["RISE VOL.1"]);
@@ -111,7 +111,7 @@ console.log("reachability ok");
 
 // hearts decide what is listed; positions are recounted
 const need = { normal: 2, short: 1, remix: 3, full: 4 };
-const channels = listing => Object.keys(listing.rows);
+const channels = listing => Object.keys(listing.channels);
 assert.ok(channels(full).includes("REMIX") && channels(full).includes("FULL SONG"));
 assert.ok(channels(without(3)).includes("REMIX") && !channels(without(3)).includes("FULL SONG"));
 assert.ok(!channels(without(2)).includes("REMIX") && !channels(without(2)).includes("FULL SONG"));
@@ -121,8 +121,8 @@ assert.deepStrictEqual(channels(without(0)), []);
 for (const hearts of [3, 2, 1]) {
   const listing = without(hearts);
   for (const { name: channel, songs: ids } of data.channels) {
-    if (!listing.rows[channel]) continue;
-    assert.deepStrictEqual(listing.rows[channel], ids.filter(id => id < data.firstRiseId && need[types[id]] <= hearts), `${channel} at ${hearts} hearts`);
+    if (!listing.channels[channel]) continue;
+    assert.deepStrictEqual(listing.channels[channel], ids.filter(id => id < data.firstRiseId && need[types[id]] <= hearts), `${channel} at ${hearts} hearts`);
   }
   for (let id = 0; id < data.firstRiseId; id++)
     if (need[types[id]] > hearts) assert.deepStrictEqual(listing.places[id], [], `${data.titles[id]} at ${hearts} hearts`);
