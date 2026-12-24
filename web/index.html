@@ -810,7 +810,9 @@ function view(data, riseOn, hearts, types) {
     results.innerHTML = '<li class="warning">Could not load song data. Reload.</li>';
     console.error(error);
   }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Not on localhost: there it would show the page as it was before your last edit. To try it, open
+  // http://127.0.0.1:8000 instead.
+  if ("serviceWorker" in navigator && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
 </body>
