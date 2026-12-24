@@ -30,7 +30,7 @@ function problems() {
   if (document.documentElement.scrollWidth > innerWidth) out.push("the page scrolls sideways");
   const screen = box($("#screen")), key = box($("#another")), aero = $("#aero").media === "all";
   const right = screen.right - (aero ? 8 : 0);   // only Aero has a frame around the text
-  for (const node of document.querySelectorAll("#route > .song *, #route .target *, #route li *, #route .spot *")) {
+  for (const node of document.querySelectorAll(".song *, #route .target *, #route li *, #route .spot *")) {
     if (node.closest(".sr") || node.tagName === "WBR") continue;
     if (box(node).right > right) out.push(`too wide: ${node.textContent}`);
     if (node.closest(".also") && box(node).right > key.left && box(node).bottom > key.top && box(node).top < key.bottom) out.push(`under the corner key: ${node.textContent}`);

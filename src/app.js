@@ -28,7 +28,6 @@
     return data.titles[id] + (channel ? ` (${channel.toLowerCase()})` : "");
   }
   const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const songInfo = id => [data.artists[id], data.bpms[id] && data.bpms[id] + " BPM"].filter(Boolean).map(text => `<div>${escapeHtml(text)}</div>`).join("");
 
   const listingFor = hearts => cabinetListing(data, hasRise, hearts, types);
 
@@ -105,35 +104,67 @@
   function tripRoutes() {
     const from = trip.from || cursor;
     const listing = listingFor(from.hearts);
-    return { from, channels: listing.channels, options: routes(from, listing.places[trip.song], listing) };
+    return { from, listing, options: routes(from, listing.places[trip.song], listing) };
   }
 
-  const PANEL = '<polygon points="1.5,6 6,1.5 18,1.5 22.5,6 22.5,18 18,22.5 6,22.5 1.5,18"/><polygon points="5,7.5 7.5,5 16.5,5 19,7.5 19,16.5 16.5,19 7.5,19 5,16.5"/><circle cx="12" cy="12" r="3.5"/>';
+  function icon(className, label, shapes) {
+    return `<svg class="${className}" viewBox="0 0 24 24" role="img" aria-label="${label}">${shapes}</svg>`;
+  }
   const arrow = points => `<polygon points="${points}"/>`;
-  function keyIcon(color, shape, label) {
-    return `<svg class="key ${color}" viewBox="0 0 24 24" role="img" aria-label="${label}">${shape}</svg>`;
-  }
+  const CENTRE_PANEL = '<polygon points="1.5,6 6,1.5 18,1.5 22.5,6 22.5,18 18,22.5 6,22.5 1.5,18"/><polygon points="5,7.5 7.5,5 16.5,5 19,7.5 19,16.5 16.5,19 7.5,19 5,16.5"/><circle cx="12" cy="12" r="3.5"/>';
   const KEYS = {
-    left: keyIcon("blue", arrow("2,22 16,22 11,17 22,6 18,2 7,13 2,8"), "bottom-left"),
-    right: keyIcon("blue", arrow("22,22 8,22 13,17 2,6 6,2 17,13 22,8"), "bottom-right"),
-    back: keyIcon("red", arrow("2,2 16,2 11,7 22,18 18,22 7,11 2,16"), "top-left or top-right, back"),
-    open: keyIcon("yellow", PANEL, "centre"),
+    left: icon("key blue", "bottom-left", arrow("2,22 16,22 11,17 22,6 18,2 7,13 2,8")),
+    right: icon("key blue", "bottom-right", arrow("22,22 8,22 13,17 2,6 6,2 17,13 22,8")),
+    back: icon("key red", "top-left or top-right, back", arrow("2,2 16,2 11,7 22,18 18,22 7,11 2,16")),
+    centre: icon("key yellow", "centre", CENTRE_PANEL),
   };
-  const TILES_ICON = '<svg class="tiles" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="6" width="7" height="12" rx="1.5"/><rect x="10" y="2" width="10" height="20" rx="2"/><rect x="22" y="6" width="7" height="12" rx="1.5"/></svg>';
-  const name = text => text.replace("~", "~<wbr>");
-  const disc = position => `<span class="disc"></span><b><span class="sr">song </span>${position}</b>`;
+  const MENU_ICON = '<svg class="tiles" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="6" width="7" height="12" rx="1.5"/><rect x="10" y="2" width="10" height="20" rx="2"/><rect x="22" y="6" width="7" height="12" rx="1.5"/></svg>';
+  const SONG_ICON = '<span class="disc"></span>';
+  const CHECK_ICON = '<svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l4-4 3.5 3.5L18 4l4 4-11.5 12z"/></svg>';
 
-  const songCard = () => `<div class="song"><h2>${escapeHtml(songName(trip.song))}</h2><div class="muted">${songInfo(trip.song)}</div></div>`;
-  const HERE = '<svg class="done" viewBox="0 0 24 24" role="img" aria-label="You are here"><path d="M3 13l4-4 3.5 3.5L18 4l4 4-11.5 12z"/></svg>';
-  // a step without a key is the end of a way that needs no walk in the list: song 1 is selected
-  function drawStep({ key, presses, open, back, song }, i) {
-    const press = presses ? `${KEYS[key]}<b>${presses}</b>` : open ? KEYS.open : i ? '<span class="dot"></span>' : HERE;
-    const [icon, text] = open ? [KEYS.open, `<span>${name(open)}</span>`]
-      : song ? ['<span class="disc"></span>', `<b><span class="sr">song </span>${song}</b>`]
-      : [TILES_ICON, `<span><span class="sr">back to </span>${back}</span>`];
-    const goal = `<span class="goal">${icon}${text}</span>`;
-    if (!song) return `<li style="--i:${i}"><span class="press">${press}</span>${goal}</li>`;
-    return `<li class="end" style="--i:${i}"><span class="press${presses ? "" : " mark"}">${press}</span>${presses ? goal : ""}${songCard()}</li>`;
+  // words that classic shows and Aero draws, see docs/looks.md
+  const drawn = words => `<span class="sr">${words} </span>`;
+  const breakable = zone => zone.replace("~", "~<wbr>");
+  const songTitle = id => `<h2>${escapeHtml(songName(id))}</h2>`;
+  const songNumber = position => `<b>${drawn("song")}${position}</b>`;
+
+  // the song at the top: title, artist and BPM (either can be missing)
+  function drawSong(id) {
+    const info = [data.artists[id], data.bpms[id] && `${data.bpms[id]} BPM`].filter(Boolean);
+    return `<div class="song">${songTitle(id)}<div class="muted">${info.map(line => `<div>${escapeHtml(line)}</div>`).join("")}</div></div>`;
+  }
+
+  // where the song is: SERIES ZONE > XX > 15. The part `main` gets the room that is left.
+  function drawTarget({ channel, position }) {
+    const { tile, zone } = splitChannel(channel);
+    const parts = zone
+      ? `<span class="split"><span>${tile}</span></span><span class="main"><span>${breakable(zone)}</span></span>`
+      : `<span class="main"><span>${tile}</span></span>`;
+    return `<div class="target bar">${parts}<span>${SONG_ICON}${songNumber(position)}</span></div>`;
+  }
+
+  // a place in small: the start, or another channel that has the song
+  function drawPlace({ channel, position }) {
+    return `<span class="spot">${splitChannel(channel).zone || channel} ${SONG_ICON}${songNumber(position)}</span>`;
+  }
+
+  // one step of route() in router.js: what to press, and where that gets you
+  function drawStep({ key, presses, back, open, song }) {
+    const press = `<span class="press">${presses ? `${KEYS[key]}<b>${presses}</b>` : KEYS.centre}</span>`;
+    const goal = back ? `${MENU_ICON}<span>${drawn("back to")}${back}</span>`
+      : open ? `${KEYS.centre}<span>${breakable(open)}</span>`
+      : SONG_ICON + songNumber(song);
+    return `${press}<span class="goal">${goal}</span>`;
+  }
+
+  function drawSteps(from, steps) {
+    if (!steps.length) return `<li><span class="press arrived">${CHECK_ICON} You are here</span></li>`;
+    const lines = steps.map(drawStep);
+    // opening a channel selects song 1, so there may be no walk to the song
+    if (!steps.at(-1).song) lines.push('<span class="press arrived"><span class="dot"></span></span>');
+    lines[lines.length - 1] += songTitle(trip.song);
+    return `<li class="here">${drawn("From")}${drawPlace(from)}</li>`
+      + lines.map((line, i) => `<li style="--i:${i}">${line}</li>`).join("");
   }
 
   function renderRoute() {
@@ -141,15 +172,15 @@
     $("route").className = "";
     searchBox.placeholder = trip ? "Next song" : "Song title";
     if (!trip) return;
-    const { from, channels, options: [best, ...others] } = tripRoutes();
-    const { channel, position } = best.to, steps = best.steps;
-    if (!steps.length || !steps.at(-1).song) steps.push({ song: position });
-    const { tile, zone } = splitChannel(channel);
-    const spot = ({ channel, position }) => `<span class="spot">${splitChannel(channel).zone || channel} ${disc(position)}</span>`;
-    $("route").innerHTML = `${songCard()}<div class="target bar"><span${zone ? "" : ' class="main"'}><span${zone ? ' class="split"' : ""}>${tile}</span></span>${zone ? `<span class="main"><span>${name(zone)}</span></span>` : ""}<span>${disc(position)}</span></div>
-      <div class="seek" style="--at:${(position - 1) / Math.max(1, channels[channel].length - 1)}"></div>
-      <ol>${best.cost ? `<li class="here"><span class="sr">From </span>${spot(from)}</li>` : ""}${steps.map(drawStep).join("")}</ol>
-      <div class="also">${others.length ? "or " + others.map(({ to }) => spot(to)).join(" ") : ""}</div>`;
+    const { from, listing, options: [best, ...others] } = tripRoutes();
+    const { channel, position } = best.to;
+    const wayDownTheList = (position - 1) / Math.max(1, listing.channels[channel].length - 1);
+    $("route").innerHTML = `
+      ${drawSong(trip.song)}
+      ${drawTarget(best.to)}
+      <div class="seek" style="--at:${wayDownTheList}"></div>
+      <ol>${drawSteps(from, best.steps)}</ol>
+      <div class="also">${others.length ? "or " + others.map(({ to }) => drawPlace(to)).join(` ${drawn("or")}`) : ""}</div>`;
   }
 
   // Going back to the search box means the song on screen was played: move there and pay for it.

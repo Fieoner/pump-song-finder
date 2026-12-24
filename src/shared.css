@@ -16,14 +16,10 @@ button { cursor: pointer }
 #route .target, #route ol, .spot { overflow-wrap: normal }
 #route b { white-space: nowrap }
 /* The song: title on the left, artist over BPM on the right. Long ones wrap in their own half; only
-   if the title's longest word leaves no room do artist and BPM go under it. The last step has just
-   the title. */
-#route > .song { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 8px }
-#route > .song h2 { flex: 999 1 min-content; min-width: 0; max-width: max-content }
-#route > .song .muted { flex: 1 1 33%; text-align: right; line-height: 1.3 }
-.song { overflow-wrap: break-word }
+   if the title's longest word leaves no room do artist and BPM go under it. */
+.song { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 8px; overflow-wrap: break-word }
+.song h2 { flex: 999 1 min-content; min-width: 0; max-width: max-content; font-size: 1.6rem; line-height: 1.2 }
+.song .muted { flex: 1 1 33%; text-align: right; line-height: 1.3 }
 .song .muted div + div { white-space: nowrap }
-.song h2 { margin: 0; font-size: 1.6rem; line-height: 1.2 }
-.end h2 { font: inherit }
-.end .muted, .press:has(.done) ~ .song { display: none }
-.press:has(.done)::after { content: " You are here" / "" }   /* read out from the icon */
+#route h2 { margin: 0 }
+#route li h2 { font: inherit; overflow-wrap: break-word }   /* the title again, on the last step */

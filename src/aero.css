@@ -59,13 +59,12 @@ button { min-height: 48px; border: 0 }
 
 /* the route: where the song is, then the way there */
 /* the title on the last step. Without a walk in the list it has the line to itself */
-#route li.end { align-items: flex-start }
-.end .goal { flex: none; min-height: 42px; gap: 6px }
-.end .press.mark { width: auto; min-width: 34px }
-.end .song { flex: 1; min-width: 0; padding: 11px 0 4px }
-.end h2 { font-size: 1rem; line-height: 1.2 }
-#route > .song { margin-bottom: 12px }
-#route > .song h2 { font-size: min(1.6rem, 7vw) }
+#route li:last-child { align-items: flex-start }
+li:last-child .goal { flex: none; min-height: 42px; gap: 6px }
+.press.arrived { width: auto; min-width: 34px }
+#route li h2 { flex: 1; min-width: 0; padding: 11px 0 4px; font-size: 1rem; line-height: 1.2 }
+.song { margin-bottom: 12px }
+.song h2 { font-size: min(1.6rem, 7vw) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 /* a song is a CD, with its position next to it */
 .disc { flex: none; display: inline-block; width: 1.7em; height: 1.7em; border-radius: 50%; vertical-align: middle; border: 1px solid #ffffffb3; box-shadow: 0 1px 3px #001a33b3;
@@ -78,7 +77,7 @@ button { min-height: 48px; border: 0 }
 .bar > span + span::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #00548c; clip-path: polygon(0 0, 2px 0, 100% 50%, 2px 100%, 0 100%, calc(100% - 2px) 50%) }
 .bar .main { flex: 1; min-width: 0; text-align: center }
 #route .target { min-height: 50px; margin: 0 -8px; font-size: min(1.2rem, 8vw - 12px); box-shadow: inset 0 1px 0 #fff, 0 0 14px #35c8ff80 }
-.target .split { width: min-content }
+.split > span { width: min-content }
 .target b { font-size: 1.35em }
 /* how far down the channel's list it is */
 .seek { position: relative; height: 6px; margin: 14px 0 4px; border-radius: 3px; background: linear-gradient(90deg, #7fe6ff, #35c8ff) 0 0 / calc(var(--at) * 100%) 100% no-repeat, #021426; box-shadow: inset 0 1px 2px #000c, 0 1px 0 #ffffff26 }
@@ -101,7 +100,7 @@ button { min-height: 48px; border: 0 }
 #route .spot b { font-size: 1rem; color: #d9f8ff }
 .done { width: 36px; fill: url(#green); stroke: #d9ffd0; stroke-linejoin: round }
 #route .also { min-height: 42px; margin-right: 8.4rem }   /* room for #another: beside it, or under it on narrow phones */
-@media (max-width: 374px) { #route .also { margin: 0 0 40px } .end .press { width: auto } #route .end b { font-size: 1.15rem } .end h2 { font-size: .9rem } }
+@media (max-width: 374px) { #route .also { margin: 0 0 40px } li:last-child .press { width: auto } #route li:last-child b { font-size: 1.15rem } #route li h2 { font-size: .9rem } }
 .key { width: 1.8em; height: 1.8em; vertical-align: middle; stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 1px 1px #00335580) }
 .key.blue { fill: url(#blue); stroke: #cfe6ff }
 .key.red { fill: url(#red); stroke: #ffd3d0 }

@@ -35,10 +35,9 @@ button { padding: 6px 14px }
 .press { white-space: nowrap }
 .press b { margin-right: .3em }
 .press .yellow { display: none }   /* the goal has it too */
-.end .song, .end h2 { display: inline }
-.end .goal { margin: 0 }
-.end .song::before { content: " · " }   /* with spaces, so that a long word goes to the next line whole */
-.spot + .spot::before { content: "or " }
+li:last-child .goal { margin: 0 }
+#route li h2 { display: inline }
+#route li h2::before { content: " · " }   /* with spaces, so that a long word goes to the next line whole */
 .key { width: 1.6em; height: 1.6em; vertical-align: middle; stroke: var(--fg); stroke-width: 1.2; stroke-linejoin: round }
 .key.blue { fill: #2a6df4 }
 .key.red { fill: #e0202a }
