@@ -13,7 +13,8 @@ Same HTML, same script. The CSS is in three files:
 
 One of the last two is always off, with `media="not all"`. `setLook()`, in the `<head>` of
 `src/index.html`, does that before anything is drawn, so the wrong look never flashes. The choice is in
-`localStorage` ("psf-look"). Switching only swaps the styles, so the song, position and hearts stay.
+`localStorage` ("psf-look"). Switching only swaps the styles, so the song, position and hearts
+stay. The options are closed in the new look.
 
 What to know before changing something:
 
@@ -51,6 +52,12 @@ New credit / hearts / + over −, and the options in a drawer that opens downwar
 - Tried and rejected: bubbles, green or white-bordered hearts, brushed lines on the metal, lower
   case "channels", a dark top and bottom, text on the options button (it has a gear).
 - Animations are short, only CSS, and off with `prefers-reduced-motion`.
+- While typing nothing moves, that would get in the way. When a song is chosen, the screen goes from the
+  height of the results to that of the route, and the rest of the panel moves along; it must not snap.
+  Meanwhile what is on it comes in from top to bottom, each part in its own way: the title lights up,
+  the bar is drawn from left to right, keys pop up, "or ..." only fades in, and "Choose a different
+  song" slides out of the corner. All parts moving the same way was "a bit lame".
+- The photo on the screen keeps its size while the screen changes.
 
 ## Classic: what the owner settled on
 

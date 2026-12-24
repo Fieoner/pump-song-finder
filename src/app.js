@@ -169,8 +169,9 @@
     // opening a channel selects song 1, so there may be no walk to the song
     if (!steps.at(-1).song) lines.push('<span class="press arrived"><span class="dot"></span></span>');
     lines[lines.length - 1] += songTitle(trip.song);
+    // --line: Aero brings the lines in one after the other
     return `<li class="start">${classicText("From")}${drawPlace(from)}</li>`
-      + lines.map((line, i) => `<li style="--line:${i}">${line}</li>`).join("");
+      + lines.map((line, i) => `<li style="--line:${i + 1}">${line}</li>`).join("");
   }
 
   function renderRoute() {
@@ -186,7 +187,7 @@
       ${drawTarget(best.to)}
       <div class="list-position" style="--position:${wayDownTheList}"></div>
       <ol>${drawSteps(from, best.steps)}</ol>
-      <div class="other-places">${others.length ? "or " + others.map(({ to }) => drawPlace(to)).join(` ${classicText("or")}`) : ""}</div>`;
+      <div class="other-places" style="--line:${best.steps.length + 2}">${others.length ? "or " + others.map(({ to }) => drawPlace(to)).join(` ${classicText("or")}`) : ""}</div>`;
   }
 
   // ---- What the player does ----
@@ -214,10 +215,16 @@
   searchBox.oninput = searchInput;
 
   function choose(song) {
+    // For Aero's animation, from the height of the results to that of the route: CSS cannot know them,
+    // nor how many lines there are to make room for.
+    const screen = $("screen");
+    screen.style.setProperty("--results-height", `${screen.offsetHeight}px`);
     trip = { song };
     searchBox.value = "";
     searchBox.blur();   // closes the phone keyboard, and the next focus counts as played
     update();
+    screen.style.setProperty("--route-height", `${screen.offsetHeight}px`);
+    screen.style.setProperty("--lines", $("route").querySelectorAll("li").length);
     $("route").className = "new";
     scrollTo(0, 0);
   }
@@ -281,8 +288,12 @@
   $("classic-look").onchange = event => {
     const look = event.target.checked ? "classic" : "aero";
     store("psf-look", look);
+    // The new look is there at once, with the options closed: no route coming in, no drawer sliding shut.
+    $("route").className = "";
+    showOptions(false);
     setLook(look);
-    showOptions(true);   // the page got longer or shorter: keep the switch in view
+    for (const animation of $("options").getAnimations({ subtree: true })) animation.finish();
+    $("options-button").focus();   // the switch is hidden now; this also keeps the button in view
   };
 
   // ---- Keyboard ----

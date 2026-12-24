@@ -54,7 +54,7 @@ function problems() {
 }
 
 async function check(browser, url, width, look) {
-  const page = await browser.newPage({ viewport: { width, height: 844 } });
+  const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(5000);
   page.on("pageerror", error => console.log(look, width, "page error:", error.message));
   await page.addInitScript(look => {
@@ -79,10 +79,7 @@ async function check(browser, url, width, look) {
       console.log(`${look} ${width}px, ${data.titles[id]}: ${problem}`);
     }
   }
-  if (shots) {
-    await page.waitForTimeout(1500);   // the route's animation
-    await page.screenshot({ path: path.join(shots, `route-${look}-${width}.png`), fullPage: true });
-  }
+  if (shots) await page.screenshot({ path: path.join(shots, `route-${look}-${width}.png`), fullPage: true });
   console.log(`${look} ${width}px: ${picks.length} routes, ${found} problems`);
 }
 
