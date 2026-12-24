@@ -11,7 +11,7 @@ lists the button presses from the song you last played to the one you want.
 ## Run it
 
 ```
-python3 build_web.py                  # data/ -> web/songs.json
+python3 build_web.py                  # src/ and data/ -> web/, after every change
 node test/router_test.js
 python3 -m http.server -d web 8000    # http://localhost:8000
 ```
@@ -20,7 +20,8 @@ Python 3 and Node, nothing to install. Pushing to `main` builds, tests and deplo
 
 ## Find your way
 
-- `web/index.html`: the whole page. The game rules are the block between `/*ROUTER*/` and `/*END*/`.
+- `src/`: the page. `build_web.py` joins these files into `web/index.html`. The game rules are in
+  `src/router.js`.
 - `web/sw.js`: offline use. A phone gets a new deploy on the visit after.
 - `test/layout_check.js`: optional check of the layout in a real browser.
 - [docs/controls.md](docs/controls.md): how the cabinet behaves.

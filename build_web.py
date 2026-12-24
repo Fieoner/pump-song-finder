@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build web/songs.json, the file the page loads, from data/ (standard library only).
+"""Build the two files of web/ that are not in git (standard library only).
+
+web/index.html: src/index.html with the CSS and JS files it names in {{ }} put in place, so that a
+phone gets the whole page in one request.
+
+web/songs.json: the songs and channels, from data/:
 
 {"t": [title, ...],       one entry per song, index = song id
  "a": [artist, ...],      same index as "t"; "" if unknown
@@ -16,6 +21,7 @@ The page only uses it to rank routes; it is not shown.
 import gzip
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,14 +36,27 @@ TRUST = {
 }
 
 
-def load(name):
-    with open(os.path.join(HERE, "data", name), encoding="utf-8") as f:
-        return json.load(f)
+def read(*path):
+    with open(os.path.join(HERE, *path), encoding="utf-8") as f:
+        return f.read()
 
 
-def main():
-    songs = load("songs.json")
-    rise = load("rise.json")
+def write(name, text):
+    """Write a file of web/ and print its size as phones download it."""
+    with open(os.path.join(HERE, "web", name), "w", encoding="utf-8") as f:
+        f.write(text)
+    size = len(gzip.compress(text.encode(), 9))
+    print(f"web/{name}: {size} bytes gzipped")
+    return size
+
+
+def build_page():
+    return re.sub(r"\{\{ (\S+) \}\}\n", lambda match: read("src", match[1]), read("src", "index.html"))
+
+
+def build_songs():
+    songs = json.loads(read("data", "songs.json"))
+    rise = json.loads(read("data", "rise.json"))
 
     channels = {}  # name -> {"total": n, "songs": {position: song id}, "trust": tier}
     for song_id, song in enumerate(songs):
@@ -68,15 +87,9 @@ def main():
         "r": len(songs),
         "c": rows,
     }
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
-    with open(os.path.join(HERE, "web", "songs.json"), "wb") as f:
-        f.write(blob)
-
-    with open(os.path.join(HERE, "web", "index.html"), "rb") as f:
-        page = f.read()
-    sizes = {"index.html": len(gzip.compress(page, 9)), "songs.json": len(gzip.compress(blob, 9))}
-    print(", ".join(f"{name} {size} B" for name, size in sizes.items()), f"= {sum(sizes.values())} B gzipped")
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    main()
+    total = write("index.html", build_page()) + write("songs.json", build_songs())
+    print(f"together {total}")

@@ -1,0 +1,29 @@
+/* Both looks. Then a <style> for each, of which one is on: see docs/looks.md */
+* { box-sizing: border-box }
+body { margin: 0 auto; max-width: 34rem; overflow-wrap: anywhere }
+[hidden] { display: none !important }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+#search { display: block; width: 100% }
+#results { list-style: none; margin: 0; padding: 0 }
+#results button { width: 100%; min-height: 44px; text-align: left }
+#results button:disabled { cursor: default }
+#results .note { display: block; font-size: .85rem }
+.heart path + path { display: none }   /* only for Aero's animation of a lost heart */
+.searching #route, .searching #another { display: none }   /* the results take its place */
+#route ol { list-style: none; padding: 0 }
+/* names break between words or after ~, numbers never */
+#route .target, #route ol, .spot { overflow-wrap: normal }
+#route b { white-space: nowrap }
+/* The song: title on the left, artist over BPM on the right. Long ones wrap in their own half; only
+   if the title's longest word leaves no room do artist and BPM go under it. The last step has just
+   the title. */
+#route > .song { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 8px }
+#route > .song h2 { flex: 999 1 min-content; min-width: 0; max-width: max-content }
+#route > .song .muted { flex: 1 1 33%; text-align: right; line-height: 1.3 }
+.song { overflow-wrap: break-word }
+.song .muted div + div { white-space: nowrap }
+.song h2 { margin: 0; font-size: 1.6rem; line-height: 1.2 }
+.end h2 { font: inherit }
+.end .muted, .press:has(.done) ~ .song { display: none }
+.press:has(.done)::after { content: " You are here" / "" }   /* read out from the icon */

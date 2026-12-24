@@ -1,10 +1,9 @@
 // python3 build_web.py && node test/router_test.js
-// Loads the router out of web/index.html (the text between the ROUTER markers).
 const fs = require("fs"), assert = require("assert"), path = require("path");
 const root = path.join(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const source = read("web/index.html").split("/*ROUTER*/")[1].split("/*END*/")[0];
-const R = new Function(source + "; return { route, routes, search, fold, ring, heartsAfter, view, songTypes }")();
+// src/router.js is a plain script for the page, so it exports nothing: run it and return its functions
+const R = new Function(read("src/router.js") + "; return { route, routes, search, fold, ring, heartsAfter, view, songTypes }")();
 
 const data = JSON.parse(read("web/songs.json"));
 const songs = JSON.parse(read("data/songs.json"));

@@ -10,8 +10,8 @@ After any change: `python3 build_web.py && node test/router_test.js`.
 
 - Keep it simple: anyone should be able to work on this. No unnecessary complexity, code for
   cases that cannot happen, or the same fact written in two places.
-- Light, for phones on a bad connection: `web/index.html` with inline CSS and JS, one data file, a
-  tiny `sw.js`, one background photo per layout. No framework, library, bundler, web font,
+- Light, for phones on a bad connection: one page with its CSS and JS inside, one data file, a
+  tiny `sw.js`, one background photo per layout. `build_web.py` joins the files of `src/` into that page. No framework, library, bundler, web font,
   analytics or cookie. HTML + data is about 27 KB gzipped (`build_web.py` prints it) and each photo
   under 30 KB. No hard limit since 2026-12-24, but do not grow it without a reason.
 - **Two looks**, Frutiger Aero (default) and classic, over the same HTML and script: see

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Edit this in src/. web/index.html is built from it by build_web.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a5aa8">
+<title>Pump Song Finder</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><polygon fill='%23fcc000' points='0,2 2,0 14,0 16,2 16,14 14,16 2,16 0,14'/><polygon points='1,3 3,1 13,1 15,3 15,13 13,15 3,15 1,13'/><polygon fill='%23fcc000' points='3,3 13,3 13,13 3,13'/><circle cx='8' cy='8' r='3.5' fill='none' stroke='%23000'/><path d='M8 2v5M8 9v5M2 8h5M9 8h5' stroke='%23000'/></svg>">
+<script>const DATA = fetch("songs.json").then(r => r.json())</script>
+<style>
+{{ shared.css }}
+</style>
+<style id="aero">
+{{ aero.css }}
+</style>
+<style id="classic" media="not all">
+{{ classic.css }}
+</style>
+<script>
+const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback } catch (e) { return fallback } };
+const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch (e) {} };
+// "aero" or "classic". Called here, before anything shows, so the wrong look never flashes.
+function setLook(look) {
+  for (const id of ["aero", "classic"]) document.getElementById(id).media = id === look ? "all" : "not all";
+  document.querySelector("[name=theme-color]").media = document.getElementById("aero").media;
+}
+setLook(load("psf-look", "aero"));
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#b5d4ff"/><stop offset=".48" stop-color="#4a8cf8"/><stop offset=".52" stop-color="#1a5be0"/><stop offset="1" stop-color="#4fa8ff"/></linearGradient>
+  <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffb9b4"/><stop offset=".48" stop-color="#ee4a50"/><stop offset=".52" stop-color="#cf101c"/><stop offset="1" stop-color="#ff6a5a"/></linearGradient>
+  <linearGradient id="yellow" x2="0" y2="1"><stop stop-color="#fffbd0"/><stop offset=".48" stop-color="#ffdf3d"/><stop offset=".52" stop-color="#f7bd00"/><stop offset="1" stop-color="#ffec6a"/></linearGradient>
+  <linearGradient id="rim"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c3ced7"/><stop offset=".5" stop-color="#f6fafc"/><stop offset=".75" stop-color="#7d8c97"/><stop offset="1" stop-color="#4f5d68"/></linearGradient>
+  <linearGradient id="grip"><stop stop-color="#59666f"/><stop offset=".25" stop-color="#aebbc5"/><stop offset=".45" stop-color="#2b343c"/><stop offset="1" stop-color="#0b1014"/></linearGradient>
+  <linearGradient id="gloss" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+  <radialGradient id="glass"><stop stop-color="#8be9ff" stop-opacity=".75"/><stop offset=".7" stop-color="#35b4ea" stop-opacity=".6"/><stop offset="1" stop-color="#0b6cae" stop-opacity=".85"/></radialGradient>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#98a5b0"/><stop offset=".48" stop-color="#5a6772"/><stop offset=".52" stop-color="#3a454e"/><stop offset="1" stop-color="#74828e"/></linearGradient>
+  <linearGradient id="green" x2="0" y2="1"><stop stop-color="#d6ffb0"/><stop offset=".48" stop-color="#6fd63a"/><stop offset=".52" stop-color="#3fae12"/><stop offset="1" stop-color="#9cf06a"/></linearGradient>
+  <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a5e6ff"/><stop offset=".52" stop-color="#4fc3f0"/><stop offset="1" stop-color="#b8f0ff"/></linearGradient>
+  <linearGradient id="hole" x2="0" y2="1"><stop stop-color="#070b0e"/><stop offset=".35" stop-color="#12181d"/><stop offset="1" stop-color="#232b32"/></linearGradient>
+</svg>
+<header id="cap"><h1>Pump Song Finder</h1><div>Phoenix 2 <br>v1.04.0</div></header>
+<main id="unit">
+  <div id="find">
+    <input id="search" type="search" aria-label="Song title" placeholder="Song title" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <svg id="lens" viewBox="0 0 64 64" aria-hidden="true">
+      <g transform="rotate(45 38 25)">
+        <rect x="35" y="42" width="6" height="8" fill="url(#rim)"/>
+        <rect x="33" y="48" width="10" height="21" rx="4" fill="url(#grip)" stroke="#05090c" stroke-width=".7"/>
+        <path d="M33.4 51.5h9.2" stroke="#dfe8ee" stroke-width="1.6"/>
+        <circle cx="38" cy="25" r="17" fill="url(#glass)" stroke="url(#rim)" stroke-width="4"/>
+      </g>
+      <circle cx="38" cy="25" r="19.2" fill="none" stroke="#26323b" stroke-width=".7"/>
+      <circle cx="38" cy="25" r="14.8" fill="none" stroke="#0a1a28" stroke-width=".9"/>
+      <path d="M24.6 23a13.5 13.5 0 0 1 26.8 0q-13.4 6-26.8 0z" fill="url(#gloss)"/>
+      <path d="M30 35.5a13 13 0 0 0 16 0" fill="none" stroke="#e8fbff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    </svg>
+  </div>
+  <div id="screen">
+    <ul id="results"></ul>
+    <div id="route" aria-live="polite" hidden></div>
+    <button id="another" type="button" hidden>Choose a different song</button>
+  </div>
+  <div id="status" hidden>
+    <div id="lives">
+      <button id="new-credit" type="button">New credit</button>
+      <span id="hearts" role="img"></span>
+      <span id="stepper">
+        <button id="heart-more" type="button" aria-label="One heart more"><svg viewBox="0 0 22 22"><path d="M8.5 3h5v5.5H19v5h-5.5V19h-5v-5.5H3v-5h5.5z"/></svg></button>
+        <button id="heart-less" type="button" aria-label="One heart less"><svg viewBox="0 0 22 22"><path d="M3 8.5h16v5H3z"/></svg></button>
+      </span>
+    </div>
+  </div>
+</main>
+<div id="drawer" hidden>
+  <button id="drawer-front" type="button" aria-expanded="false" aria-controls="tray" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M9.9 4.1L10.2 1.0L13.8 1.0L14.1 4.1L16.1 4.9L18.5 2.9L21.1 5.5L19.1 7.9L19.9 9.9L23.0 10.2L23.0 13.8L19.9 14.1L19.1 16.1L21.1 18.5L18.5 21.1L16.1 19.1L14.1 19.9L13.8 23.0L10.2 23.0L9.9 19.9L7.9 19.1L5.5 21.1L2.9 18.5L4.9 16.1L4.1 14.1L1.0 13.8L1.0 10.2L4.1 9.9L4.9 7.9L2.9 5.5L5.5 2.9L7.9 4.9zM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 0 0 0-7.6z" fill="url(#steel)" fill-rule="evenodd" stroke="#1a2229" stroke-width=".8" stroke-linejoin="round"/></svg></button>
+  <div id="tray">
+    <label><input type="checkbox" id="rise"> I have RISE Vol.1</label>
+    <label><input type="checkbox" id="classic-look"> Classic look</label>
+  </div>
+</div>
+
+<script>
+{{ router.js }}
+{{ app.js }}
+</script>
+</body>
+</html>

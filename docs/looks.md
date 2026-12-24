@@ -5,15 +5,15 @@ option: the "Classic look" switch in the options.
 
 ## How two looks work
 
-Same HTML, same script. `web/index.html` has three `<style>` blocks:
+Same HTML, same script. The CSS is in three files:
 
-1. The first, without an id, is for both looks: what has nothing to do with taste, and the song at
-   the top of the route.
-2. `#aero`
-3. `#classic`
+1. `src/shared.css`, for both looks: what has nothing to do with taste, and the song at the top of the
+   route.
+2. `src/aero.css`
+3. `src/classic.css`
 
-One of the last two is always off, with `media="not all"`. `setLook()`, in the `<head>` right after
-them, does that before anything is drawn, so the wrong look never flashes. The choice is in
+One of the last two is always off, with `media="not all"`. `setLook()`, in the `<head>` of
+`src/index.html`, does that before anything is drawn, so the wrong look never flashes. The choice is in
 `localStorage` ("psf-look"). Switching only swaps the styles, so the song, position and hearts stay.
 
 What to know before changing something:
