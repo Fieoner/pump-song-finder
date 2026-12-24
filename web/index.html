@@ -542,7 +542,8 @@ function view(data, riseOn, hearts, types) {
 
   const playable = id => COST[types[id]].cost <= cursor.hearts;
   const songName = id => data.t[id] + TYPE_LABEL[types[id]];
-  const songInfo = id => [data.a[id], data.b[id] && data.b[id] + " BPM"].filter(Boolean).map(text => `<div>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>`).join("");
+  const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const songInfo = id => [data.a[id], data.b[id] && data.b[id] + " BPM"].filter(Boolean).map(text => `<div>${escapeHtml(text)}</div>`).join("");
 
   // Keep a cursor on the same song when what is listed changes. If the song is gone the cabinet
   // starts over: NEW TUNES, else the first tile left.
@@ -645,7 +646,7 @@ function view(data, riseOn, hearts, types) {
   const name = text => text.replace("~", "~<wbr>");
   const disc = position => `<span class="disc"></span><b><span class="sr">song </span>${position}</b>`;
 
-  const songCard = () => `<div class="song"><h2>${songName(trip.song)}</h2><div class="muted">${songInfo(trip.song)}</div></div>`;
+  const songCard = () => `<div class="song"><h2>${escapeHtml(songName(trip.song))}</h2><div class="muted">${songInfo(trip.song)}</div></div>`;
   const HERE = '<svg class="done" viewBox="0 0 24 24" role="img" aria-label="You are here"><path d="M3 13l4-4 3.5 3.5L18 4l4 4-11.5 12z"/></svg>';
   // a step without a key is the end of a way that needs no walk in the list: song 1 is selected
   function drawStep({ key, presses, open, back, song }, i) {

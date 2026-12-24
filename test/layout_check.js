@@ -1,5 +1,5 @@
 // Optional browser check, not run in CI. Picks the last song of every channel at four widths in both
-// looks and reports text that overflows, touches or splits inside a word. Playwright is not in the repo:
+// looks and reports text that is cut off, overflows, touches or splits inside a word. Playwright is not in the repo:
 //   mkdir /tmp/pw && cd /tmp/pw && npm i playwright && npx playwright install chromium
 //   NODE_PATH=/tmp/pw/node_modules node test/layout_check.js [folder for screenshots]
 // Known: at 320px one very long word (WONDERLAND) splits.
@@ -22,6 +22,7 @@ const fold = text => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,
 const folded = data.t.map(fold);
 const alone = id => folded[id] && folded.filter(title => title.includes(folded[id])).length === 1;
 const picks = data.c.map(([, , ids]) => [...ids].reverse().find(alone)).filter(id => id !== undefined);
+picks.push(data.t.findIndex(title => title.includes("<")));   // must not be read as HTML
 
 // runs in the page
 function problems() {
@@ -68,6 +69,11 @@ async function check(browser, url, width, look) {
     await page.fill("#search", data.t[id]);
     await page.press("#search", "Enter");
     await page.waitForSelector("#route .target");
+    const title = await page.textContent("#route h2");
+    if (!title.startsWith(data.t[id])) {
+      found++;
+      console.log(`${look} ${width}px, ${data.t[id]}: the title reads "${title}"`);
+    }
     for (const problem of new Set(await page.evaluate(problems))) {
       found++;
       console.log(`${look} ${width}px, ${data.t[id]}: ${problem}`);
