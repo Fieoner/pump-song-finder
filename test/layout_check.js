@@ -28,21 +28,21 @@ picks.push(data.titles.findIndex(title => title.includes("<")));   // must not b
 function problems() {
   const out = [], box = node => node.getBoundingClientRect(), $ = q => document.querySelector(q);
   if (document.documentElement.scrollWidth > innerWidth) out.push("the page scrolls sideways");
-  const screen = box($("#screen")), key = box($("#another")), aero = $("#aero").media === "all";
+  const screen = box($("#screen")), key = box($("#different-song")), aero = $("#aero").media === "all";
   const right = screen.right - (aero ? 8 : 0);   // only Aero has a frame around the text
-  for (const node of document.querySelectorAll(".song *, #route .target *, #route li *, #route .spot *")) {
-    if (node.closest(".sr") || node.tagName === "WBR") continue;
+  for (const node of document.querySelectorAll(".song *, #route .target *, #route li *, #route .place *")) {
+    if (node.closest(".classic-text") || node.tagName === "WBR") continue;
     if (box(node).right > right) out.push(`too wide: ${node.textContent}`);
-    if (node.closest(".also") && box(node).right > key.left && box(node).bottom > key.top && box(node).top < key.bottom) out.push(`under the corner key: ${node.textContent}`);
+    if (node.closest(".other-places") && box(node).right > key.left && box(node).bottom > key.top && box(node).top < key.bottom) out.push(`under the corner key: ${node.textContent}`);
   }
-  if (aero) for (const part of document.querySelectorAll(".bar > span")) {
+  if (aero) for (const part of document.querySelectorAll(".target > span")) {
     for (const child of part.children) if (box(child).right > box(part).right - 3) out.push(`tight in the bar: ${child.textContent}`);
   }
   if (aero && box($(".target b")).right > box($(".target")).right - 6) out.push("the bar's number is outside");
   const texts = document.createTreeWalker($("#route"), NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) {
     const text = texts.currentNode;
-    if (text.parentNode.closest(".sr")) continue;
+    if (text.parentNode.closest(".classic-text")) continue;
     for (const word of text.data.matchAll(/[^\s~]+~?/g)) {
       const range = document.createRange();
       range.setStart(text, word.index);
@@ -62,7 +62,7 @@ async function check(browser, url, width, look) {
     localStorage.setItem("psf-look", JSON.stringify(look));
   }, look);
   await page.goto(url);
-  await page.waitForSelector("#drawer-front");
+  await page.waitForSelector("#options-button");
   let found = 0;
   for (const id of picks) {
     await page.click("#new-credit");

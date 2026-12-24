@@ -42,11 +42,11 @@ setLook(load("psf-look", "aero"));
   <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#a5e6ff"/><stop offset=".52" stop-color="#4fc3f0"/><stop offset="1" stop-color="#b8f0ff"/></linearGradient>
   <linearGradient id="hole" x2="0" y2="1"><stop stop-color="#070b0e"/><stop offset=".35" stop-color="#12181d"/><stop offset="1" stop-color="#232b32"/></linearGradient>
 </svg>
-<header id="cap"><h1>Pump Song Finder</h1><div>Phoenix 2 <br>v1.04.0</div></header>
-<main id="unit">
-  <div id="find">
+<header id="title-bar"><h1>Pump Song Finder</h1><div>Phoenix 2 <br>v1.04.0</div></header>
+<main id="panel">
+  <div id="search-area">
     <input id="search" type="search" aria-label="Song title" placeholder="Song title" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-    <svg id="lens" viewBox="0 0 64 64" aria-hidden="true">
+    <svg id="search-icon" viewBox="0 0 64 64" aria-hidden="true">
       <g transform="rotate(45 38 25)">
         <rect x="35" y="42" width="6" height="8" fill="url(#rim)"/>
         <rect x="33" y="48" width="10" height="21" rx="4" fill="url(#grip)" stroke="#05090c" stroke-width=".7"/>
@@ -62,22 +62,20 @@ setLook(load("psf-look", "aero"));
   <div id="screen">
     <ul id="results"></ul>
     <div id="route" aria-live="polite" hidden></div>
-    <button id="another" type="button" hidden>Choose a different song</button>
+    <button id="different-song" type="button" hidden>Choose a different song</button>
   </div>
-  <div id="status" hidden>
-    <div id="lives">
-      <button id="new-credit" type="button">New credit</button>
-      <span id="hearts" role="img"></span>
-      <span id="stepper">
-        <button id="heart-more" type="button" aria-label="One heart more"><svg viewBox="0 0 22 22"><path d="M8.5 3h5v5.5H19v5h-5.5V19h-5v-5.5H3v-5h5.5z"/></svg></button>
-        <button id="heart-less" type="button" aria-label="One heart less"><svg viewBox="0 0 22 22"><path d="M3 8.5h16v5H3z"/></svg></button>
-      </span>
-    </div>
+  <div id="hearts-bar" hidden>
+    <button id="new-credit" type="button">New credit</button>
+    <span id="hearts" role="img"></span>
+    <span id="heart-buttons">
+      <button id="heart-more" type="button" aria-label="One heart more"><svg viewBox="0 0 22 22"><path d="M8.5 3h5v5.5H19v5h-5.5V19h-5v-5.5H3v-5h5.5z"/></svg></button>
+      <button id="heart-less" type="button" aria-label="One heart less"><svg viewBox="0 0 22 22"><path d="M3 8.5h16v5H3z"/></svg></button>
+    </span>
   </div>
 </main>
-<div id="drawer" hidden>
-  <button id="drawer-front" type="button" aria-expanded="false" aria-controls="tray" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M9.9 4.1L10.2 1.0L13.8 1.0L14.1 4.1L16.1 4.9L18.5 2.9L21.1 5.5L19.1 7.9L19.9 9.9L23.0 10.2L23.0 13.8L19.9 14.1L19.1 16.1L21.1 18.5L18.5 21.1L16.1 19.1L14.1 19.9L13.8 23.0L10.2 23.0L9.9 19.9L7.9 19.1L5.5 21.1L2.9 18.5L4.9 16.1L4.1 14.1L1.0 13.8L1.0 10.2L4.1 9.9L4.9 7.9L2.9 5.5L5.5 2.9L7.9 4.9zM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 0 0 0-7.6z" fill="url(#steel)" fill-rule="evenodd" stroke="#1a2229" stroke-width=".8" stroke-linejoin="round"/></svg></button>
-  <div id="tray">
+<div id="options" hidden>
+  <button id="options-button" type="button" aria-expanded="false" aria-controls="options-list" aria-label="Options"><svg viewBox="0 0 24 24"><path d="M9.9 4.1L10.2 1.0L13.8 1.0L14.1 4.1L16.1 4.9L18.5 2.9L21.1 5.5L19.1 7.9L19.9 9.9L23.0 10.2L23.0 13.8L19.9 14.1L19.1 16.1L21.1 18.5L18.5 21.1L16.1 19.1L14.1 19.9L13.8 23.0L10.2 23.0L9.9 19.9L7.9 19.1L5.5 21.1L2.9 18.5L4.9 16.1L4.1 14.1L1.0 13.8L1.0 10.2L4.1 9.9L4.9 7.9L2.9 5.5L5.5 2.9L7.9 4.9zM12 8.2a3.8 3.8 0 1 0 0 7.6a3.8 3.8 0 0 0 0-7.6z" fill="url(#steel)" fill-rule="evenodd" stroke="#1a2229" stroke-width=".8" stroke-linejoin="round"/></svg></button>
+  <div id="options-list">
     <label><input type="checkbox" id="rise"> I have RISE Vol.1</label>
     <label><input type="checkbox" id="classic-look"> Classic look</label>
   </div>

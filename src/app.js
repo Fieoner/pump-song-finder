@@ -64,7 +64,7 @@
     }).join(" ");
     $("hearts").setAttribute("aria-label", `${cursor.hearts} of ${MAX_HEARTS} hearts left`);
     heartsShown = cursor.hearts;
-    $("status").hidden = $("drawer").hidden = false;
+    $("hearts-bar").hidden = $("options").hidden = false;
   }
 
   function renderResults() {
@@ -118,15 +118,15 @@
     back: icon("key red", "top-left or top-right, back", arrow("2,2 16,2 11,7 22,18 18,22 7,11 2,16")),
     centre: icon("key yellow", "centre", CENTRE_PANEL),
   };
-  const MENU_ICON = '<svg class="tiles" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="6" width="7" height="12" rx="1.5"/><rect x="10" y="2" width="10" height="20" rx="2"/><rect x="22" y="6" width="7" height="12" rx="1.5"/></svg>';
-  const SONG_ICON = '<span class="disc"></span>';
-  const CHECK_ICON = '<svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l4-4 3.5 3.5L18 4l4 4-11.5 12z"/></svg>';
+  const MENU_ICON = '<svg class="menu-icon" viewBox="0 0 30 24" aria-hidden="true"><rect x="1" y="6" width="7" height="12" rx="1.5"/><rect x="10" y="2" width="10" height="20" rx="2"/><rect x="22" y="6" width="7" height="12" rx="1.5"/></svg>';
+  const SONG_ICON = '<span class="song-icon"></span>';
+  const CHECK_ICON = '<svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l4-4 3.5 3.5L18 4l4 4-11.5 12z"/></svg>';
 
-  // words that classic shows and Aero draws, see docs/looks.md
-  const drawn = words => `<span class="sr">${words} </span>`;
+  // Aero draws what these words say, so there only screen readers get them. See docs/looks.md.
+  const classicText = words => `<span class="classic-text">${words} </span>`;
   const breakable = zone => zone.replace("~", "~<wbr>");
   const songTitle = id => `<h2>${escapeHtml(songName(id))}</h2>`;
-  const songNumber = position => `<b>${drawn("song")}${position}</b>`;
+  const songNumber = position => `<b>${classicText("song")}${position}</b>`;
 
   // the song at the top: title, artist and BPM (either can be missing)
   function drawSong(id) {
@@ -138,20 +138,20 @@
   function drawTarget({ channel, position }) {
     const { tile, zone } = splitChannel(channel);
     const parts = zone
-      ? `<span class="split"><span>${tile}</span></span><span class="main"><span>${breakable(zone)}</span></span>`
+      ? `<span class="two-lines"><span>${tile}</span></span><span class="main"><span>${breakable(zone)}</span></span>`
       : `<span class="main"><span>${tile}</span></span>`;
-    return `<div class="target bar">${parts}<span>${SONG_ICON}${songNumber(position)}</span></div>`;
+    return `<div class="target">${parts}<span>${SONG_ICON}${songNumber(position)}</span></div>`;
   }
 
   // a place in small: the start, or another channel that has the song
   function drawPlace({ channel, position }) {
-    return `<span class="spot">${splitChannel(channel).zone || channel} ${SONG_ICON}${songNumber(position)}</span>`;
+    return `<span class="place">${splitChannel(channel).zone || channel} ${SONG_ICON}${songNumber(position)}</span>`;
   }
 
   // one step of route() in router.js: what to press, and where that gets you
   function drawStep({ key, presses, back, open, song }) {
     const press = `<span class="press">${presses ? `${KEYS[key]}<b>${presses}</b>` : KEYS.centre}</span>`;
-    const goal = back ? `${MENU_ICON}<span>${drawn("back to")}${back}</span>`
+    const goal = back ? `${MENU_ICON}<span>${classicText("back to")}${back}</span>`
       : open ? `${KEYS.centre}<span>${breakable(open)}</span>`
       : SONG_ICON + songNumber(song);
     return `${press}<span class="goal">${goal}</span>`;
@@ -163,12 +163,12 @@
     // opening a channel selects song 1, so there may be no walk to the song
     if (!steps.at(-1).song) lines.push('<span class="press arrived"><span class="dot"></span></span>');
     lines[lines.length - 1] += songTitle(trip.song);
-    return `<li class="here">${drawn("From")}${drawPlace(from)}</li>`
-      + lines.map((line, i) => `<li style="--i:${i}">${line}</li>`).join("");
+    return `<li class="start">${classicText("From")}${drawPlace(from)}</li>`
+      + lines.map((line, i) => `<li style="--line:${i}">${line}</li>`).join("");
   }
 
   function renderRoute() {
-    $("route").hidden = $("another").hidden = !trip;
+    $("route").hidden = $("different-song").hidden = !trip;
     $("route").className = "";
     searchBox.placeholder = trip ? "Next song" : "Song title";
     if (!trip) return;
@@ -178,9 +178,9 @@
     $("route").innerHTML = `
       ${drawSong(trip.song)}
       ${drawTarget(best.to)}
-      <div class="seek" style="--at:${wayDownTheList}"></div>
+      <div class="list-position" style="--position:${wayDownTheList}"></div>
       <ol>${drawSteps(from, best.steps)}</ol>
-      <div class="also">${others.length ? "or " + others.map(({ to }) => drawPlace(to)).join(` ${drawn("or")}`) : ""}</div>`;
+      <div class="other-places">${others.length ? "or " + others.map(({ to }) => drawPlace(to)).join(` ${classicText("or")}`) : ""}</div>`;
   }
 
   // Going back to the search box means the song on screen was played: move there and pay for it.
@@ -221,7 +221,7 @@
   $("heart-more").onclick = () => changeHearts(1);
 
   // the song on screen was not played: undo it if it was counted
-  $("another").onclick = () => {
+  $("different-song").onclick = () => {
     cursor = trip.from || cursor;
     trip = null;
     update();
@@ -243,17 +243,17 @@
   document.onvisibilitychange = checkIdle;
   setInterval(checkIdle, 60000);
 
-  function openDrawer(open) {
-    $("drawer").className = open ? "open" : "";
-    $("drawer-front").setAttribute("aria-expanded", open);
-    if (open) $("drawer").scrollIntoView({ block: "nearest" });
+  function showOptions(show) {
+    $("options").className = show ? "open" : "";
+    $("options-button").setAttribute("aria-expanded", show);
+    if (show) $("options").scrollIntoView({ block: "nearest" });
   }
-  $("drawer-front").onclick = () => openDrawer(!$("drawer").className);
-  document.onpointerdown = event => { if (!$("drawer").contains(event.target)) openDrawer(false); };
-  $("drawer").onkeydown = event => {
+  $("options-button").onclick = () => showOptions(!$("options").className);
+  document.onpointerdown = event => { if (!$("options").contains(event.target)) showOptions(false); };
+  $("options").onkeydown = event => {
     if (event.key !== "Escape") return;
-    openDrawer(false);
-    $("drawer-front").focus();
+    showOptions(false);
+    $("options-button").focus();
   };
 
   $("rise").checked = hasRise;
@@ -269,7 +269,7 @@
     const look = event.target.checked ? "classic" : "aero";
     store("psf-look", look);
     setLook(look);
-    openDrawer(true);   // the page got longer or shorter: keep the switch in view
+    showOptions(true);   // the page got longer or shorter: keep the switch in view
   };
 
   searchBox.onfocus = play;
