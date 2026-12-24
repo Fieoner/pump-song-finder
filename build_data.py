@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
-"""Build data/songs.json: English-titled song positions on a PIU Phoenix 2 cabinet.
+"""Build data/songs.json and data/rise.json from sources/. When and how to run it: docs/data.md.
 
-Positions: sources/nav_index.json (github.com/khal1234/pump-zone-order).
-English titles: sources/pumpout-phoenix-2-1.04.db (github.com/aaaaaa2493/pumpout-db-updates).
+The positions come from upstream's list (nav_index.json), which has Korean song names. Titles, artists
+and BPM come from the database (pumpout), which has its own song ids. So first every name gets its song
+id, then every song its places, and then come the channels nobody has read off a cabinet.
 """
 import collections
 import json
+import os
 import re
 import sqlite3
 import unicodedata
+from types import SimpleNamespace
 
-n = json.load(open("sources/nav_index.json", encoding="utf-8"))
-c = sqlite3.connect("file:sources/pumpout-phoenix-2-1.04.db?mode=ro", uri=True)
-CURRENT = 216  # Phoenix 2 v1.04.0
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATABASE = "pumpout-phoenix-2-1.04.db"
+GAME, VERSION = "Phoenix 2", "v1.04.0"   # as the database calls them
 
-# Korean titles whose spelling differs from the database: name -> songId
-MANUAL = {
+# ids in the database
+DELETED = 2                                        # operationId
+ENGLISH = 22                                       # languageId
+SHORT_CUT, ARCADE, REMIX, FULL_SONG = 1, 2, 3, 4   # cutId; ARCADE is a song of normal length
+
+# Names in nav_index.json that differ too much from the database: name -> song id
+MANUAL_IDS = {
     "Re : 엔드 오브 어 드림": 895, "김치 핑거즈": 743, "꺼림칙한": 654, "니알라토텝": 736,
     "더 레버리": 876, "데사파레세르": 744, "도나텔로": 671, "디 엔드 오브 더 월드 ft. Skizzo": 788,
     "디그니티": 76, "디그니티 - FULL SONG -": 75, "라 그랑드 루즈": 739, "라젠스키 캉캉": 763,
@@ -35,225 +43,254 @@ MANUAL = {
     "히페리온 - SHORT CUT -": 666,
     "사이먼 세이즈, 유로댄스!! (feat. Sara☆M)": 958,
 }
-
-order = dict(c.execute("select versionId, sortOrder from version"))
-ancestors = {a for a, in c.execute(
-    "select ancestorId from _derived_versionAncestor where versionId=?", (CURRENT,))} | {CURRENT}
-
-
-def latest(query):
-    best = {}
-    for key, version, value in c.execute(query):
-        if version in ancestors and (key not in best or order[version] > best[key][0]):
-            best[key] = (order[version], value)
-    return {k: v for k, (_, v) in best.items()}
-
-
-song_op = latest("select songId, versionId, operationId from songVersion")
-chart_op = latest("select chartId, versionId, operationId from chartVersion")
-rating = latest("select v.chartId, v.versionId, r.modeId || ':' || r.difficultyId "
-                "from chartRatingVersion v join chartRating r using(chartRatingId)")
-category = latest("select v.songId, v.versionId, k.internalTitle from songCategoryVersion v "
-                  "join songCategory s using(songCategoryId) join category k using(categoryId)")
-mode = dict(c.execute("select modeId, internalAbbreviation from mode"))
-level = dict(c.execute("select difficultyId, value from difficulty"))
-charts = collections.defaultdict(set)
-for chart_id, song_id in c.execute("select chartId, songId from chart"):
-    if chart_op.get(chart_id, 2) != 2 and chart_id in rating:
-        m, d = map(int, rating[chart_id].split(":"))
-        if mode[m] in ("S", "D") and level[d] is not None:
-            charts[song_id].add(f"{mode[m]}{level[d]}")
-
-cut = dict(c.execute("select songId, cutId from song"))
-english = dict(c.execute("select songId, internalTitle from song"))
-english.update(c.execute("select songId, title from songTitle where languageId=22"))
-# The database has two English titles for some songs and the last one wins. These picked the wrong
-# one, going by the Korean name read off a cabinet: songId -> title
-english.update({
+# The database has two English titles for some songs, and the last one is used. These would get the
+# wrong one, going by the Korean name read off a cabinet: song id -> title
+MANUAL_TITLES = {
     24: "Another Truth",        # not "Cordiality"
     44: "Extra BanYa Remix",    # not "NON STOP REMIX: Mix 9-5"
     61: "BanYa HipHop Remix",   # not "NON STOP REMIX: Mix 3-3"
     158: "Exceed2 Opening",     # not "Raw"
-})
-live = {s for s, op in song_op.items() if op != 2}
+}
+# Lines of phoenix2_zone.txt that the cabinet shows stylised: line -> song id
+MANUAL_ZONE_IDS = {"INFINITE ENERGY -Overdoze-": 1070}
 
-# artist and BPM, shown under the title on the page. Either may be "" (not in the database).
-artist = {}
-for song_id, prefix, name in c.execute("select songId, prefix, internalTitle from songArtist "
-                                       "join artist using(artistId) order by songId, sortOrder, artistId"):
-    joiner = f" {prefix.strip()} " if prefix.strip() else ", "
-    artist[song_id] = artist[song_id] + joiner + name.strip() if song_id in artist else name.strip()
-bpm_range = latest("select v.songId, v.versionId, b.songBpmId from songBpmVersion v join songBpm b using(songBpmId)")
-bpm_values = {i: (lo, hi) for i, lo, hi in c.execute("select songBpmId, bpmMin, bpmMax from songBpm")}
-
-
-def info(i):
-    lo, hi = bpm_values.get(bpm_range.get(i), (None, None))
-    bpm = "" if not lo or not hi else f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}"
-    return {"artist": artist.get(i, ""), "bpm": bpm}
+SERIES_ZONES = ["PHOENIX 2", "PHOENIX", "XX", "PRIME 2", "PRIME", "FIESTA~FIESTA 2", "NX~NXA", "1st~ZERO"]
+OUR_ZONE = "SERIES ZONE > PHOENIX 2"   # read off our own cabinet (sources/phoenix2_zone.txt)
+# category in the database -> channel. Phoenix 2 merged J-MUSIC into WORLD MUSIC.
+CATEGORY_CHANNELS = {"K-POP": "K-POP", "ORIGINAL": "ORIGINAL", "WORLD MUSIC": "WORLD MUSIC",
+                     "J-MUSIC": "WORLD MUSIC", "XROSS": "XROSS"}
+# what nav_index.json calls the channels of short cuts, remixes and full songs
+UPSTREAM_CHANNELS = {"숏컷": "SHORT CUT", "리믹스": "REMIX", "풀송": "FULL SONG"}
 
 
-def norm(s):
-    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", s).lower())
+def normalize(text):
+    """Only letters and digits, lower case, so that spelling differences do not matter."""
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", text).lower())
 
 
-titles = collections.defaultdict(set)
-for song_id, title in c.execute("select songId, title from songTitle"):
-    titles[norm(title)].add(song_id)
-for song_id, title in english.items():
-    titles[norm(title)].add(song_id)
-
-alias = n["alias"]
+def read_json(name):
+    with open(os.path.join(HERE, "sources", name), encoding="utf-8") as f:
+        return json.load(f)
 
 
-def canon(s):
-    return alias.get(s, s)
+def write_json(name, value):
+    with open(os.path.join(HERE, "data", name), "w", encoding="utf-8") as f:
+        json.dump(value, f, ensure_ascii=False, indent=1)
 
 
-series = {canon(k): v for k, v in n["series"].items()}
-channel = {canon(k): v for k, v in n["channel"].items()}
-chart_list = {canon(k): v for k, v in n["chartsOf"].items()}
-names = sorted(set(series) | set(channel) | set(chart_list))
+# ---- The database ----
+
+def read_database():
+    """What the database says about this version of the game. All by song id, except ids_by_title."""
+    path = os.path.join(HERE, "sources", DATABASE)
+    query = sqlite3.connect(f"file:{path}?mode=ro", uri=True).execute
+
+    (current,), = query("select versionId from version join mix using(mixId) "
+                        "where mix.internalTitle = ? and version.internalTitle = ?", (GAME, VERSION))
+    order = dict(query("select versionId, sortOrder from version"))
+    versions = {current} | {version for version, in query(
+        "select ancestorId from _derived_versionAncestor where versionId = ?", (current,))}
+
+    def latest(sql):
+        """The database keeps every change. From rows (id, version, value): id -> value today."""
+        newest = {}
+        for key, version, value in query(sql):
+            if version in versions and (key not in newest or order[version] > newest[key][0]):
+                newest[key] = (order[version], value)
+        return {key: value for key, (_, value) in newest.items()}
+
+    song_state = latest("select songId, versionId, operationId from songVersion")
+    chart_state = latest("select chartId, versionId, operationId from chartVersion")
+    chart_level = latest("select chartRatingVersion.chartId, versionId, "
+                         "mode.internalAbbreviation || difficulty.value "
+                         "from chartRatingVersion join chartRating using(chartRatingId) "
+                         "join mode using(modeId) join difficulty using(difficultyId)")
+    levels = collections.defaultdict(set)   # song id -> {"S12", "D20", ...}
+    for chart, song in query("select chartId, songId from chart"):
+        level = chart_level.get(chart)
+        if chart_state.get(chart, DELETED) != DELETED and level and re.fullmatch(r"[SD]\d+", level):
+            levels[song].add(level)
+
+    title = dict(query("select songId, internalTitle from song"))
+    title.update(query("select songId, title from songTitle where languageId = ?", (ENGLISH,)))
+    title.update(MANUAL_TITLES)
+    ids_by_title = collections.defaultdict(set)   # in every language
+    for song, any_title in [*query("select songId, title from songTitle"), *title.items()]:
+        ids_by_title[normalize(any_title)].add(song)
+
+    artist = {}
+    for song, prefix, name in query("select songId, prefix, internalTitle from songArtist "
+                                    "join artist using(artistId) order by songId, sortOrder, artistId"):
+        joiner = f" {prefix.strip()} " if prefix.strip() else ", "   # the prefix is "feat." and such
+        artist[song] = artist[song] + joiner + name.strip() if song in artist else name.strip()
+
+    bpm = {}
+    lowest_and_highest = {row[0]: row[1:] for row in query("select songBpmId, bpmMin, bpmMax from songBpm")}
+    bpm_ids = latest("select songBpmVersion.songId, versionId, songBpmId "
+                     "from songBpmVersion join songBpm using(songBpmId)")
+    for song, bpm_id in bpm_ids.items():
+        low, high = lowest_and_highest[bpm_id]
+        if low and high:
+            bpm[song] = f"{low:g}" if low == high else f"{low:g}-{high:g}"
+
+    return SimpleNamespace(
+        existing={song for song, state in song_state.items() if state != DELETED},
+        cut=dict(query("select songId, cutId from song")),
+        category=latest("select songCategoryVersion.songId, versionId, internalTitle "
+                        "from songCategoryVersion join songCategory using(songCategoryId) "
+                        "join category using(categoryId)"),
+        levels=levels, title=title, ids_by_title=ids_by_title, artist=artist, bpm=bpm)
 
 
-def split_cut(s):
-    m = re.search(r"\s*-\s*(SHORT CUT|FULL SONG|REMIX)\s*-\s*$", s)
-    if m:
-        return s[:m.start()], {"SHORT CUT": 1, "REMIX": 3, "FULL SONG": 4}[m[1]]
-    return s, 3 if channel.get(s, {}).get("kind") == "리믹스" else None
+# ---- Which song is it? ----
+
+def match_names(names, db, upstream_channel, upstream_levels):
+    """name in nav_index.json -> song id, for the names where that is certain."""
+
+    def split_cut(name):
+        """"X - SHORT CUT -" -> "X" and SHORT_CUT. The cut is None if the name does not tell."""
+        ending = re.search(r"\s*-\s*(SHORT CUT|FULL SONG|REMIX)\s*-\s*$", name)
+        if ending:
+            cuts = {"SHORT CUT": SHORT_CUT, "REMIX": REMIX, "FULL SONG": FULL_SONG}
+            return name[:ending.start()], cuts[ending[1]]
+        in_remix = upstream_channel.get(name, {}).get("kind") == "리믹스"
+        return name, REMIX if in_remix else None
+
+    ids = {name: song for name, song in MANUAL_IDS.items() if name in names}
+
+    # by title
+    for name in names:
+        if name in ids:
+            continue
+        base, cut = split_cut(name)
+        found = db.ids_by_title.get(normalize(name)) or db.ids_by_title.get(normalize(base)) or set()
+        found = found & db.existing
+        if cut:
+            found = {song for song in found if db.cut[song] == cut}
+        else:
+            found = {song for song in found if db.cut[song] == ARCADE} or found
+        if len(found) == 1:
+            ids[name] = found.pop()
+
+    # the rest by difficulty levels, if exactly one song has the same ones
+    def top_levels_as_one(level):
+        """Upstream does not tell S25 and up apart, nor D27 and up."""
+        return level[0] + str(min(int(level[1:]), {"S": 25, "D": 27}[level[0]]))
+
+    def same_levels(name, song):
+        theirs = {top_levels_as_one(level) for level in upstream_levels[name] if level[0] in "SD"}
+        return theirs and theirs == {top_levels_as_one(level) for level in db.levels[song]}
+
+    left = db.existing - set(ids.values())
+    by_levels = {}
+    for name in names:
+        if name in ids or name not in upstream_levels:
+            continue
+        cut = split_cut(name)[1]
+        found = [song for song in left if (not cut or db.cut[song] == cut) and same_levels(name, song)]
+        if len(found) == 1:
+            by_levels[name] = found[0]
+    claims = collections.Counter(by_levels.values())
+    ids.update({name: song for name, song in by_levels.items() if claims[song] == 1})
+    return ids
 
 
-def fold(lv):  # upstream lumps the top levels together: S25+ and D27+
-    return lv[0] + str(min(int(lv[1:]), {"S": 25, "D": 27}[lv[0]]))
+def read_our_zone(db):
+    """The song ids of sources/phoenix2_zone.txt, in cabinet order."""
+    with open(os.path.join(HERE, "sources", "phoenix2_zone.txt"), encoding="utf-8") as f:
+        lines = [line for line in f.read().splitlines() if line.strip()]
+    zone = []
+    for line in lines:
+        found = {song for song in db.ids_by_title.get(normalize(line), ()) if db.cut[song] == ARCADE}
+        if line in MANUAL_ZONE_IDS:
+            found = {MANUAL_ZONE_IDS[line]}
+        assert len(found) == 1, f"{line!r} matches {len(found)} songs, add it to MANUAL_ZONE_IDS"
+        zone += found
+    assert len(zone) == len(set(zone)), "a song is in phoenix2_zone.txt twice"
+    return zone
 
 
-def their_charts(s):
-    return {fold(x) for x in chart_list.get(s, []) if x[0] in "SD"}
+# ---- Where is it? ----
+
+def main():
+    db = read_database()
+    nav = read_json("nav_index.json")
+
+    def by_current_name(table):
+        return {nav["alias"].get(name, name): value for name, value in table.items()}
+
+    in_series = by_current_name(nav["series"])      # its place in SERIES ZONE
+    in_channel = by_current_name(nav["channel"])    # its place in SHORT CUT, REMIX or FULL SONG
+    levels = by_current_name(nav["chartsOf"])
+    names = sorted({*in_series, *in_channel, *levels})
+    ids = match_names(names, db, in_channel, levels)
+
+    songs = []   # what goes into songs.json
+    by_id = {}   # song id -> the same entries
+
+    def add_song(song_id, korean):
+        song = {"title": db.title.get(song_id, korean).strip(), "korean": korean, "where": [],
+                "artist": db.artist.get(song_id, ""), "bpm": db.bpm.get(song_id, "")}
+        songs.append(song)
+        if song_id is not None:
+            by_id[song_id] = song
+
+    def add_place(song, channel, position, total, source):
+        song["where"].append({"channel": channel, "position": position, "of": total, "source": source})
+
+    # SERIES ZONE, SHORT CUT, REMIX and FULL SONG: from upstream, except the zone we have read ourselves
+    no_id = []
+    for name in names:
+        if name not in in_series and name not in in_channel:
+            continue   # not on a Phoenix 2 cabinet
+        add_song(ids.get(name), name)
+        if name not in ids:
+            no_id.append(name)
+        if name in in_series:
+            zone = in_series[name]["zone"]
+            channel = f"SERIES ZONE > {zone}"
+            if channel != OUR_ZONE:
+                add_place(songs[-1], channel, in_series[name]["pos"]["all"], nav["seriesTotals"][zone]["all"],
+                          "observed")
+        if name in in_channel:
+            place = in_channel[name]
+            add_place(songs[-1], UPSTREAM_CHANNELS[place["kind"]], place["pos"], place["total"], "observed")
+
+    our_zone = read_our_zone(db)
+    for position, song_id in enumerate(our_zone, 1):
+        if song_id not in by_id:
+            add_song(song_id, None)
+        add_place(by_id[song_id], OUR_ZONE, position, len(our_zone), "observed on our cabinet")
+
+    # K-POP, ORIGINAL, WORLD MUSIC and XROSS: the songs of that category in the order of SERIES ZONE,
+    # newest zone first. All we have seen agrees with this, except ORIGINAL (see docs/data.md).
+    in_zone_order = sorted(
+        (SERIES_ZONES.index(place["channel"].removeprefix("SERIES ZONE > ")), place["position"], song_id)
+        for song_id, song in by_id.items() for place in song["where"]
+        if place["channel"].startswith("SERIES ZONE > "))
+    for channel in sorted(set(CATEGORY_CHANNELS.values())):
+        listed = [song_id for _, _, song_id in in_zone_order
+                  if db.cut[song_id] == ARCADE and CATEGORY_CHANNELS.get(db.category.get(song_id)) == channel]
+        source = "computed, may be off by 1" if channel == "ORIGINAL" else "computed"
+        for position, song_id in enumerate(listed, 1):
+            add_place(by_id[song_id], channel, position, len(listed), source)
+
+    # NEW TUNES: upstream it had the same songs in the same order as the PHOENIX 2 zone
+    for position, song_id in enumerate(our_zone, 1):
+        add_place(by_id[song_id], "NEW TUNES", position, len(our_zone), "assumed same as PHOENIX 2 zone")
+
+    songs = sorted((song for song in songs if song["where"]), key=lambda song: song["title"].lower())
+    write_json("songs.json", songs)
+    print(f"{len(songs)} songs written, {len(no_id)} without English title: {no_id}")
+
+    # RISE VOL.1 belongs to the player's account and we have not seen it, so these songs are not in
+    # songs.json, which describes an account without RISE. The order by song id is a guess.
+    rise = sorted(song for song in db.existing if db.category.get(song) == "RISE")
+    assert all(db.cut[song] == ARCADE for song in rise)
+    write_json("rise.json", [{"title": db.title[song].strip(), "artist": db.artist.get(song, ""),
+                              "bpm": db.bpm.get(song, "")} for song in rise])
+    print(f"{len(rise)} RISE songs written to data/rise.json")
 
 
-ids = {k: v for k, v in MANUAL.items() if k in names}
-for s in names:
-    if s in ids:
-        continue
-    base, kind = split_cut(s)
-    hits = (titles.get(norm(s)) or titles.get(norm(base)) or set()) & live
-    hits = {i for i in hits if cut[i] == kind} if kind else ({i for i in hits if cut[i] == 2} or hits)
-    if len(hits) == 1:
-        ids[s] = hits.pop()
-
-# Remaining names: match on an identical, unique set of difficulty levels.
-used = set(ids.values())
-exact = {}
-for s in names:
-    if s in ids or not their_charts(s):
-        continue
-    kind = split_cut(s)[1]
-    found = [i for i in live - used
-             if (not kind or cut[i] == kind) and {fold(x) for x in charts[i]} == their_charts(s)]
-    if len(found) == 1:
-        exact[s] = found[0]
-claims = collections.Counter(exact.values())
-ids.update({s: i for s, i in exact.items() if claims[i] == 1})
-
-TILE = {"K-POP": "K-POP", "ORIGINAL": "ORIGINAL", "WORLD MUSIC": "WORLD MUSIC",
-        "J-MUSIC": "WORLD MUSIC", "XROSS": "XROSS"}  # Phoenix 2 merged J-Music into World Music
-ZONES = ["PHOENIX 2", "PHOENIX", "XX", "PRIME 2", "PRIME", "FIESTA~FIESTA 2", "NX~NXA", "1st~ZERO"]
-KIND = {"숏컷": "SHORT CUT", "리믹스": "REMIX", "풀송": "FULL SONG"}
-
-songs, unmatched = [], []
-for s in names:
-    if s not in series and s not in channel:
-        continue  # not on the Phoenix 2 cabinet
-    i = ids.get(s)
-    if i is None:
-        unmatched.append(s)
-    song = {"title": english.get(i, s).strip(), "korean": s, "where": []}
-    if s in series:
-        z = series[s]["zone"]
-        song["where"].append({"channel": f"SERIES ZONE > {z}", "position": series[s]["pos"]["all"],
-                              "of": n["seriesTotals"][z]["all"], "source": "observed"})
-    if s in channel:
-        e = channel[s]
-        song["where"].append({"channel": KIND[e["kind"]], "position": e["pos"], "of": e["total"],
-                              "source": "observed"})
-    song["_id"] = i
-    song["_cut"] = cut.get(i)
-    songs.append(song)
-
-# ---- Phoenix 2 series zone as read off our own cabinet (sources/phoenix2_zone.txt) ----
-ZONE_IDS = {"INFINITE ENERGY -Overdoze-": 1070}  # shown stylised on screen
-by_id = {s["_id"]: s for s in songs if s["_id"] is not None}
-zone = []
-for line in open("sources/phoenix2_zone.txt", encoding="utf-8").read().splitlines():
-    if not line.strip():
-        continue
-    found = ZONE_IDS.get(line) or next(iter(
-        {i for i in titles.get(norm(line), ()) if cut[i] == 2}), None)
-    assert found, f"no database match for {line!r}"
-    zone.append(found)
-assert len(zone) == len(set(zone)) == 48
-
-old_zone = {s["_id"] for s in songs if any(w["channel"] == "SERIES ZONE > PHOENIX 2" for w in s["where"])}
-for song in songs:
-    song["where"] = [w for w in song["where"] if w["channel"] != "SERIES ZONE > PHOENIX 2"]
-for i in zone:
-    if i not in by_id:
-        by_id[i] = {"title": english[i].strip(), "korean": None, "where": [], "_id": i, "_cut": cut[i]}
-        songs.append(by_id[i])
-    by_id[i]["where"].append({"channel": "SERIES ZONE > PHOENIX 2", "position": zone.index(i) + 1,
-                              "of": len(zone), "source": "observed on our cabinet"})
-removed = sorted(old_zone - set(zone))
-print("in old PHOENIX 2 zone but not on our cabinet:", [by_id[i]["title"] for i in removed])
-for i in removed:
-    by_id[i]["where"] = []  # nothing known to put them anywhere else
-
-zone_pos = {}  # songId -> (version index, position) in its series zone
-for song in songs:
-    for w in song["where"]:
-        if w["channel"].startswith("SERIES ZONE > ") and song["_id"] is not None:
-            zone_pos[song["_id"]] = (ZONES.index(w["channel"].split("> ")[1]), w["position"])
-
-
-def tile_of(i):
-    return TILE.get(category.get(i))
-
-
-CATS = ["K-POP", "ORIGINAL", "WORLD MUSIC", "XROSS"]
-
-
-def sort_key(i):
-    return (CATS.index(tile_of(i)), *zone_pos[i])
-
-
-# Category channels: series zones filtered by category, newest version first.
-# Everything on screen so far agrees with this, except ORIGINAL (see docs/data.md).
-for tile in CATS:
-    ids_in = sorted((i for i in zone_pos if cut[i] == 2 and tile_of(i) == tile),
-                    key=sort_key)
-    for pos, i in enumerate(ids_in, 1):
-        song = by_id[i]
-        song["where"].append({"channel": tile, "position": pos, "of": len(ids_in),
-                              "source": "computed" if tile != "ORIGINAL" else "computed, may be off by 1"})
-
-# NEW TUNES had exactly the same songs in the same order as the PHOENIX 2 zone upstream.
-for pos, i in enumerate(zone, 1):
-    by_id[i]["where"].append({"channel": "NEW TUNES", "position": pos, "of": len(zone),
-                              "source": "assumed same as PHOENIX 2 zone"})
-
-for song in songs:
-    song.update(info(song["_id"]))
-    del song["_id"], song["_cut"]
-songs = [s for s in songs if s["where"]]
-songs.sort(key=lambda x: x["title"].lower())
-json.dump(songs, open("data/songs.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"{len(songs)} songs written, {len(unmatched)} without English title: {unmatched}")
-
-# ---- RISE Vol.1 (data/rise.json) ----
-# RISE Vol.1 belongs to the player's account, and the account we filmed with has none, so none of
-# these has been seen. They are kept out of songs.json (which describes an account without RISE).
-# Sorted by song id, which is a guess at their order. build_web.py lists them as the RISE VOL.1 channel.
-rise = sorted(i for i, k in category.items() if k == "RISE" and i in live)
-assert all(cut[i] == 2 for i in rise)
-json.dump([{"title": english[i].strip(), **info(i)} for i in rise],
-          open("data/rise.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print(f"{len(rise)} RISE songs written to data/rise.json")
+if __name__ == "__main__":
+    main()
