@@ -5,13 +5,11 @@
 
   const RESULT_LIMIT = 12;
   const IDLE_LIMIT = 30 * 60000;   // after this long without use a new credit starts
-  const TYPE_LABEL = { normal: "", short: " (short cut)", remix: " (remix)", full: " (full song)" };
   const HEART = '<path d="M12 21 3 12C0 9 1 3 6.5 3c2.5 0 4.5 1.5 5.5 3.5C13 4.5 15 3 17.5 3 23 3 24 9 21 12z"/>';
 
   const newCredit = () => ({ ...START, hearts: MAX_HEARTS });
 
-  let data, types, normalizedTitles;
-  let listing;                                  // cabinetListing() for the current hearts and RISE switch
+  let data, types, normalizedTitles;   // set once data.json is there
   let hasRise = load("psf-rise", false);
   // where the player is: { channel, position, song (id), hearts, time (when saved) }
   let cursor = load("psf", newCredit());
@@ -25,37 +23,32 @@
   }
 
   const playable = id => SONG_TYPES[types[id]].cost <= cursor.hearts;
-  const songName = id => data.titles[id] + TYPE_LABEL[types[id]];
+  function songName(id) {
+    const { channel } = SONG_TYPES[types[id]];
+    return data.titles[id] + (channel ? ` (${channel.toLowerCase()})` : "");
+  }
   const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const songInfo = id => [data.artists[id], data.bpms[id] && data.bpms[id] + " BPM"].filter(Boolean).map(text => `<div>${escapeHtml(text)}</div>`).join("");
 
-  // Keep a cursor on the same song when what is listed changes. If the song is gone the cabinet
-  // starts over: NEW TUNES, else the first tile left.
-  function follow(at, listing) {
-    const row = listing.channels[at.channel];
-    let index = -1;
-    if (row) {
-      if (at.song !== undefined) index = row.indexOf(at.song);
-      else if (at.position <= row.length) index = at.position - 1;
-    }
-    if (index >= 0) return { ...at, position: index + 1 };
-    const order = channel => listing.tiles.indexOf(splitChannel(channel).tile);
-    const channel = listing.channels[START.channel] ? START.channel : Object.keys(listing.channels).sort((a, b) => order(a) - order(b))[0];
-    return channel ? { channel, position: 1, hearts: at.hearts } : at;
-  }
+  const listingFor = hearts => cabinetListing(data, hasRise, hearts, types);
 
-  // call after hearts or the RISE switch change
-  function refresh() {
-    listing = cabinetListing(data, hasRise, cursor.hearts, types);
-    cursor = follow(cursor, listing);
-    if (trip && trip.from) trip.from = follow(trip.from, cabinetListing(data, hasRise, trip.from.hearts, types));
+  // The hearts or the RISE switch may have changed what is listed: find the cursor's song again. If it
+  // is gone the cabinet goes to NEW TUNES, or to SHORT CUT if that is all there is.
+  function relocate(old) {
+    const { channels } = listingFor(old.hearts);
+    const songs = channels[old.channel] || [];
+    // a new credit has no song yet, only a position
+    const song = old.song === undefined ? songs[old.position - 1] : old.song;
+    if (songs.includes(song)) return { ...old, song, position: songs.indexOf(song) + 1 };
+    const channel = [START.channel, "SHORT CUT"].find(name => channels[name]);
+    return channel ? { channel, position: 1, song: channels[channel][0], hearts: old.hearts } : old;
   }
 
   // call after any change to cursor, trip or hasRise
   function update() {
-    refresh();
+    cursor = relocate(cursor);
     cursor.time = Date.now();
-    cursor.song = (listing.channels[cursor.channel] || [])[cursor.position - 1];
+    if (trip && trip.from) trip.from = relocate(trip.from);
     store("psf", cursor);
     store("psf-trip", trip);
     renderResults();
@@ -111,7 +104,7 @@
   // routes to the song on screen, best first, and what was listed when setting off
   function tripRoutes() {
     const from = trip.from || cursor;
-    const listing = cabinetListing(data, hasRise, from.hearts, types);
+    const listing = listingFor(from.hearts);
     return { from, channels: listing.channels, options: routes(from, listing.places[trip.song], listing) };
   }
 
