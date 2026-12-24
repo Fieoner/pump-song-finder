@@ -2,7 +2,7 @@
 
 `data/songs.json` has every song with its title, artist, BPM and where it is listed (`channel`,
 `position`, `of`, `source`), for an account without RISE. `data/rise.json` has the RISE Vol.1 songs.
-`build_web.py` turns both into `web/songs.json`, which is not committed.
+`build_web.py` turns both into `web/data.json`, which is not committed.
 
 ## Rebuild it
 

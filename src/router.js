@@ -78,13 +78,13 @@ function route(from, to, listing) {
   return { to, cost, steps };
 }
 
-// Every route to a song, best first. `places` is where it is listed: [{ channel, position, trust }].
-// A less trusted channel counts as one or two presses more (see build_web.py).
+// Every route to a song, best first. `places` is where it is listed: [{ channel, position, doubt }].
+// Doubt about the channel's order counts as that many presses more (see build_web.py).
 function routes(from, places, listing) {
   return places
     .map(place => {
       const found = route(from, place, listing);
-      return { ...found, score: found.cost + place.trust };
+      return { ...found, score: found.cost + place.doubt };
     })
     .sort((a, b) => a.score - b.score || a.cost - b.cost);
 }
@@ -109,28 +109,28 @@ function search(folded, query, limit) {
 
 // song type of every song, from the channels it is listed in
 function songTypes(data) {
-  const types = data.t.map(() => "normal");
+  const types = data.titles.map(() => "normal");
   const channelType = { "SHORT CUT": "short", "REMIX": "remix", "FULL SONG": "full" };
-  for (const [channel, , ids] of data.c)
-    if (channelType[channel]) ids.forEach(id => types[id] = channelType[channel]);
+  for (const { name, songs } of data.channels)
+    if (channelType[name]) songs.forEach(id => types[id] = channelType[name]);
   return types;
 }
 
 // What the cabinet lists. `data` is songs.json (format in build_web.py).
-// - RISE songs (ids >= data.r) are only there with riseOn.
+// - RISE songs (ids from data.firstRiseId on) are only there with riseOn.
 // - Songs costing more than the hearts left are not listed, and a channel or tile with nothing
 //   left disappears. With 1 heart or less only SHORT CUT is left.
 // - Positions are counted over what remains.
 function view(data, riseOn, hearts, types) {
   const rows = {};                       // channel -> song ids, in cabinet order
-  const places = data.t.map(() => []);   // song id -> [{ channel, position, trust }]
-  const listed = id => (riseOn || id < data.r) && COST[types[id]].cost <= hearts;
-  for (const [channel, trust, ids] of data.c) {
+  const places = data.titles.map(() => []);   // song id -> [{ channel, position, doubt }]
+  const listed = id => (riseOn || id < data.firstRiseId) && COST[types[id]].cost <= hearts;
+  for (const { name: channel, doubt, songs } of data.channels) {
     if (hearts <= 1 && channel !== "SHORT CUT") continue;
-    const row = ids.filter(listed);
+    const row = songs.filter(listed);
     if (!row.length) continue;
     rows[channel] = row;
-    row.forEach((id, i) => places[id].push({ channel, position: i + 1, trust }));
+    row.forEach((id, i) => places[id].push({ channel, position: i + 1, doubt }));
   }
   const zones = SERIES.filter(zone => rows[`SERIES ZONE > ${zone}`]);
   const tilesWithSongs = new Set(Object.keys(rows).map(channel => parse(channel).tile));

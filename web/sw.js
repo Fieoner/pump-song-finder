@@ -4,7 +4,7 @@ const CACHE = "psf2";
 addEventListener("install", event => {
   skipWaiting();
   // "reload" skips the browser's HTTP cache, so the page and the data are from the same deploy
-  const files = ["./", "songs.json"].map(url => new Request(url, { cache: "reload" }));
+  const files = ["./", "data.json"].map(url => new Request(url, { cache: "reload" }));
   event.waitUntil(caches.open(CACHE).then(cache => {
     // the phone background; not waited for, the page works without it
     cache.add("bg.avif").catch(() => {});

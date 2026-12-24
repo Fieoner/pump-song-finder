@@ -25,9 +25,9 @@
   }
 
   const playable = id => COST[types[id]].cost <= cursor.hearts;
-  const songName = id => data.t[id] + TYPE_LABEL[types[id]];
+  const songName = id => data.titles[id] + TYPE_LABEL[types[id]];
   const escapeHtml = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const songInfo = id => [data.a[id], data.b[id] && data.b[id] + " BPM"].filter(Boolean).map(text => `<div>${escapeHtml(text)}</div>`).join("");
+  const songInfo = id => [data.artists[id], data.bpms[id] && data.bpms[id] + " BPM"].filter(Boolean).map(text => `<div>${escapeHtml(text)}</div>`).join("");
 
   // Keep a cursor on the same song when what is listed changes. If the song is gone the cabinet
   // starts over: NEW TUNES, else the first tile left.
@@ -86,7 +86,7 @@
       results.innerHTML = '<li class="warning">No hearts left. The next song starts a new credit.</li>';
       return;
     }
-    const found = search(riseOn ? folded : folded.slice(0, data.r), query, 60);
+    const found = search(riseOn ? folded : folded.slice(0, data.firstRiseId), query, 60);
     // playable songs first
     const ids = found.filter(playable).concat(found.filter(id => !playable(id))).slice(0, RESULT_LIMIT);
     results.innerHTML = query && !ids.length ? '<li class="muted">No match</li>' : "";
@@ -236,7 +236,7 @@
   $("rise").onchange = event => {
     riseOn = event.target.checked;
     store("psf-rise", riseOn);
-    if (trip && !riseOn && trip.song >= data.r) trip = null;   // the song on screen is a RISE one
+    if (trip && !riseOn && trip.song >= data.firstRiseId) trip = null;   // the song on screen is a RISE one
     update();
   };
 
@@ -284,7 +284,7 @@
   try {
     data = await DATA;
     types = songTypes(data);
-    folded = data.t.map(fold);
+    folded = data.titles.map(fold);
     update();
     // tapped or typed while loading
     if (document.activeElement === searchBox) play();

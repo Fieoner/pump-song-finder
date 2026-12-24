@@ -5,7 +5,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 // src/router.js is a plain script for the page, so it exports nothing: run it and return its functions
 const R = new Function(read("src/router.js") + "; return { route, routes, search, fold, ring, heartsAfter, view, songTypes }")();
 
-const data = JSON.parse(read("web/songs.json"));
+const data = JSON.parse(read("web/data.json"));
 const songs = JSON.parse(read("data/songs.json"));
 const rise = JSON.parse(read("data/rise.json"));
 const types = R.songTypes(data);
@@ -53,20 +53,20 @@ assert.strictEqual(cost(at("SERIES ZONE > XX", 5), at("SERIES ZONE > PRIME", 1))
 assert.strictEqual(cost(at("SERIES ZONE > XX", 5), at("SERIES ZONE > XX", 9)), 4);
 console.log("router ok");
 
-// ranking: presses plus a penalty for less trusted channels
-const places = [{ ...at("NEW TUNES", 3), trust: 1 }, { ...at("SERIES ZONE > PHOENIX 2", 1), trust: 0 }];
+// ranking: presses plus the doubt about the channel's order
+const places = [{ ...at("NEW TUNES", 3), doubt: 1 }, { ...at("SERIES ZONE > PHOENIX 2", 1), doubt: 0 }];
 assert.strictEqual(R.routes(start, places, full)[0].to.channel, "NEW TUNES");   // 2 presses vs about 8
-const close = [{ ...at("ORIGINAL", 1), trust: 2 }, { ...at("K-POP", 1), trust: 1 }];
+const close = [{ ...at("ORIGINAL", 1), doubt: 2 }, { ...at("K-POP", 1), doubt: 1 }];
 assert.strictEqual(R.routes(start, close, full)[0].to.channel, "K-POP");
 console.log("ranking ok");
 
 // search: titles starting with the query first, case, punctuation and spaces ignored, limited
-const folded = data.t.map(R.fold);
-assert.ok(data.t[R.search(folded, "BAD apple", 12)[0]].startsWith("Bad Apple"));
+const folded = data.titles.map(R.fold);
+assert.ok(data.titles[R.search(folded, "BAD apple", 12)[0]].startsWith("Bad Apple"));
 assert.ok(R.search(folded, "ru", 5).length <= 5);
 assert.deepStrictEqual(R.search(folded, "", 5), []);
 for (const [query, title] of [["friend", "F(R)IEND"], ["f(r)iend", "F(R)IEND"], ["eon", "E.O.N"], ["e.o.n", "E.O.N"], ["x rave", "X-Rave"], ["xrave", "X-Rave"], ["†doof", "†DOOF†SENC†"]])
-  assert.strictEqual(data.t[R.search(folded, query, 12)[0]], title, query);
+  assert.strictEqual(data.titles[R.search(folded, query, 12)[0]], title, query);
 console.log("search ok");
 
 // hearts: the refund is only paid if not at 0
@@ -80,12 +80,12 @@ assert.strictEqual(R.heartsAfter(5, "short"), 4);
 console.log("hearts ok");
 
 // without RISE every song is listed exactly where data/songs.json says, RISE shown or not
-assert.strictEqual(data.r, songs.length);
-assert.strictEqual(data.t.length, songs.length + rise.length);
+assert.strictEqual(data.firstRiseId, songs.length);
+assert.strictEqual(data.titles.length, songs.length + rise.length);
 const every = songs.concat(rise);
-assert.deepStrictEqual(data.t, every.map(s => s.title));
-assert.deepStrictEqual(data.a, every.map(s => s.artist));
-assert.deepStrictEqual(data.b, every.map(s => s.bpm));
+assert.deepStrictEqual(data.titles, every.map(s => s.title));
+assert.deepStrictEqual(data.artists, every.map(s => s.artist));
+assert.deepStrictEqual(data.bpms, every.map(s => s.bpm));
 const key = p => `${p.channel}|${p.position}`;
 songs.forEach((song, id) => {
   const want = song.where.map(key).sort();
@@ -95,15 +95,15 @@ songs.forEach((song, id) => {
 });
 // RISE songs: hidden without RISE, else only in RISE VOL.1
 assert.ok(!full.rows["RISE VOL.1"] && fullRise.rows["RISE VOL.1"].length === rise.length);
-for (let id = data.r; id < data.t.length; id++) {
+for (let id = data.firstRiseId; id < data.titles.length; id++) {
   assert.deepStrictEqual(full.places[id], []);
   assert.deepStrictEqual(fullRise.places[id].map(p => p.channel), ["RISE VOL.1"]);
 }
 console.log("RISE ok");
 
 // every song can be routed to
-data.t.forEach((title, id) => {
-  const listing = id < data.r ? full : fullRise;
+data.titles.forEach((title, id) => {
+  const listing = id < data.firstRiseId ? full : fullRise;
   assert.ok(listing.places[id].length, title);
   R.routes(start, listing.places[id], listing).forEach(r => assert.ok(Number.isFinite(r.cost), title));
 });
@@ -120,12 +120,12 @@ assert.deepStrictEqual(without(1).tiles, ["SHORT CUT"]);
 assert.deepStrictEqual(channels(without(0)), []);
 for (const hearts of [3, 2, 1]) {
   const listing = without(hearts);
-  for (const [channel, , ids] of data.c) {
+  for (const { name: channel, songs: ids } of data.channels) {
     if (!listing.rows[channel]) continue;
-    assert.deepStrictEqual(listing.rows[channel], ids.filter(id => id < data.r && need[types[id]] <= hearts), `${channel} at ${hearts} hearts`);
+    assert.deepStrictEqual(listing.rows[channel], ids.filter(id => id < data.firstRiseId && need[types[id]] <= hearts), `${channel} at ${hearts} hearts`);
   }
-  for (let id = 0; id < data.r; id++)
-    if (need[types[id]] > hearts) assert.deepStrictEqual(listing.places[id], [], `${data.t[id]} at ${hearts} hearts`);
+  for (let id = 0; id < data.firstRiseId; id++)
+    if (need[types[id]] > hearts) assert.deepStrictEqual(listing.places[id], [], `${data.titles[id]} at ${hearts} hearts`);
 }
 // tiles without songs stay from 2 hearts up, emptied tiles go
 const two = without(2);

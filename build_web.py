@@ -4,19 +4,20 @@
 web/index.html: src/index.html with the CSS and JS files it names in {{ }} put in place, so that a
 phone gets the whole page in one request.
 
-web/songs.json: the songs and channels, from data/:
+web/data.json: the songs and channels, from data/. If you change its format, give the file a new name
+too: for one visit a phone can have the old page with the new file, or the other way round.
 
-{"t": [title, ...],       one entry per song, index = song id
- "a": [artist, ...],      same index as "t"; "" if unknown
- "b": [bpm, ...],         same
- "r": first RISE song id, ids >= r are RISE Vol.1 songs, listed only in RISE VOL.1
- "c": [[channel, trust, [song id, ...]], ...]}   list index + 1 = position on the cabinet
+{"titles": [...],     one per song, index = song id
+ "artists": [...],    same order; "" if unknown
+ "bpms": [...],       same
+ "firstRiseId": n,    songs from this id on are RISE Vol.1 songs, listed only in RISE VOL.1
+ "channels": [{"name", "doubt", "songs": [song id, ...]}, ...]}    in the order of the cabinet
 
-trust says how sure we are of a channel's order, lower is better:
+doubt says how unsure we are of a channel's order:
   0 read off a cabinet or upstream
   1 song count checked on our cabinet, order computed
   2 computed and may be off by 1, or guessed (RISE VOL.1)
-The page only uses it to rank routes; it is not shown.
+The page only uses it to choose between routes; it is not shown.
 """
 import gzip
 import json
@@ -27,7 +28,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # the `source` values in data/songs.json
-TRUST = {
+DOUBT = {
     "observed": 0,
     "observed on our cabinet": 0,
     "assumed same as PHOENIX 2 zone": 1,
@@ -54,42 +55,41 @@ def build_page():
     return re.sub(r"\{\{ (\S+) \}\}\n", lambda match: read("src", match[1]), read("src", "index.html"))
 
 
-def build_songs():
+def build_data():
     songs = json.loads(read("data", "songs.json"))
     rise = json.loads(read("data", "rise.json"))
 
-    channels = {}  # name -> {"total": n, "songs": {position: song id}, "trust": tier}
+    channels = {}  # name -> {"total": n, "songs": {position: song id}, "doubt": n}
     for song_id, song in enumerate(songs):
         for where in song["where"]:
             name, position = where["channel"], where["position"]
-            channel = channels.setdefault(name, {"total": where["of"], "songs": {}, "trust": 0})
+            channel = channels.setdefault(name, {"total": where["of"], "songs": {}, "doubt": 0})
             if channel["total"] != where["of"] or position in channel["songs"]:
                 sys.exit(f"inconsistent {name} at {position}")
-            if where["source"] not in TRUST:
+            if where["source"] not in DOUBT:
                 sys.exit(f"unknown source {where['source']!r} in {name}")
             channel["songs"][position] = song_id
-            channel["trust"] = max(channel["trust"], TRUST[where["source"]])
-    rows = []
+            channel["doubt"] = max(channel["doubt"], DOUBT[where["source"]])
+    listed = []
     for name, channel in sorted(channels.items()):
-        row = []
         for position in range(1, channel["total"] + 1):
             if position not in channel["songs"]:
                 sys.exit(f"gap in {name} at {position}")
-            row.append(channel["songs"][position])
-        rows.append([name, channel["trust"], row])
-    rows.append(["RISE VOL.1", 2, list(range(len(songs), len(songs) + len(rise)))])
-
+        in_order = [song_id for _, song_id in sorted(channel["songs"].items())]
+        listed.append({"name": name, "doubt": channel["doubt"], "songs": in_order})
     every = songs + rise
+    listed.append({"name": "RISE VOL.1", "doubt": 2, "songs": list(range(len(songs), len(every)))})
+
     data = {
-        "t": [s["title"] for s in every],
-        "a": [s["artist"] for s in every],
-        "b": [s["bpm"] for s in every],
-        "r": len(songs),
-        "c": rows,
+        "titles": [song["title"] for song in every],
+        "artists": [song["artist"] for song in every],
+        "bpms": [song["bpm"] for song in every],
+        "firstRiseId": len(songs),
+        "channels": listed,
     }
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 if __name__ == "__main__":
-    total = write("index.html", build_page()) + write("songs.json", build_songs())
+    total = write("index.html", build_page()) + write("data.json", build_data())
     print(f"together {total}")

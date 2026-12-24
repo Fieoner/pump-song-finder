@@ -17,12 +17,12 @@ const server = http.createServer((request, response) => {
 });
 
 // the last song of each channel that a search for its title finds alone
-const data = JSON.parse(fs.readFileSync(path.join(WEB, "songs.json")));
+const data = JSON.parse(fs.readFileSync(path.join(WEB, "data.json")));
 const fold = text => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "");
-const folded = data.t.map(fold);
+const folded = data.titles.map(fold);
 const alone = id => folded[id] && folded.filter(title => title.includes(folded[id])).length === 1;
-const picks = data.c.map(([, , ids]) => [...ids].reverse().find(alone)).filter(id => id !== undefined);
-picks.push(data.t.findIndex(title => title.includes("<")));   // must not be read as HTML
+const picks = data.channels.map(({ songs }) => [...songs].reverse().find(alone)).filter(id => id !== undefined);
+picks.push(data.titles.findIndex(title => title.includes("<")));   // must not be read as HTML
 
 // runs in the page
 function problems() {
@@ -66,17 +66,17 @@ async function check(browser, url, width, look) {
   let found = 0;
   for (const id of picks) {
     await page.click("#new-credit");
-    await page.fill("#search", data.t[id]);
+    await page.fill("#search", data.titles[id]);
     await page.press("#search", "Enter");
     await page.waitForSelector("#route .target");
     const title = await page.textContent("#route h2");
-    if (!title.startsWith(data.t[id])) {
+    if (!title.startsWith(data.titles[id])) {
       found++;
-      console.log(`${look} ${width}px, ${data.t[id]}: the title reads "${title}"`);
+      console.log(`${look} ${width}px, ${data.titles[id]}: the title reads "${title}"`);
     }
     for (const problem of new Set(await page.evaluate(problems))) {
       found++;
-      console.log(`${look} ${width}px, ${data.t[id]}: ${problem}`);
+      console.log(`${look} ${width}px, ${data.titles[id]}: ${problem}`);
     }
   }
   if (shots) {
