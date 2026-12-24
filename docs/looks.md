@@ -7,8 +7,7 @@ option: the "Classic look" switch in the options.
 
 Same HTML, same script. The CSS is in three files:
 
-1. `src/shared.css`, for both looks: what has nothing to do with taste, and the song at the top of the
-   route.
+1. `src/shared.css`: what has nothing to do with taste, and the song at the top of the route.
 2. `src/aero.css`
 3. `src/classic.css`
 
@@ -18,11 +17,11 @@ One of the last two is always off, with `media="not all"`. `setLook()`, in the `
 
 What to know before changing something:
 
-- Anything new on screen has to be styled and checked in both looks. `test/layout_check.js` runs in
-  both.
-- Aero draws things that classic writes. The words ("song", "From", "back to") are in the HTML as
-  `.sr`: Aero hides them from sight but not from screen readers, classic shows them. The signs in
-  classic (">", "×", "or") are `::before` content.
+- CSS and inline SVG only; Aero's photo is the only image. No `backdrop-filter`, it is slow on cheap
+  phones. Only classic has a dark mode.
+- Aero draws things that classic writes. The words ("song", "From", "back to") are in the page as
+  `.classic-text`: classic shows them, Aero keeps them for screen readers only. The signs in classic
+  (">", "×", "·") are `::before` content.
 - `theme-color` is only on for Aero. In classic the browser picks, to suit light and dark.
 - Classic never uses the photo, but `web/sw.js` still downloads the phone one on install, so that
   switching to Aero works offline.
@@ -39,18 +38,18 @@ What to know before changing something:
 
 ## Aero: what the owner settled on
 
-A steel unit, like an old media player skin: title piece, textbox, one blue screen, a strip with
-New credit / hearts / + over −, and a drawer that opens downwards out of the bottom.
+A steel panel, like an old media player skin: title bar, search box, one blue screen, a strip with
+New credit / hearts / + over −, and the options in a drawer that opens downwards out of the bottom.
 
-- The screen is dark blue glass over the background photo (on a phone the unit covers the rest of
+- The screen is dark blue glass over the background photo (on a phone the panel covers the rest of
   the photo). `--tint` is multiplied with it, so text keeps a contrast of at least 4.5.
 - Only the bar that says where the song is (`.target`) is bright and boxed. The steps below are icon and
   text with no box: with boxes they were "ridiculously heavy".
 - Yellow octagon = press the centre. Tiles = back at that menu. CD = song position.
-- What belongs to the screen looks like the screen (blue glass), what is on the unit like metal.
-- All corner radii come from `--r`. Not fully round ends.
+- What belongs to the screen looks like the screen (blue glass), what is on the panel like metal.
+- All corner radii come from `--radius`. Not fully round ends.
 - Tried and rejected: bubbles, green or white-bordered hearts, brushed lines on the metal, lower
-  case "channels", a dark top and bottom, text on the drawer (it has a gear).
+  case "channels", a dark top and bottom, text on the options button (it has a gear).
 - Animations are short, only CSS, and off with `prefers-reduced-motion`.
 
 ## Classic: what the owner settled on

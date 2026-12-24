@@ -16,18 +16,42 @@ node test/router_test.js
 python3 -m http.server -d web 8000    # http://localhost:8000
 ```
 
-Python 3 and Node, nothing to install. Pushing to `main` builds, tests and deploys.
+Python 3.9 or newer and a current Node, nothing to install. Pushing to `main` builds, tests and deploys.
 
 ## Find your way
 
-- `src/`: the page. `build_web.py` joins these files into `web/index.html`. The game rules are in
-  `src/router.js`.
-- `web/sw.js`: offline use. A phone gets a new deploy on the visit after.
-- `test/layout_check.js`: optional check of the layout in a real browser.
-- [docs/controls.md](docs/controls.md): how the cabinet behaves.
-- [docs/looks.md](docs/looks.md): the two looks, Aero and classic.
-- [docs/data.md](docs/data.md): where the songs and positions come from, how to rebuild them and how
-  sure we are.
+| File | What |
+|---|---|
+| `src/index.html` | The markup. Names the files below; `build_web.py` puts them inside it |
+| `src/router.js` | The game rules, the search and the way from song to song. No page code, so it can be tested |
+| `src/app.js` | The page: where the player is, drawing, buttons and keys |
+| `src/shared.css`, `aero.css`, `classic.css` | What both looks share, and each look |
+| `web/` | What is deployed. `index.html` and `data.json` are built, do not edit them |
+| `web/sw.js` | Offline use. A phone gets a new deploy on the visit after |
+| `data/` | The songs. Written by `build_data.py`, only needed when songs or positions change |
+
+- [docs/how-to.md](docs/how-to.md): common changes step by step, and what to check.
+- [docs/controls.md](docs/controls.md): how the cabinet behaves. `src/router.js` follows it.
+- [docs/looks.md](docs/looks.md): the two looks, and what was tried and rejected.
+- [docs/data.md](docs/data.md): where the songs and positions come from, and how sure we are.
+
+## Rules for changes
+
+- **Simple.** Anyone should be able to work on this. No code for cases that cannot happen, and no
+  fact written in two places.
+- **Light**, for phones on a bad connection: one page with its CSS and JS inside, one data file, one
+  background photo. No framework, library, bundler, web font, analytics or cookie. The page and the
+  data are about 28 KB gzipped (`build_web.py` prints it) and each photo is under 30 KB. There is no
+  hard limit, but have a reason to grow it.
+- **Only useful information on screen.** No explanations or labels that do not change what the player
+  does, and no "about" or "unconfirmed" in front of a position.
+- **No routes through the difficulty channels.** They need the level the player wants, and asking
+  makes the page tedious.
+- It fits a screen of 320px without scrolling sideways, with as few media queries as possible. It works
+  offline, with a keyboard and with a screen reader: real inputs, buttons and lists, and nothing told by
+  colour alone. What it remembers is only in `localStorage`.
+- Anything new on screen is styled and checked in both looks.
+- Do not guess how the cabinet behaves: check it there, then write it in `docs/controls.md`.
 
 ## Good to know
 

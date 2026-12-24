@@ -1,6 +1,7 @@
-# How the cabinet behaves (Phoenix 2 v1.03.0)
+# How the cabinet behaves
 
-The source of truth for the router. **Confirmed** = stated by the cabinet owner (2026-12-12 unless dated).
+Phoenix 2, first written down on v1.03.0; the cabinet now runs v1.04.0. The source of truth for
+`src/router.js`. **Confirmed** = stated by the cabinet owner (2026-12-12 unless dated).
 **Assumed** = not stated or never seen; check at the cabinet before relying on it. Ask, do not
 guess new rules.
 

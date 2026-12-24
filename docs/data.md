@@ -1,12 +1,14 @@
 # The song data
 
 `data/songs.json` has every song with its title, artist, BPM and where it is listed (`channel`,
-`position`, `of`, `source`), for an account without RISE. `data/rise.json` has the RISE Vol.1 songs.
-`build_web.py` turns both into `web/data.json`, which is not committed.
+`position`, `of` = number of songs in the channel, `source` = how we know), for an account without RISE.
+`korean` is the name upstream uses, or `null` for a song we added. `data/rise.json` has the RISE Vol.1
+songs.
+`build_web.py` turns both into `web/data.json`, which is not committed; its format is in that script.
 
 ## Rebuild it
 
-Only needed when positions change:
+Only needed when songs or positions change (step by step in `docs/how-to.md`):
 
 ```
 curl -L -o sources/pumpout-phoenix-2-1.04.db https://github.com/aaaaaa2493/pumpout-db-updates/releases/download/Phoenix-2-1.04/pumpout-phoenix-2-1.04.db
@@ -15,7 +17,7 @@ python3 build_data.py
 
 | Input | From |
 |---|---|
-| `sources/nav_index.json` (positions, synced 2026-12-08) | [khal1234/pump-zone-order](https://github.com/khal1234/pump-zone-order), read from stream VODs and arcade checks. MIT licence, copy in `sources/pump-zone-order.LICENSE`. Some positions upstream are interpolated (see `out/arcade_series_zone_order.csv` there). |
+| `sources/nav_index.json` (positions, synced 2026-12-08) | `out/nav_index.json` in [khal1234/pump-zone-order](https://github.com/khal1234/pump-zone-order), read from stream VODs and arcade checks. MIT licence, copy in `sources/pump-zone-order.LICENSE`. Some positions upstream are interpolated (see `out/arcade_series_zone_order.csv` there). |
 | `sources/phoenix2_zone.txt` | SERIES ZONE > PHOENIX 2 as read off our cabinet. |
 | `sources/pumpout-phoenix-2-1.04.db` (English titles, artists, BPM, RISE songs) | [aaaaaa2493/pumpout-db-updates](https://github.com/aaaaaa2493/pumpout-db-updates). It has no licence, so it is **not** in this repository. |
 
